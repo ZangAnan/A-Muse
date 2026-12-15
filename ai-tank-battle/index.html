@@ -22,27 +22,28 @@
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     -webkit-tap-highlight-color:transparent;}
-  .wrap{max-width:1280px;margin:0 auto;padding:14px 14px 28px}
-  button{font:inherit;cursor:pointer;min-height:40px}
+  .wrap{max-width:1760px;margin:0 auto;padding:6px 6px 24px}
+  button{font:inherit;cursor:pointer;min-height:36px}
   button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  .bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between;
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:10px 12px;box-shadow:var(--shadow);margin-bottom:12px}
+    padding:5px 8px;box-shadow:var(--shadow);margin:8px auto 0;
+    max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
   .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
-  .seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 14px;
-    font-weight:700;font-size:14px;min-height:38px;white-space:nowrap}
+  .seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:5px 11px;
+    font-weight:700;font-size:13px;min-height:32px;white-space:nowrap}
   .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .bar-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .bar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
   .btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);
-    border-radius:11px;padding:8px 14px;font-weight:700;font-size:14px}
+    border-radius:11px;padding:5px 11px;font-weight:700;font-size:13px;min-height:32px}
   .btn:active{transform:translateY(1px)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
   /* ---- 赛制与阵容选择 ---- */
-  .lineup{display:flex;gap:14px;align-items:stretch;width:100%;
-    border-top:1px dashed var(--line);padding-top:11px}
+  .lineup-panel{margin-top:8px}
+  .lineup{display:flex;gap:14px;align-items:center;width:100%}
   .lineup-groups{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
   .lineup-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .lineup-label{font-weight:900;font-size:14px;min-width:104px;line-height:1.35}
@@ -50,47 +51,48 @@
   .lineup-label.a{color:#c96a1e}
   .lineup-label.b{color:#2f7fc4}
   .chip{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--line);
-    background:var(--panel2);color:var(--muted);border-radius:999px;padding:7px 13px;
-    font-weight:800;font-size:13.5px;min-height:38px}
+    background:var(--panel2);color:var(--muted);border-radius:999px;padding:5px 11px;
+    font-weight:800;font-size:13.5px;min-height:34px}
   .chip .dot{width:12px;height:12px;border-radius:3px;background:var(--c);
     border:1.5px solid #141310;flex:none}
   .chip .chip-sub{font-size:11px;font-weight:700}
   .chip .chip-sub.on{color:#1d9d63}
   .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .chip[aria-pressed="true"] .chip-sub.on{color:#7ee2ae}
-  .lineup-side{display:flex;flex-direction:column;gap:8px;justify-content:center;
-    min-width:168px;flex:none}
-  #lineup-hint{font-size:12.5px;color:var(--muted);line-height:1.55;text-align:right}
+  .lineup-side{display:flex;flex-direction:row;gap:10px;align-items:center;
+    flex:none}
+  #lineup-hint{font-size:12.5px;color:var(--muted);line-height:1.5;text-align:right;max-width:250px}
   #lineup-hint.bad{color:var(--accent);font-weight:800}
-  #btn-start-match{font-size:16px;padding:12px 18px}
+  #btn-start-match{font-size:15px;padding:10px 16px;white-space:nowrap}
   #btn-start-match.dirty{box-shadow:0 0 0 3px rgba(214,69,69,.35)}
   #btn-start-match:disabled{opacity:.45;cursor:default}
 
-  /* ---- stage: left info rail / arena / right kill rail (per ep.4 layout) ---- */
-  .stage{display:grid;grid-template-columns:160px minmax(0,1fr) 160px;gap:10px;align-items:stretch}
+  /* ---- stage: arena takes the stage, one slim kill rail beside it.
+     Arena width is capped by viewport height so the whole field stays
+     on screen; score/round live only in the arena foot bar. ---- */
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:8px;align-items:stretch;
+    max-width:100%;max-width:min(100%,calc((100dvh - 148px)*2 + 194px));margin:0 auto}
   .rail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-  .rail .rail-title{font-weight:900;font-size:17px;line-height:1.35}
-  .rail .rail-sub{color:var(--muted);font-size:13px;font-weight:700;line-height:1.5}
-  .rail .rail-round{margin-top:auto;font-size:15px;font-weight:900}
-  .rail .rail-round span{color:var(--muted);font-size:12.5px;font-weight:700;display:block;margin-top:2px}
-  .rail .rail-series{font-size:13.5px;font-weight:900;line-height:1.5;color:var(--accent)}
+    box-shadow:var(--shadow);padding:9px 10px;display:flex;flex-direction:column;gap:5px}
+  .rail .rail-title{font-weight:900;font-size:13.5px;line-height:1.35}
   .kill-sort{font-size:11.5px;color:var(--muted);font-weight:700}
   .kill-formula{font-size:11px;color:var(--muted);font-weight:700;line-height:1.5}
-  .kill-row{padding:8px 2px;border-top:1px dashed var(--line)}
+  .kill-row{padding:6px 2px;border-top:1px dashed var(--line)}
+  .kill-row .khp{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .kill-row.dead{opacity:.42;filter:grayscale(.8)}
-  .khead{display:flex;align-items:center;gap:7px}
-  .kill-row .kname{font-size:13.5px;font-weight:900;white-space:nowrap}
+  .khead{display:flex;align-items:center;gap:5px}
+  .kill-row .kname{font-size:13px;font-weight:900;white-space:nowrap}
   .kstats{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:4px;margin-top:6px;text-align:center}
   .kstat{background:var(--panel2);border-radius:8px;padding:4px 1px 3px}
-  .kstat b{display:block;font-size:17px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kstat b{display:block;font-size:15.5px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
   .kstat span{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
   .kstat.score b{color:var(--accent)}
-  .mini-tank{width:30px;height:22px;flex:none;position:relative}
-  .mini-tank i{position:absolute;inset:3px 2px;background:var(--c);border:2px solid #141310;border-radius:4px}
-  .mini-tank b{position:absolute;left:13px;top:0;width:4px;height:11px;background:#141310;border-radius:2px}
-  .mini-tank u{position:absolute;left:10px;top:6px;width:10px;height:10px;border-radius:50%;
-    background:var(--c);border:2px solid #141310;text-decoration:none}
+  .kill-row .dot{width:12px;height:12px;border-radius:3px;background:var(--c);
+    border:1.5px solid #141310;flex:none}
+  .team-tag{font-size:11px;font-weight:900;color:#fff;border-radius:5px;
+    padding:1px 5px;flex:none;white-space:nowrap}
+  .team-tag.a{background:#e8833a}
+  .team-tag.b{background:#2f7fc4}
 
   /* ---- 局末结算面板 ---- */
   .round-stats{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:5;
@@ -128,7 +130,7 @@
     box-shadow:var(--shadow);overflow:hidden;position:relative}
   canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none}
   .arena-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;
-    padding:8px 14px;background:#141310;color:#e8dfc8;font-size:13px;font-variant-numeric:tabular-nums}
+    padding:6px 12px;background:#141310;color:#e8dfc8;font-size:12.5px;font-variant-numeric:tabular-nums}
   .arena-foot b{color:#ffd94d}
   #stat-series{font-weight:900;color:#ffd94d}
   .touch{display:none;justify-content:space-between;align-items:center;padding:12px 16px;background:#141310}
@@ -160,42 +162,33 @@
     .touch-actions button{width:76px;height:38px;font-size:12.5px}
   }
 
-  /* ---- bottom score strip ---- */
-  .score-strip{margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;padding:12px 18px;flex-wrap:wrap}
-  .score-left{display:flex;align-items:center;gap:14px}
-  .big-tank{width:74px;height:54px;position:relative;flex:none}
-  .big-tank i{position:absolute;inset:8px 4px;background:var(--c,#f2c200);border:3px solid #141310;border-radius:8px}
-  .big-tank b{position:absolute;left:33px;top:0;width:7px;height:26px;background:#141310;border-radius:3px}
-  .big-tank u{position:absolute;left:24px;top:15px;width:26px;height:26px;border-radius:50%;
-    background:var(--c,#f2c200);border:3px solid #141310;text-decoration:none}
-  .big-score{font-size:46px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-  .score-left-label{font-weight:900;font-size:15px;margin-top:4px}
-  .team-tag{font-size:11px;font-weight:900;color:#fff;border-radius:5px;padding:1px 5px;flex:none}
-  .team-tag.a{background:#e8833a}
-  .team-tag.b{background:#2f7fc4}
-  .vs{background:#d64545;color:#fff;font-weight:900;font-size:19px;border-radius:8px;padding:9px 13px;flex:none}
-  .score-right{flex:1;min-width:240px}
-  .score-right .alliance{font-weight:900;font-size:16px;margin-bottom:5px}
-  .score-right .alliance .rscore{color:var(--accent)}
-  .names{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;font-weight:700}
-  .names .nm{display:flex;align-items:center;gap:6px}
-  .names .nm.dead{color:var(--muted);text-decoration:line-through;opacity:.65}
-  .names .dot{width:11px;height:11px;border-radius:3px;background:var(--c);border:1.5px solid #141310;flex:none}
-  .names .hp{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
-
-  .below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+  .bet-strip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:6px 10px;box-shadow:var(--shadow);margin:8px auto 0;
+    max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
+  .bet-label{font-weight:900;font-size:13.5px;white-space:nowrap}
+  .fold{padding:0;margin:8px auto 0;max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
+  .fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
+    padding:10px 14px;font-weight:800;font-size:13.5px;color:var(--muted)}
+  .fold>summary::-webkit-details-marker{display:none}
+  .fold>summary::after{content:"展开 ▾";margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .fold[open]>summary::after{content:"收起 ▴"}
+  .fold>summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:var(--radius)}
+  .fold-sub{font-size:12px;font-weight:700;color:var(--muted)}
+  .lineup-panel>summary{color:var(--ink)}
+  .fold-body{padding:2px 14px 14px}
+  .fold-body .foot-note:first-of-type{margin-top:8px}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
   .panel h2{margin:0 0 4px;font-size:16px;font-weight:900}
   .panel p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
-  .bet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-  .bet{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;
-    padding:9px 6px;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap}
+  .bet-grid{display:flex;flex-wrap:wrap;gap:6px}
+  .bet{border:2px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;
+    padding:5px 12px;font-weight:800;font-size:13px;min-height:32px;display:inline-flex;align-items:center;gap:7px;justify-content:center;white-space:nowrap}
   .bet .dot{width:12px;height:12px;border-radius:3px;background:var(--c);border:1.5px solid #141310;flex:none}
   .bet[aria-pressed="true"]{border-color:#141310;box-shadow:0 0 0 2px var(--c) inset}
-  .bet-note{margin-top:9px;font-size:12.5px;color:var(--muted);min-height:18px}
+  .bet-note{font-size:12px;color:var(--muted)}
   .bet-note b{color:var(--accent)}
-  .feed{list-style:none;margin:10px 0 0;padding:0}
+  .feed{list-style:none;margin:2px 0 0;padding:0}
   .feed li{font-size:13.5px;line-height:1.5;padding:8px 2px;border-top:1px dashed var(--line);
     display:flex;gap:8px;align-items:baseline}
   .feed li:first-child{border-top:0}
@@ -203,15 +196,15 @@
   .feed .who{font-weight:900}
   .feed li.big{font-weight:800}
   .feed .empty{color:var(--muted)}
-  .legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px;font-size:13px}
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 16px;margin-top:4px;font-size:13px}
   .legend div{display:flex;align-items:center;gap:8px;color:var(--muted)}
   .legend b{color:var(--ink)}
   .swatch{width:24px;height:24px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:900;
     border:2px solid #141310;border-radius:50%;background:#fffdf6;color:#141310}
   .swatch.tri{border-radius:0;border:0;background:none;color:#e8833a;font-size:22px}
   .foot-note{color:var(--muted);font-size:12.5px;line-height:1.65;margin:14px 2px 0}
-  .brain-panel{margin-top:12px}
-  .brain-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+  
+  .brain-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
   .brain-slot{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px}
   .brain-slot .bs-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
   .brain-slot .dot{width:13px;height:13px;border-radius:3px;background:var(--c);border:1.5px solid #141310;flex:none}
@@ -238,63 +231,29 @@
   @media (max-width:480px){.brain-slots{grid-template-columns:1fr}}
 
   @media (max-width:900px){
-    .stage{grid-template-columns:1fr}
-    .rail{flex-direction:row;align-items:center;flex-wrap:wrap;padding:10px 12px}
-    .rail .rail-round{margin:0 0 0 auto;text-align:right}
+    .stage{grid-template-columns:1fr;max-width:100%}
+    .rail{padding:10px 12px}
     .kill-rail{flex-direction:column;align-items:stretch}
-    #kills{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;width:100%}
-    .below{grid-template-columns:1fr}
-    .bar{justify-content:center}
+    #kills{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;width:100%}
+    .kill-row{padding:4px 2px}
+    .bar{justify-content:center;max-width:100%}
+    .bet-strip,.fold{max-width:100%}
     .seg{width:100%;justify-content:space-between}
     .seg button{flex:1 1 28%;padding:8px 6px}
-    .lineup{flex-direction:column}
+    .lineup{flex-direction:column;align-items:stretch}
     .lineup-label{min-width:0;width:100%}
     .lineup-label span{display:inline;margin-left:6px}
-    .lineup-side{min-width:0}
+    .lineup-side{justify-content:space-between}
     #lineup-hint{text-align:left}
     .bar-actions{width:100%;justify-content:space-between}
     .bar-actions .btn{flex:1;padding:8px 2px;font-size:13px;white-space:nowrap}
-    .big-score{font-size:36px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="bar">
-    <div class="seg" role="group" aria-label="赛制">
-      <button id="mode-2" aria-pressed="false">2家单挑</button>
-      <button id="mode-3" aria-pressed="false">3家混战</button>
-      <button id="mode-4" aria-pressed="false">4家混战</button>
-      <button id="mode-2v2" aria-pressed="true">2 VS 2 组队</button>
-      <button id="mode-player" aria-pressed="false">亲自下场</button>
-    </div>
-    <div class="bar-actions">
-      <button class="btn primary" id="btn-pause">暂停</button>
-      <button class="btn" id="btn-restart">重开一局</button>
-      <button class="btn" id="btn-speed" aria-label="播放速度">速度 1×</button>
-      <button class="btn" id="btn-sound" aria-pressed="false">音效 关</button>
-      <button class="btn" id="btn-airdrop" aria-pressed="false" title="随机事件:每局中段空投一个强力道具">空投 关</button>
-    </div>
-    <div class="lineup" aria-label="选择上场阵容">
-      <div class="lineup-groups" id="lineup-groups"></div>
-      <div class="lineup-side">
-        <div id="lineup-hint"></div>
-        <button class="btn primary" id="btn-start-match">按此阵容开赛</button>
-      </div>
-    </div>
-  </div>
-
   <div class="stage">
-    <aside class="rail" aria-label="对局信息">
-      <div>
-        <div class="rail-title">AI坦克<br>大乱斗</div>
-        <div class="rail-sub" id="rail-mode">2 VS 2 组队</div>
-      </div>
-      <div class="rail-round"><span id="rail-round">第 1 局</span><span>共 20 局 · 打完停赛结算</span></div>
-      <div class="rail-series" id="rail-series">比分 A队 0 : 0 B队</div>
-    </aside>
-
     <div class="arena-box">
       <canvas id="game" width="1200" height="600" aria-label="AI坦克大乱斗战场"></canvas>
       <div class="round-stats" id="round-stats" hidden aria-live="polite"></div>
@@ -315,116 +274,148 @@
         <span id="stat-alive">存活 4/4</span>
         <span id="stat-map">随机地图</span>
         <span id="stat-prop">道具刷新中</span>
-        <span>子弹撞墙反弹，<b>4.5 秒</b>后消失</span>
       </div>
     </div>
 
     <aside class="rail kill-rail" aria-label="击杀榜">
-      <div class="rail-title" style="font-size:15px">击杀榜 <span class="kill-sort">按得分排序</span></div>
-      <div class="kill-formula">得分 = 累计输出伤害<br>1 点伤害 = 1 分<br>护盾挡下、打中自己/队友不算</div>
+      <div class="rail-title">击杀榜 <span class="kill-sort">按得分排序</span></div>
+      <div class="kill-formula">得分 = 累计输出伤害（1 点 = 1 分）</div>
       <div id="kills"></div>
     </aside>
   </div>
 
-  <section class="score-strip" aria-label="比分">
-    <div class="score-left">
-      <div class="big-tank" aria-hidden="true"><i></i><b></b><u></u></div>
-      <div><div class="big-score" id="score-left">0</div>
-      <div class="score-left-label" id="score-left-label">A队</div></div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="赛制">
+      <button id="mode-2" aria-pressed="false">2家单挑</button>
+      <button id="mode-3" aria-pressed="false">3家混战</button>
+      <button id="mode-4" aria-pressed="false">4家混战</button>
+      <button id="mode-2v2" aria-pressed="true">2 VS 2 组队</button>
+      <button id="mode-player" aria-pressed="false">亲自下场</button>
     </div>
-    <div class="vs">VS</div>
-    <div class="score-right">
-      <div class="alliance" id="alliance-label">B队 <span class="rscore" id="score-right">0</span></div>
-      <div class="names" id="names"></div>
+    <div class="bar-actions">
+      <button class="btn primary" id="btn-pause">暂停</button>
+      <button class="btn" id="btn-restart">重开一局</button>
+      <button class="btn" id="btn-speed" aria-label="播放速度">速度 1×</button>
+      <button class="btn" id="btn-sound" aria-pressed="false">音效 关</button>
+      <button class="btn" id="btn-airdrop" aria-pressed="false" title="随机事件:每局中段空投一个强力道具">空投 关</button>
     </div>
-  </section>
-
-  <div class="below">
-    <section class="panel">
-      <h2>押谁赢？</h2>
-      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。子弹撞黑墙反弹，不限反弹次数，发射 <b>4.5 秒</b>后消失——拐弯也能打中人，也可能弹回来打中自己——打中自己或队友都不掉血，但被命中的那辆要扣 2 格能量。坦克头顶的条是血量，车身下方青色格是能量。</p>
-      <div class="bet-grid" id="bets"></div>
-      <div class="bet-note" id="bet-note">还没押注，选一个你看好的。</div>
-    </section>
-
-    <section class="panel">
-      <h2>战况播报</h2>
-      <ul class="feed" id="feed"></ul>
-    </section>
-
-    <section class="panel">
-      <h2>地图与道具</h2>
-      <div class="legend">
-        <div><span class="swatch" style="color:#e83e8c;border-radius:7px">↗</span><span><b>激光</b> 下一炮变激光，瞬间折射最多 6 次，<b>命中打掉一半血量</b></span></div>
-        <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">◎</span><span><b>追踪弹</b> 下 2 发锁定追踪，转弯有限，拐弯/引它撞墙能甩掉</span></div>
-        <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">盾</span><span><b>护盾</b> 蓝圈挂着，挡下一次攻击（含激光）后消失</span></div>
-        <div><span class="swatch" style="color:#e8833a;border-radius:7px">▶</span><span><b>连发</b> 6 秒射速大涨</span></div>
-        <div><span class="swatch" style="color:#7a9a01;border-radius:7px">»</span><span><b>三连发</b> 下 2 炮每炮三发齐射</span></div>
-        <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 捏在手里，AI 逃跑/躲掩体时布下，<b>对敌方隐藏</b>——敌方不知道有没有埋雷、埋在哪，踩中才爆炸（观战画面能看到，圈边是埋雷方的颜色；亲自下场时敌方雷同样看不见）</span></div>
-        <div><span class="swatch" style="color:#6d4fc4;border-radius:7px">✦</span><span><b>破片弹</b> 下一发撞墙碎成 5 片散射</span></div>
-        <div><span class="swatch" style="color:#1d9d63;border-radius:7px">+</span><span><b>回血包</b> 恢复 <b>30%</b> 血量</span></div>
-        <div><span class="swatch" style="color:#0e8fa3">▰</span><span><b>能量条</b> 6 格，每发炮弹耗 1 格，空了打不出炮</span></div>
-        <div><span class="swatch" style="color:#0e8fa3">罩</span><span><b>能量护罩</b> 满能量激发，耗光 6 格能量，3 秒无敌并加速</span></div>
-        <div><span class="swatch" style="color:#1d9d63">↻</span><span><b>能量转化</b> 能量满格时消耗 3 格，恢复 20% 血量（与护罩二选一）</span></div>
-      </div>
-      <p style="margin-top:10px">道具规则：<b>一次只刷新一个道具，10 秒没人捡就消失</b>，捡走或消失后过几秒再刷下一个；<b>每辆坦克只能带一个道具，消耗掉才能捡下一个</b>（护盾要被打掉、连发要等时间结束、追踪弹/三连发要打完，才算用掉）。地面是彩色描边的圆角方框，周围的圈是剩余时间；捡到后小图标浮在坦克头顶。激光没有飞行过程，AI 会停下来细算折射角度、蓄力瞄准后开火（瞄准线可见，变向能躲），命中直接打掉一半血量；亲自下场时捡到激光，下一炮就是激光，地雷按 Q 或点「地雷」按钮放置。</p>      <p style="margin-top:10px">停火片刻后开始回能量，约每连发两颗子弹的时间回 1 格。能量低时坦克会自己找掩体躲着回能量，回够了再出来打。能量满格时可以二选一：激发护罩耗光 6 格保命撤退，或者<b>消耗 3 格能量转化成 20% 血量</b>——AI 血量告急又被架枪时选护罩，暂时安全、血又不满时选回血。亲自下场时满能量按 E 或点「护罩」放护罩，按 R 或点「回血」转化回血。</p>
-      <p style="margin-top:10px">道具也不是路过才捡：坦克会按需求判断——残血优先抢回血包和护盾、会算角度的抢激光、瞄不准的更想要追踪弹、能量足时抢连发和三连发，手里已经有道具时不会再捡，接近满血路过回血包也不会吃掉它；出发前还会看路上是否被敌军架枪、敌军是不是更近，不安全就放弃或等机会，决定去捡时头顶会标「去捡回血包」之类。</p>
-      <p style="margin-top:10px">每一局随机刷新一张新地图：2:1 横向竞技场、米色地面、黑色细线墙迷宫，地图中心对称保证公平，有开阔型、均衡型、迷宫型三种密度；生成后还会自动修掉死胡同——每个格子至少两个出口、出生角双出口、到处是环路，追人堵人不必再绕死胡同。赛制和上场阵容在页面上方选：2家单挑、3家混战、4家混战，或 2 VS 2 组队（A、B 两组各选 2 家，可任意搭配），选完点「开赛」。2 对 2 时 A 组从左侧两角出生、B 组从右侧两角出生，每局上下换位；混战则出生角每局轮换，2家单挑在对角出生。</p>
-      <p style="margin-top:10px">击毁带称号播报：<b>首杀、双杀、残血反杀、激光绝杀、反弹击杀</b>都会在画面横幅和战况播报里喊出来；每局结束弹出结算面板（伤害、命中/开炮、击杀、捡道具数）并评出<b>本局 MVP</b>，右侧击杀榜按得分排序，每家显示<b>本局击杀、累计击杀和得分</b>（得分就是系列赛<b>累计输出伤害</b>，1 点伤害 = 1 分，打中就实时涨；护盾挡下、打中自己/队友不算（不掉血，被命中的那辆扣 2 格能量），溢出伤害只算实际扣掉的血）；当前比分和第几局常驻在战场下方，每局结算面板也带更新后的系列赛比分。<b>打满 20 局就停赛出总结算</b>（冠军、总比分、每家胜场/累计击杀/MVP 次数/得分），不会自动循环重开，点结算面板上的「再来一个系列赛」才清零开新系列。顶部「<b>空投</b>」开关默认关，打开后每局中段随机空投一个激光或回血包（仍是一次一个道具、落地后 10 秒消失），想热闹时再开，不改变五家代码的规则前提。</p>
-    </section>
   </div>
 
-  <section class="panel brain-panel" aria-label="五家 AI 代码整合">
-    <h2>五家 AI 代码整合</h2>
-    <p>五家各留一个独立决策槽位，五家拿到的是同一份接口契约：每 0.15 秒收到一份只读战场快照，交回一个动作对象。把下面任意一家「复制简报」发给对应的 AI，它只需交回一个函数；代码收齐后发回来，逐份审查后接入对应槽位。只要有一家代码接入，就自动进入比赛模式——上场各家的血量、速度、射速、伤害、瞄准误差全部拉平，只拼决策；某家代码报错或超时，会自动回退到旧 AI 并在战况播报里标明，不会让整局崩掉。GPT-6、Gemini 4、DeepSeek、Grok 四家的代码已接入；Fable 5.2 的 Claude 真代码还没到，先由豆包按同一份简报从零写的临时代码补齐上场（<b>非 Claude 代码</b>，没整合别家的策略、只用同一份快照与辅助函数，不占便宜），等 Claude 真代码发来再原样替换。</p>
-    <div class="brain-slots" id="brain-slots"></div>
-    <textarea id="brief-box" readonly aria-label="给 AI 的接口简报"></textarea>
-    <p class="bet-note" id="brief-note"></p>
-    <div class="brain-cols">
-      <div>
-        <h3>契约要点（五家完全一致）</h3>
-        <ul>
-          <li><b>输入快照</b>：self / teammates / enemies（坐标、速度、车身与炮塔角、血量、能量、冷却、持有道具、队伍、intent）、bullets、mines（<b>只有自己和队友埋的雷，敌方雷对敌方隐藏、连数量都不给</b>）、props、walls、map、局时与模式，全部深拷贝只读，改它影响不了引擎。</li>
-          <li><b>辅助函数</b>只给几何与模拟：los、findPath、pathLength、bounceAim、traceLaser、heldPropType、dist、angleDiff。选目标、躲子弹、捡道具、激光搜角都要各家自己写。</li>
-          <li><b>输出动作</b>：{move, aim, fire, skill:'shield'|'heal'|null, mine, intent}，激光另用 laserAngle + laserCharge 表达蓄力瞄准，引擎仍要求停稳蓄力 0.35 秒、瞄准线可见。</li>
-          <li><b>memory</b> 每家独立、跨周期保存，局间保留，开始新系列赛（20 局打完点「再来一个系列赛」）或切换模式时重置；<b>intent</b> 显示在头顶，队友下一周期能从快照读到，可作组队沟通。</li>
-          <li><b>公平锁定</b>：比赛参数 hp 360、速度 155、开炮间隔 0.60 秒、伤害 16、瞄准误差 0.06、激光最多折射 6 次，五家一致；能量、冷却、道具消耗由引擎裁决，代码改不了血量、能量和坐标。</li>
-          <li><b>限制</b>：单个函数不超过 20000 字符；单次决策预算 25 毫秒（前 30 次预热不计；近期累计 3 次超预算回退旧 AI，连续 50 次达标清零，单次超 100 毫秒立即回退）；禁止访问 DOM / window / 全局状态，禁止外部库。</li>
-        </ul>
-      </div>
-      <div>
-        <h3>最小示例（能移动、瞄准、开火）</h3>
-        <pre class="codebox">function thinkExample(api){
-  var me=api.self;
-  var foes=api.enemies.filter(function(e){return e.alive;});
-  if(!foes.length)
-    return {move:{x:0,y:0},aim:{x:me.x,y:me.y},
-            fire:false,intent:'待命'};
-  var foe=foes[0],best=1e18;
-  foes.forEach(function(e){
-    var d=api.helpers.dist(me.x,me.y,e.x,e.y);
-    if(d&lt;best){best=d;foe=e;}
-  });
-  var path=api.helpers.findPath(me.x,me.y,foe.x,foe.y);
-  var wp=path&amp;&amp;path.length?path[0]:foe;
-  var dx=wp.x-me.x,dy=wp.y-me.y;
-  var len=Math.sqrt(dx*dx+dy*dy)||1;
-  var see=api.helpers.los(me.x,me.y,foe.x,foe.y);
-  return {
-    move:(see&amp;&amp;best&lt;260)?{x:0,y:0}:{x:dx/len,y:dy/len},
-    aim:{x:foe.x+foe.vx*best/560,
-         y:foe.y+foe.vy*best/560},
-    fire:see&amp;&amp;best&lt;650&amp;&amp;me.heldProp!=='laser',
-    skill:null,mine:false,
-    intent:see?'交火':'追击'
-  };
-}</pre>
-      </div>
+  <details class="panel fold lineup-panel">
+    <summary>阵容选择<span class="fold-sub">展开换人，选完点开赛</span></summary>
+    <div class="fold-body">
+<div class="lineup" aria-label="选择上场阵容">
+    <div class="lineup-groups" id="lineup-groups"></div>
+    <div class="lineup-side">
+      <div id="lineup-hint"></div>
+      <button class="btn primary" id="btn-start-match">按此阵容开赛</button>
     </div>
+  </div>
+
+    </div>
+  </details>
+
+  <section class="bet-strip" aria-label="押注">
+    <span class="bet-label">押谁赢？</span>
+    <div class="bet-grid" id="bets"></div>
+    <div class="bet-note" id="bet-note">还没押注，选一个你看好的。</div>
   </section>
 
+  <details class="panel fold ">
+    <summary>战况播报</summary>
+    <div class="fold-body">
+
+    <ul class="feed" id="feed"></ul>
+  
+    </div>
+  </details>
+
+  <details class="panel fold ">
+    <summary>地图与道具介绍</summary>
+    <div class="fold-body">
+
+    <div class="legend">
+      <div><span class="swatch" style="color:#e83e8c;border-radius:7px">↗</span><span><b>激光</b> 粉红框斜箭头。下一炮变激光，瞬间折射最多 6 次，<b>命中打掉一半血量</b>；蓄力瞄准线可见，变向能躲</span></div>
+      <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">◎</span><span><b>追踪弹</b> 蓝框靶心。下 2 发锁定追踪、转弯有限，<b>撞墙就毁</b>——拐弯或引它撞墙能甩掉</span></div>
+      <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">盾</span><span><b>护盾</b> 蓝色盾牌。挂在身上，<b>挡下一次攻击（含激光）</b>后消失</span></div>
+      <div><span class="swatch" style="color:#e8833a;border-radius:7px">▶</span><span><b>连发</b> 橙色三角。<b>6 秒内开炮间隔变为 42%</b>，射速大涨</span></div>
+      <div><span class="swatch" style="color:#7a9a01;border-radius:7px">»</span><span><b>三连发</b> 黄绿双箭头。下 2 炮每炮三发齐射，<b>每发伤害为普通的 55%</b></span></div>
+      <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 黑色尖刺。捏在手里布下，<b>对敌方隐藏</b>（敌方不知道有没有埋、埋在哪，观战能看到、圈边是埋雷方颜色），踩中爆炸，<b>最高 72 点伤害</b>、离爆心越远越低</span></div>
+      <div><span class="swatch" style="color:#6d4fc4;border-radius:7px">✦</span><span><b>破片弹</b> 紫色碎片星。下一发<b>撞墙碎成 5 片</b>散射，<b>每片 9 点伤害</b>，碎片再撞墙照常反弹</span></div>
+      <div><span class="swatch" style="color:#1d9d63;border-radius:7px">+</span><span><b>回血包</b> 绿色十字。捡到即恢复 <b>30% 血量</b>，不占道具位</span></div>
+      <div><span class="swatch" style="color:#0e8fa3">▰</span><span><b>能量条</b> 车身下方青色格，共 6 格，每发炮弹耗 1 格，空了打不出炮；停火片刻后回能量</span></div>
+      <div><span class="swatch" style="color:#0e8fa3">罩</span><span><b>能量护罩</b> 能量满格激发，耗光 6 格，3 秒无敌并加速（与回血二选一）</span></div>
+      <div><span class="swatch" style="color:#1d9d63">↻</span><span><b>能量转化</b> 能量满格时消耗 3 格，恢复 20% 血量（与护罩二选一）</span></div>
+    </div>
+    <p style="margin-top:10px">道具规则：<b>一次只刷新一个，10 秒没人捡就消失</b>，捡走或消失后过几秒再刷下一个；<b>每辆坦克只能带一个，消耗掉才能捡下一个</b>（护盾被打掉、连发时间结束、追踪弹/三连发打完才算用掉；回血包捡到即消耗）。地面是彩色描边的圆角方框，周围的圈是剩余时间；捡到后小图标浮在坦克头顶。坦克会按需求抢道具——残血优先回血包和护盾、会算角度的抢激光、瞄不准的要追踪弹——出发前还会看路上是否被架枪，不安全就放弃。亲自下场时捡到激光下一炮就是激光，地雷按 Q 或点「地雷」按钮放置；满能量按 E 放护罩、按 R 转化回血。</p>
+    <p style="margin-top:10px">每局随机刷新一张新地图：2:1 横向竞技场、黑线墙迷宫、中心对称保证公平，有开阔/均衡/迷宫三种密度，生成后自动修掉死胡同。赛制在战场下方工具条选、阵容展开下方「阵容选择」选，选完点「开赛」。击毁带称号播报（首杀、双杀、残血反杀、激光绝杀、反弹击杀），每局结束弹出结算面板并评出本局 MVP；<b>打满 20 局停赛出总结算</b>，点「再来一个系列赛」才清零重开。工具条里的「空投」开关默认关，打开后每局中段随机空投一个激光或回血包。</p>
+  </section>
+</div>
+    </div>
+  </details>
+
+  <details class="panel fold">
+    <summary>规则说明</summary>
+    <div class="fold-body">
+      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶的条是血量，车身下方青色格是能量。</p>
   <p class="foot-note" id="mode-note"></p>
   <p class="foot-note">组队规则：队友之间不会互相瞄准，AI 会集火队友正在打的目标；但子弹和激光不会穿过队友——自己打出的子弹（普通弹、折射反弹弹、追踪弹、三连发、破片弹）或激光命中自己或队友时，被打者不掉血、不消耗护盾，子弹命中即消失，被命中的那辆扣 2 格能量（能量不够扣到 0 为止）。混战/单挑里反弹打中自己同理。地雷自己和队友不触发、也不扣能量。坦克之间有碰撞体积，不能叠在一起，挤到一起会互相推开（激光蓄力站定的那辆不动，由对方让开）。车身外圈橙色是 A 队、蓝色是 B 队，名字前也标了 [A]/[B]。</p>
+    </div>
+  </details>
+
+  <details class="panel fold brain-panel">
+    <summary>五家 AI 代码整合与复制简报</summary>
+    <div class="fold-body">
+
+  <p>五家各留一个独立决策槽位，五家拿到的是同一份接口契约：每 0.15 秒收到一份只读战场快照，交回一个动作对象。把下面任意一家「复制简报」发给对应的 AI，它只需交回一个函数；代码收齐后发回来，逐份审查后接入对应槽位。只要有一家代码接入，就自动进入比赛模式——上场各家的血量、速度、射速、伤害、瞄准误差全部拉平，只拼决策；某家代码报错或超时，会自动回退到旧 AI 并在战况播报里标明，不会让整局崩掉。GPT-6、Gemini 4、DeepSeek、Grok 四家的代码已接入；Fable 5.2 的 Claude 真代码还没到，先由豆包按同一份简报从零写的临时代码补齐上场（<b>非 Claude 代码</b>，没整合别家的策略、只用同一份快照与辅助函数，不占便宜），等 Claude 真代码发来再原样替换。</p>
+  <div class="brain-slots" id="brain-slots"></div>
+  <textarea id="brief-box" readonly aria-label="给 AI 的接口简报"></textarea>
+  <p class="bet-note" id="brief-note"></p>
+  <div class="brain-cols">
+    <div>
+      <h3>契约要点（五家完全一致）</h3>
+      <ul>
+        <li><b>输入快照</b>：self / teammates / enemies（坐标、速度、车身与炮塔角、血量、能量、冷却、持有道具、队伍、intent）、bullets、mines（<b>只有自己和队友埋的雷，敌方雷对敌方隐藏、连数量都不给</b>）、props、walls、map、局时与模式，全部深拷贝只读，改它影响不了引擎。</li>
+        <li><b>辅助函数</b>只给几何与模拟：los、findPath、pathLength、bounceAim、traceLaser、heldPropType、dist、angleDiff。选目标、躲子弹、捡道具、激光搜角都要各家自己写。</li>
+        <li><b>输出动作</b>：{move, aim, fire, skill:'shield'|'heal'|null, mine, intent}，激光另用 laserAngle + laserCharge 表达蓄力瞄准，引擎仍要求停稳蓄力 0.35 秒、瞄准线可见。</li>
+        <li><b>memory</b> 每家独立、跨周期保存，局间保留，开始新系列赛（20 局打完点「再来一个系列赛」）或切换模式时重置；<b>intent</b> 显示在头顶，队友下一周期能从快照读到，可作组队沟通。</li>
+        <li><b>公平锁定</b>：比赛参数 hp 360、速度 155、开炮间隔 0.60 秒、伤害 16、瞄准误差 0.06、激光最多折射 6 次，五家一致；能量、冷却、道具消耗由引擎裁决，代码改不了血量、能量和坐标。</li>
+        <li><b>限制</b>：单个函数不超过 20000 字符；单次决策预算 25 毫秒（前 30 次预热不计；近期累计 3 次超预算回退旧 AI，连续 50 次达标清零，单次超 100 毫秒立即回退）；禁止访问 DOM / window / 全局状态，禁止外部库。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>最小示例（能移动、瞄准、开火）</h3>
+      <pre class="codebox">function thinkExample(api){
+var me=api.self;
+var foes=api.enemies.filter(function(e){return e.alive;});
+if(!foes.length)
+  return {move:{x:0,y:0},aim:{x:me.x,y:me.y},
+          fire:false,intent:'待命'};
+var foe=foes[0],best=1e18;
+foes.forEach(function(e){
+  var d=api.helpers.dist(me.x,me.y,e.x,e.y);
+  if(d&lt;best){best=d;foe=e;}
+});
+var path=api.helpers.findPath(me.x,me.y,foe.x,foe.y);
+var wp=path&amp;&amp;path.length?path[0]:foe;
+var dx=wp.x-me.x,dy=wp.y-me.y;
+var len=Math.sqrt(dx*dx+dy*dy)||1;
+var see=api.helpers.los(me.x,me.y,foe.x,foe.y);
+return {
+  move:(see&amp;&amp;best&lt;260)?{x:0,y:0}:{x:dx/len,y:dy/len},
+  aim:{x:foe.x+foe.vx*best/560,
+       y:foe.y+foe.vy*best/560},
+  fire:see&amp;&amp;best&lt;650&amp;&amp;me.heldProp!=='laser',
+  skill:null,mine:false,
+  intent:see?'交火':'追击'
+};
+}</pre>
+    </div>
+  </div>
+
+    </div>
+  </details>
+
 </div>
 
 <script>
@@ -2326,7 +2317,7 @@ function segIntersect(x1,y1,x2,y2,x3,y3,x4,y4){
   if(Math.abs(d)<1e-9)return null;
   var t=((x3-x1)*(y4-y3)-(y3-y1)*(x4-x3))/d;
   var u=((x3-x1)*(y2-y1)-(y3-y1)*(x2-x1))/d;
-  if(t<=0.001||t>=0.999||u<0||u>1)return null;
+  if(t<=0||t>1||u<0||u>1)return null;
   return{t:t,x:x1+(x2-x1)*t,y:y1+(y2-y1)*t};
 }
 function los(x1,y1,x2,y2){
@@ -2431,27 +2422,21 @@ var feedEl=document.getElementById('feed');
 var betsEl=document.getElementById('bets');
 var betNote=document.getElementById('bet-note');
 var killsEl=document.getElementById('kills');
-var namesEl=document.getElementById('names');
-var betEls={},killEls={},nameEls={};
+var betEls={},killEls={};
 FIGHTERS.forEach(function(f,fi){
   var kr=document.createElement('div');
   kr.className='kill-row';kr.style.setProperty('--c',f.color);
-  kr.innerHTML='<div class="khead"><span class="mini-tank"><i></i><b></b><u></u></span>'+
+  kr.innerHTML='<div class="khead"><span class="dot"></span>'+
     '<span class="team-tag '+(fi<2?'a':'b')+'">'+(fi<2?'A队':'B队')+'</span>'+
-    '<span class="kname">'+f.name+'</span></div>'+
+    '<span class="kname">'+f.name+'</span><span class="khp"></span></div>'+
     '<div class="kstats">'+
     '<div class="kstat"><b class="knum">0</b><span>本局击杀</span></div>'+
     '<div class="kstat"><b class="kcum">0</b><span>累计击杀</span></div>'+
     '<div class="kstat score"><b class="kscore">0</b><span>得分</span></div></div>';
   killsEl.appendChild(kr);
   killEls[f.id]={root:kr,num:kr.querySelector('.knum'),cum:kr.querySelector('.kcum'),
-    score:kr.querySelector('.kscore'),tag:kr.querySelector('.team-tag')};
-
-  var nm=document.createElement('span');
-  nm.className='nm';nm.style.setProperty('--c',f.color);
-  nm.innerHTML='<span class="dot"></span><span class="team-tag '+(fi<2?'a':'b')+'">'+(fi<2?'A队':'B队')+'</span>'+f.full+' <span class="hp"></span>';
-  namesEl.appendChild(nm);
-  nameEls[f.id]={root:nm,hp:nm.querySelector('.hp'),tag:nm.querySelector('.team-tag')};
+    score:kr.querySelector('.kscore'),tag:kr.querySelector('.team-tag'),
+    hp:kr.querySelector('.khp')};
 
   var b=document.createElement('button');
   b.className='bet';b.style.setProperty('--c',f.color);
@@ -2500,13 +2485,9 @@ function updateRosterVisibility(){
   FIGHTERS.forEach(function(f){
     var on=ids.indexOf(f.id)>=0;
     killEls[f.id].root.style.display=on?'':'none';
-    nameEls[f.id].root.style.display=on?'':'none';
     betEls[f.id].style.display=on?'':'none';
-    var tagText=teamOfId(f.id)===0?'A队':'B队';
-    killEls[f.id].tag.textContent=tagText;
-    nameEls[f.id].tag.textContent=tagText;
+    killEls[f.id].tag.textContent=teamOfId(f.id)===0?'A队':'B队';
     killEls[f.id].tag.className='team-tag '+(teamOfId(f.id)===0?'a':'b');
-    nameEls[f.id].tag.className='team-tag '+(teamOfId(f.id)===0?'a':'b');
   });
   if(betId&&ids.indexOf(betId)<0){
     betId=null;
@@ -2519,13 +2500,9 @@ function refreshHUD(){
     killEls[t.id].cum.textContent=seriesKills[t.id];
     killEls[t.id].score.textContent=fighterScore(t.id);
     killEls[t.id].root.classList.toggle('dead',!t.alive);
-    nameEls[t.id].root.classList.toggle('dead',!t.alive);
-    nameEls[t.id].hp.textContent=(t.alive?
-      Math.max(0,Math.ceil(t.hp))+' 血 · 能量 '+Math.floor(t.energy)+'/6':'已淘汰')+
-      ' · 胜 '+fighterWins(t.id)+' · 得分 '+fighterScore(t.id);
-    var tagDisp=isTeamMode()?'':'none';
-    killEls[t.id].tag.style.display=tagDisp;
-    nameEls[t.id].tag.style.display=tagDisp;
+    killEls[t.id].hp.textContent=t.alive?
+      Math.max(0,Math.ceil(t.hp))+' 血':'已淘汰';
+    killEls[t.id].tag.style.display=isTeamMode()?'':'none';
   });
   var sb=document.getElementById('skill'),fb=document.getElementById('fire');
   if(sb&&tanks[0]){
@@ -2543,26 +2520,10 @@ function refreshHUD(){
       ('道具 '+PROP_NAMES[props[0].type]+' · '+Math.ceil(props[0].life)+' 秒后消失')):
     ('下一个道具 '+Math.max(0,Math.ceil(propTimer))+' 秒后刷新');
   rankedIds().forEach(function(id){killsEl.appendChild(killEls[id].root);});
-  var leaderId=activeIds().slice().sort(function(a,b){
-    return wins[b]-wins[a]||seriesKills[b]-seriesKills[a]||seriesDmg[b]-seriesDmg[a];
-  })[0];
-  document.querySelector('.big-tank').style.setProperty('--c',
-    fighterById(isTeamMode()?lineup.a[0]:leaderId).color);
-  document.getElementById('score-left').textContent=
-    isTeamMode()?teamWins.a:wins[leaderId];
-  var roundsDone=(state==='ended'||state==='seriesEnd')?round:round-1;
-  document.getElementById('score-right').textContent=
-    isTeamMode()?teamWins.b:(roundsDone+' / '+SERIES_ROUNDS+' 局');
-  document.getElementById('score-left-label').textContent=
-    isTeamMode()?('A队 · '+teamMembersText(0)):(fighterById(leaderId).name+' 胜场');
-  document.getElementById('alliance-label').firstChild.textContent=
-    isTeamMode()?('B队 · '+teamMembersText(1)+' '):'系列赛已打 ';
-  document.getElementById('rail-round').textContent=
-    state==='seriesEnd'?SERIES_ROUNDS+' 局打完':'第 '+round+' 局';
+  /* 比分与局数只在战场下方常驻一处 */
   document.getElementById('stat-round').textContent=
     state==='seriesEnd'?SERIES_ROUNDS+' 局打完 · 已停赛':
     '第 '+round+' 局 / '+SERIES_ROUNDS;
-  document.getElementById('rail-series').textContent='比分 '+seriesScoreText();
   document.getElementById('stat-series').textContent='比分 '+seriesScoreText();
   document.getElementById('stat-alive').textContent='存活 '+aliveTanks().length+'/'+tanks.length;
   refreshBrainPanel();
@@ -3482,14 +3443,27 @@ function convertEnergy(t){
   refreshHUD();
   return true;
 }
+/* 炮口位置:贴墙开火时炮口(车心外 30)可能越过墙线,子弹/激光就会在墙
+   另一侧出生、看起来穿墙。沿炮塔方向查第一面墙,出生点钳在墙前 2 单位,
+   贴墙打出的子弹照常撞墙反弹/销毁/碎片。 */
+function muzzlePoint(t){
+  var dx=Math.cos(t.turret),dy=Math.sin(t.turret),len=30;
+  for(var i=0;i<ALL_WALLS.length;i++){
+    var w=ALL_WALLS[i];
+    var ix=segIntersect(t.x,t.y,t.x+dx*30,t.y+dy*30,w.x1,w.y1,w.x2,w.y2);
+    if(ix)len=Math.min(len,Math.max(4,ix.t*30-2));
+  }
+  return{x:t.x+dx*len,y:t.y+dy*len};
+}
 function spawnBullet(t,angle,opts){
   opts=opts||{};
   if(t&&t.stats)t.stats.shots++;
   var speed=opts.speed||560;
-  bullets.push({x:t.x+Math.cos(t.turret)*30,y:t.y+Math.sin(t.turret)*30,
+  var mp=muzzlePoint(t);
+  bullets.push({x:mp.x,y:mp.y,
     vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,owner:t,bounced:!!opts.bounced,age:0,
     life:opts.life||4.5,homing:!!opts.homing,target:opts.target||null,
-    shrapnel:!!opts.shrapnel,fragment:!!opts.fragment,
+    shrapnel:!!opts.shrapnel,fragment:!!opts.fragment,wallSide:null,
     dmg:opts.dmg||t.dmg,color:t.color,trail:[]});
 }
 /* 激光:瞬间折射的细红线,最多反弹 6 次,整条路径同时显现后消失;
@@ -3545,7 +3519,7 @@ function fireLaser(t){
   t.laser--;t.laserHoldT=0;t.laserGoal=null;t.laserChargeT=0;t.laserTarget=null;
   var errMul=(isPlayerTank(t)&&!matchMode())?0.35:1;
   var a=t.turret+rand(-1,1)*Math.min(t.cfg.aimErr*(0.06+0.05*(t.laserBounces||0)),0.012)*errMul;   /* 折射越多角度越难算准 */
-  var sx=t.x+Math.cos(t.turret)*30,sy=t.y+Math.sin(t.turret)*30;
+  var mp=muzzlePoint(t),sx=mp.x,sy=mp.y;
   var tr=traceLaser(sx,sy,a,t,6);
   lasers.push({pts:tr.pts,t:0.38,life:0.38});
   for(var i=1;i<tr.pts.length-1;i++)
@@ -3624,7 +3598,8 @@ function fire(t){
   }
   t.fireT=t.cfg.fireCd*(t.cdMul||1)*(t.rapidT>0?0.42:1)*rand(0.9,1.15);
   t.flashT=0.06;
-  spawnParticles(t.x+Math.cos(t.turret)*34,t.y+Math.sin(t.turret)*34,3,'#e8833a',110,0.14,2.2);
+  var fmp=muzzlePoint(t);
+  spawnParticles(fmp.x,fmp.y,3,'#e8833a',110,0.14,2.2);
 }
 /* 道具照第 3 期:至少 7 种(地雷/连发/三连发/追踪弹/护盾/激光/破片弹)+ 本版的回血包;
    地面是彩色描边圆角方框,捡到后小图标浮在头顶表示捏着,用掉才消失 */
@@ -4185,6 +4160,23 @@ function onWallHit(b){
   spawnParticles(b.x,b.y,4,'#141310',100,0.2,1.8);
   beep(620,0.07,'sine',0.03);
 }
+/* 子弹与墙:每小步内按剩余行程连续走——撞墙后反射并继续走完剩余距离,
+   墙角同时撞两面墙就双向反射;破片在撞墙点出生(不再偏移 6 单位,免得
+   越过相邻的垂直墙);命中坦克前查墙——隔着墙不算命中(坦克贴墙另一侧时
+   子弹在墙面上也曾被判命中,看起来像穿墙打人)。追踪弹撞墙毁、破片弹
+   撞墙碎,其余(含三连发/连发/碎片)撞墙反弹,谁都不穿墙。 */
+function wallSideSign(x,y,w){return w.vert?Math.sign(x-w.x1):Math.sign(y-w.y1);}
+function bulletBlockedByWall(b,t){
+  if(b.wallSide){
+    var w=b.wallSide.w;
+    var along=w.vert?t.y:t.x;
+    var lo=w.vert?Math.min(w.y1,w.y2):Math.min(w.x1,w.x2);
+    var hi=w.vert?Math.max(w.y1,w.y2):Math.max(w.x1,w.x2);
+    var ts=wallSideSign(t.x,t.y,w);
+    if(ts&&ts!==b.wallSide.sign&&along>=lo&&along<=hi)return true;
+  }
+  return !los(b.x,b.y,t.x,t.y);
+}
 function updateBullets(dt,cosmetic){
   var steps=3,sdt=dt/steps;
   for(var s=0;s<steps;s++){
@@ -4200,48 +4192,70 @@ function updateBullets(dt,cosmetic){
         var bs=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
         b.vx=Math.cos(na)*bs;b.vy=Math.sin(na)*bs;
       }
-      var nx=b.x+b.vx*sdt,ny=b.y+b.vy*sdt,dead=false;
-      /* 撞细线墙/边框:在交点反射 */
-      var hit=null,hitWall=null;
-      for(var wi=0;wi<ALL_WALLS.length;wi++){
-        var w=ALL_WALLS[wi];
-        var ix=segIntersect(b.x,b.y,nx,ny,w.x1,w.y1,w.x2,w.y2);
-        if(ix&&(!hit||ix.t<hit.t)){hit=ix;hitWall=w;}
-      }
-      if(hit){
+      var remain=sdt,dead=false,guard=0;
+      while(remain>1e-9&&!dead&&guard++<6){
+        var nx=b.x+b.vx*remain,ny=b.y+b.vy*remain;
+        var hit=null,hitWall=null,hitVert=false,hitHoriz=false;
+        for(var wi=0;wi<ALL_WALLS.length;wi++){
+          var w=ALL_WALLS[wi];
+          var ix=segIntersect(b.x,b.y,nx,ny,w.x1,w.y1,w.x2,w.y2);
+          if(!ix)continue;
+          if(!hit||ix.t<hit.t-1e-9){
+            hit=ix;hitWall=w;hitVert=w.vert;hitHoriz=!w.vert;
+          }else if(Math.abs(ix.t-hit.t)<=1e-9){
+            if(w.vert)hitVert=true;else hitHoriz=true;   /* 墙角:两面墙一起算 */
+          }
+        }
+        if(!hit){b.x=nx;b.y=ny;remain=0;break;}
+        var px=b.x,py=b.y;
         b.x=hit.x;b.y=hit.y;
+        remain*=Math.max(0,1-hit.t);
         if(b.homing){
           /* 追踪弹撞墙就毁——把弹引向墙是正经躲法 */
           spawnParticles(b.x,b.y,10,'#2f7fc4',170,0.35,2.6);
           beep(500,0.09,'sine',0.03,220);
           dead=true;
         }else if(b.shrapnel){
-          /* 破片弹撞墙碎成 5 片,沿反射方向散开 */
-          var rvx=hitWall.vert?-b.vx:b.vx,rvy=hitWall.vert?b.vy:-b.vy;
+          /* 破片弹撞墙碎成 5 片,沿反射方向散开,在撞墙点出生 */
+          var rvx=hitVert?-b.vx:b.vx,rvy=hitHoriz?-b.vy:b.vy;
           var baseA=Math.atan2(rvy,rvx);
+          var fragSide={w:hitWall,sign:wallSideSign(px,py,hitWall)};
           for(var fi=0;fi<5;fi++){
             var fa=baseA+(fi-2)*0.24;
-            bullets.push({x:b.x+Math.cos(fa)*6,y:b.y+Math.sin(fa)*6,
+            bullets.push({x:b.x,y:b.y,
               vx:Math.cos(fa)*520,vy:Math.sin(fa)*520,owner:b.owner,bounced:true,age:0,
               life:1.15,homing:false,target:null,shrapnel:false,fragment:true,
+              wallSide:fragSide.sign?fragSide:null,
               dmg:9,color:b.color,trail:[]});
           }
           spawnParticles(b.x,b.y,14,'#6d4fc4',210,0.35,2.6);
           beep(980,0.12,'square',0.035,320);
           dead=true;
         }else{
-          if(hitWall.vert)b.vx=-b.vx;else b.vy=-b.vy;
+          var sign=wallSideSign(px,py,hitWall);
+          if(hitVert)b.vx=-b.vx;
+          if(hitHoriz)b.vy=-b.vy;
+          if(sign)b.wallSide={w:hitWall,sign:sign};
           onWallHit(b);
-          b.x+=b.vx*sdt*0.4;b.y+=b.vy*sdt*0.4;
+          /* 从墙面点继续走剩余行程;segIntersect 不计 t=0 的出发点,
+             不会把刚反弹的这面墙重复触发 */
         }
-      }else{b.x=nx;b.y=ny;}
+      }
+      /* 子弹绕过墙端后,旧墙的侧别记录作废 */
+      if(b.wallSide){
+        var sw=b.wallSide.w;
+        var salong=sw.vert?b.y:b.x;
+        var slo=sw.vert?Math.min(sw.y1,sw.y2):Math.min(sw.x1,sw.x2);
+        var shi=sw.vert?Math.max(sw.y1,sw.y2):Math.max(sw.x1,sw.x2);
+        if(salong<slo||salong>shi)b.wallSide=null;
+      }
       if(!dead&&!cosmetic){
         for(var ti=0;ti<tanks.length;ti++){
           var t=tanks[ti];
           if(!t.alive)continue;
           if(t===b.owner&&!b.bounced&&b.age<0.3)continue;
-          /* 命中自己/队友:子弹消失、不掉血,被命中的那辆扣 2 格能量(damageTank 结算) */
-          if(dist(b.x,b.y,t.x,t.y)<t.r+3){
+          /* 隔墙不命中;命中自己/队友子弹消失、不掉血,被命中的扣 2 格能量 */
+          if(dist(b.x,b.y,t.x,t.y)<t.r+3&&!bulletBlockedByWall(b,t)){
             damageTank(t,b.dmg,b);
             dead=true;break;
           }
@@ -4256,7 +4270,7 @@ function updateBullets(dt,cosmetic){
   }
 }
 
-/* ================= 绘制:米色纸面 + 黑色细线 ================= */
+/* ================= 绘制/* ================= 绘制:米色纸面 + 黑色细线 ================= */
 function rr(x,y,w,h,r){
   ctx.beginPath();
   ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
@@ -4415,7 +4429,8 @@ function draw(){
   /* 激光蓄力瞄准线:给目标变向躲避的机会 */
   tanks.forEach(function(t){
     if(!t.alive||!t.laserAim)return;
-    var tr=traceLaser(t.x+Math.cos(t.turret)*30,t.y+Math.sin(t.turret)*30,t.turret,t,6);
+    var mp2=muzzlePoint(t);
+    var tr=traceLaser(mp2.x,mp2.y,t.turret,t,6);
     ctx.save();
     ctx.strokeStyle='rgba(232,62,140,0.55)';ctx.lineWidth=2;
     ctx.setLineDash([7,7]);
@@ -4648,13 +4663,13 @@ function modeNoteText(){
   if(mode==='player')
     return '你亲自开 '+fighterById(playerId).name+'(A 组第一家),'+
       fighterById(lineup.a[1]).name+' 是你的 AI 队友,对面是 '+teamMembersText(1)+
-      ':电脑用 WASD/方向键移动、鼠标瞄准、按住鼠标或空格开炮;手机用左手摇杆 + 开炮按钮,炮塔自动瞄准。每发炮弹耗 1 格能量(满 6 格),打空了找掩体回能量;满能量按 E 或点「护罩」激发护罩(耗 6 格),或按 R / 点「回血」消耗 3 格能量恢复 20% 血量;道具只能带一个,用掉才能捡下一个,捡到激光下一炮就是激光(命中打掉一半血量),捡到地雷按 Q 或点「地雷」按钮放置。想换队友或对手,在上方改 A、B 组阵容再点开赛。打满 20 局停赛出总结算,点「再来一个系列赛」才重开。';
+      ':电脑用 WASD/方向键移动、鼠标瞄准、按住鼠标或空格开炮;手机用左手摇杆 + 开炮按钮,炮塔自动瞄准。每发炮弹耗 1 格能量(满 6 格),打空了找掩体回能量;满能量按 E 或点「护罩」激发护罩(耗 6 格),或按 R / 点「回血」消耗 3 格能量恢复 20% 血量;道具只能带一个,用掉才能捡下一个,捡到激光下一炮就是激光(命中打掉一半血量),捡到地雷按 Q 或点「地雷」按钮放置。想换队友或对手,展开下方「阵容选择」改 A、B 组阵容再点开赛。打满 20 局停赛出总结算,点「再来一个系列赛」才重开。';
   if(mode==='2v2')
     return '2 对 2 组队:A 队 '+teamMembersText(0)+'(左侧出生)对 B 队 '+teamMembersText(1)+
-      '(右侧出生)。队友会集火同一个目标、优先补残血,自己的子弹/激光打中自己或队友都不掉血、不耗护盾,但子弹会消失、被命中的那辆扣 2 格能量;一队两辆全灭才算输。每一局随机刷新新地图,地图中心对称保证公平,20 局系列赛看哪队拿下更多局,打满停赛出总结算,点「再来一个系列赛」才重开。想换搭配,在上方点选 A、B 组阵容再点开赛。';
+      '(右侧出生)。队友会集火同一个目标、优先补残血,自己的子弹/激光打中自己或队友都不掉血、不耗护盾,但子弹会消失、被命中的那辆扣 2 格能量;一队两辆全灭才算输。每一局随机刷新新地图,地图中心对称保证公平,20 局系列赛看哪队拿下更多局,打满停赛出总结算,点「再来一个系列赛」才重开。想换搭配,展开下方「阵容选择」点选 A、B 组阵容再点开赛。';
   return formatLabel()+':'+lineupText()+' 上场,各打各的,没有队友;反弹打中自己不掉血,但扣 2 格能量。'+
     (formatCount===2?'两辆在对角出生,活到最后的拿下这一局。':'活到最后的拿下这一局,出生角每局轮换。')+
-    '每一局随机刷新新地图,20 局系列赛,打满停赛出总结算,点「再来一个系列赛」才重开。想换上场阵容,在上方点选再点开赛。';
+    '每一局随机刷新新地图,20 局系列赛,打满停赛出总结算,点「再来一个系列赛」才重开。想换上场阵容,展开下方「阵容选择」点选再点开赛。';
 }
 function draftValid(){
   if(mode==='ffa')return draft.ffa.length===formatCount;
@@ -4711,7 +4726,6 @@ function refreshSetupUI(){
     document.getElementById('mode-'+k).setAttribute('aria-pressed',k===fmtKey?'true':'false');
   });
   document.getElementById('touch').classList.toggle('on',mode==='player');
-  document.getElementById('rail-mode').textContent=formatLabel();
   modeNote.textContent=modeNoteText();
   var box=document.getElementById('lineup-groups');
   box.innerHTML='';
@@ -4888,7 +4902,7 @@ function briefFor(f){
 '## 规则要点',
 '- 能量 6 格：每开一炮耗 1 格（激光/三连发一炮也算 1 格），满格正好连发 6 发；能量空了打不出炮。停火 0.45 秒后开始回能量，约 1.2 秒回 1 格。',
 '- 能量满格时二选一：skill:"shield" 耗光 6 格激发护罩，3 秒无敌并加速 18%；skill:"heal" 耗 3 格恢复 20% 血量（两次转化间隔至少 20 秒，引擎强制）。',
-'- 子弹速度 560，撞墙反弹不限次数，发射 4.5 秒后消失；反弹回来的子弹能打中自己。打中自己或队友都不掉血：普通弹、折射反弹弹、追踪弹、三连发、破片弹或激光命中自己/队友时，被打者不扣血、不消耗护盾、不计得分，但子弹命中即消失（不会穿过队友），被命中的那辆扣 2 格能量（下限 0，不是开枪者扣）。所以队友挡在弹道上要停火或换角度，折射路线也要避开自己和队友，免得害队友/自己掉能量。地雷自己/队友不触发、不扣能量。炮塔转速有限，瞄准方向和炮塔夹角够小引擎才真正开火。',
+'- 子弹速度 560，撞墙反弹不限次数，发射 4.5 秒后消失；所有子弹都不会穿墙（贴墙开火也在墙前出生，追踪弹撞墙毁、破片弹撞墙碎、其余撞墙反弹，隔墙不算命中）；反弹回来的子弹能打中自己。打中自己或队友都不掉血：普通弹、折射反弹弹、追踪弹、三连发、破片弹或激光命中自己/队友时，被打者不扣血、不消耗护盾、不计得分，但子弹命中即消失（不会穿过队友），被命中的那辆扣 2 格能量（下限 0，不是开枪者扣）。所以队友挡在弹道上要停火或换角度，折射路线也要避开自己和队友，免得害队友/自己掉能量。地雷自己/队友不触发、不扣能量。炮塔转速有限，瞄准方向和炮塔夹角够小引擎才真正开火。',
 '- 道具一次只刷新一个，10 秒没人捡就消失，捡走/消失后 3~5 秒刷下一个；每辆坦克只能带一个道具，消耗掉才能捡下一个（回血包捡到即消耗、不占位；接近满血时引擎不会让你吃掉回血包）。开局约 4~6 秒刷第一个。',
 '- 8 种道具：laser 激光（下一炮变激光，瞬间折射最多 6 次，命中打掉目标一半血量，见下方激光用法）；homing 追踪弹（下 2 发，速度 465，转弯约 86°/秒，撞墙就毁）；shield 护盾（挡下一次攻击含激光）；rapid 连发（6 秒开炮间隔变为 42%）；triple 三连发（下 2 炮每炮 3 发，每发伤害为普通的 55%）；mine 地雷（捏在手里，action.mine=true 布在车身后方，待机 0.7 秒后敌军靠近 36 单位触发，范围伤害最高约 72，队友和自己不触发；地雷对敌方隐藏，敌方快照里看不到你的雷、不知道你埋没埋，踩中才知道）；shrapnel 破片弹（下一发撞墙碎成 5 片，每片伤害 9）；repair 回血包（恢复 30% 血量）。',
 '- 激光用法：捏着激光时返回 laserCharge:true 和 laserAngle:弧度，引擎强制停稳蓄力 0.35 秒，期间瞄准线对所有人可见（目标能变向躲），炮塔对准后你再返回 fire:true（或从一开始就 fire:true，引擎会等蓄力完成再发射）。蓄力中途改角度超过 0.03 弧度要重新蓄力。激光折射越多角度误差越大。捏着激光时随便 fire:true 会把激光按瞄准方向打出去，浪费由你自己避免。',
