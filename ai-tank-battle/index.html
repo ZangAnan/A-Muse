@@ -343,7 +343,7 @@
       <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 黑色尖刺。捏在手里布下，<b>对敌方隐藏</b>（敌方不知道有没有埋、埋在哪，观战能看到、圈边是埋雷方颜色），踩中爆炸，<b>最高 72 点伤害</b>、离爆心越远越低</span></div>
       <div><span class="swatch" style="color:#6d4fc4;border-radius:7px">✦</span><span><b>破片弹</b> 紫色碎片星。下一发<b>撞墙碎成 5 片</b>散射，<b>每片 9 点伤害</b>，碎片再撞墙照常反弹</span></div>
       <div><span class="swatch" style="color:#1d9d63;border-radius:7px">+</span><span><b>回血包</b> 绿色十字。捡到即恢复 <b>30% 血量</b>，不占道具位</span></div>
-      <div><span class="swatch" style="color:#0e8fa3">▰</span><span><b>能量条</b> 车身下方青色格，共 6 格，每发炮弹耗 1 格，空了打不出炮；停火片刻后回能量</span></div>
+      <div><span class="swatch" style="color:#0e8fa3">▰</span><span><b>能量条</b> 血条正下方青色细条，刻度分成 6 格，每发炮弹耗 1 格，空了打不出炮；满格整条发亮，停火片刻后回能量</span></div>
       <div><span class="swatch" style="color:#0e8fa3">罩</span><span><b>能量护罩</b> 能量满格激发，耗光 6 格，3 秒无敌并加速（与回血二选一）</span></div>
       <div><span class="swatch" style="color:#1d9d63">↻</span><span><b>能量转化</b> 能量满格时消耗 3 格，恢复 20% 血量（与护罩二选一）</span></div>
     </div>
@@ -357,7 +357,7 @@
   <details class="panel fold">
     <summary>规则说明</summary>
     <div class="fold-body">
-      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶的条是血量，车身下方青色格是能量。</p>
+      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶粗条是血量，紧贴其正下方的青色细条是能量（刻度分 6 格，满格发亮）。</p>
   <p class="foot-note" id="mode-note"></p>
   <p class="foot-note">组队规则：队友之间不会互相瞄准，AI 会集火队友正在打的目标；但子弹和激光不会穿过队友——自己打出的子弹（普通弹、折射反弹弹、追踪弹、三连发、破片弹）或激光命中自己或队友时，被打者不掉血、不消耗护盾，子弹命中即消失，被命中的那辆扣 2 格能量（能量不够扣到 0 为止）。混战/单挑里反弹打中自己同理。地雷自己和队友不触发、也不扣能量。坦克之间有碰撞体积，不能叠在一起，挤到一起会互相推开（激光蓄力站定的那辆不动，由对方让开）。车身外圈橙色是 A 队、蓝色是 B 队，名字前也标了 [A]/[B]。</p>
     </div>
@@ -4576,42 +4576,73 @@ function drawTank(t){
     ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.stroke();
   }
   ctx.restore();
-  /* 头顶:名字 + 血条(绿->黄->红);车身下方是能量条 */
+  /* 血蓝双条(参考 MOBA/格斗游戏):名字在上,粗血条居中,
+     细能量条紧贴血条正下方,两条同宽、左对齐,共用一块深色底板。
+     贴近上边缘时整组翻到车身下方,避免被裁切或压住车身。 */
   var label=(isTeamMode()?'['+(t.team===0?'A':'B')+'] ':'')+t.label+(isPlayerTank(t)?' (你)':'');
-  var labelY=clamp(t.y-42,14,H-34);
+  var below=t.y<64;
+  var labelY=below?t.y+28:t.y-46;
   ctx.font='700 13px "PingFang SC",sans-serif';
   ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(247,234,208,0.85)';
+  ctx.strokeText(label,clamp(t.x,62,W-62),labelY);
   ctx.fillStyle='#141310';
   ctx.fillText(label,clamp(t.x,62,W-62),labelY);
-  var hpW=54,hpH=7,hpX=clamp(t.x-hpW/2,4,W-hpW-4),hpY=labelY+9;
+  var barW=56,hpH=8,enH=4,barGap=2,pad=2;
+  var plateW=barW+pad*2,plateH=hpH+barGap+enH+pad*2;
+  var plateX=clamp(t.x-plateW/2,4,W-plateW-4),plateY=labelY+8;
+  var barX=plateX+pad,hpY=plateY+pad,enY=hpY+hpH+barGap;
   var hpPct=clamp(t.hp/t.maxHp,0,1);
-  ctx.fillStyle='rgba(20,19,16,0.72)';
-  rr(hpX-2,hpY-2,hpW+4,hpH+4,4);ctx.fill();
-  ctx.fillStyle='rgba(247,234,208,0.30)';
-  ctx.fillRect(hpX,hpY,hpW,hpH);
-  ctx.fillStyle=hpPct>0.5?'#1d9d63':(hpPct>0.25?'#e8a13a':'#d64545');
-  if(hpPct>0)ctx.fillRect(hpX,hpY,hpW*hpPct,hpH);
-  /* 能量条:车身下方 6 格,满格发亮提示技能就绪,不足 1 格闪红 */
-  var barW=46,segW=barW/6,barX=clamp(t.x-barW/2,4,W-barW-4);
-  var barY=clamp(t.y+21,4,H-10);
   var full=t.energy>=5.99;
-  ctx.fillStyle='rgba(20,19,16,0.62)';
-  rr(barX-2,barY-2,barW+4,9,4);ctx.fill();
-  if(full){
-    ctx.strokeStyle='rgba(25,184,214,'+(0.6+Math.sin(performance.now()/110)*0.4)+')';
-    ctx.lineWidth=2;rr(barX-2,barY-2,barW+4,9,4);ctx.stroke();
-  }
-  for(var si=0;si<6;si++){
-    var fill=clamp(t.energy-si,0,1);
-    ctx.fillStyle='rgba(247,234,208,0.28)';
-    ctx.fillRect(barX+si*segW+0.8,barY,segW-1.6,5);
-    if(fill>0){
-      ctx.fillStyle=t.energy<1
-        ?(Math.sin(performance.now()/120)>0?'#d64545':'#f08a8a')
-        :(full?'#19b8d6':'#0e8fa3');
-      ctx.fillRect(barX+si*segW+0.8,barY,(segW-1.6)*fill,5);
+  var nowMs=performance.now();
+  /* 掉血残影:刚掉的血先留一段浅色,停顿片刻再慢慢追上(格斗游戏式) */
+  if(t._ghostPct===undefined||t._ghostPct<hpPct){t._ghostPct=hpPct;t._ghostAt=nowMs;}
+  else if(t._ghostPct>hpPct){
+    if(t._ghostAt===undefined)t._ghostAt=nowMs;
+    if(t._lastHpPct!==undefined&&hpPct<t._lastHpPct-0.001)t._ghostAt=nowMs+350;
+    if(nowMs>t._ghostAt){
+      var dtG=Math.min(0.05,(nowMs-(t._ghostTick||nowMs))/1000);
+      t._ghostPct=Math.max(hpPct,t._ghostPct-dtG*0.45);
     }
   }
+  t._ghostTick=nowMs;t._lastHpPct=hpPct;
+  /* 共用底板:满能量时整块描边呼吸发亮,提示技能就绪 */
+  ctx.fillStyle='rgba(20,19,16,0.78)';
+  rr(plateX,plateY,plateW,plateH,4);ctx.fill();
+  ctx.strokeStyle=full
+    ?'rgba(25,184,214,'+(0.55+Math.sin(nowMs/110)*0.45)+')'
+    :'rgba(247,234,208,0.28)';
+  ctx.lineWidth=full?2:1;
+  rr(plateX,plateY,plateW,plateH,4);ctx.stroke();
+  /* 血条(粗):绿->黄->红,残影段在当前血量右侧 */
+  ctx.fillStyle='rgba(247,234,208,0.30)';
+  ctx.fillRect(barX,hpY,barW,hpH);
+  if(t._ghostPct>hpPct){
+    ctx.fillStyle='rgba(245,230,200,0.92)';
+    ctx.fillRect(barX+barW*hpPct,hpY,barW*(t._ghostPct-hpPct),hpH);
+  }
+  ctx.fillStyle=hpPct>0.5?'#1d9d63':(hpPct>0.25?'#e8a13a':'#d64545');
+  if(hpPct>0)ctx.fillRect(barX,hpY,barW*hpPct,hpH);
+  if(hpPct>0){
+    ctx.fillStyle='rgba(255,255,255,0.28)';
+    ctx.fillRect(barX,hpY,barW*hpPct,2);
+  }
+  /* 能量条(细,约为血条一半高):青色,5 道刻度线分成 6 格;
+     满格高亮,不足 1 格变暗红提示打不出炮 */
+  ctx.fillStyle='rgba(247,234,208,0.26)';
+  ctx.fillRect(barX,enY,barW,enH);
+  var enPct=clamp(t.energy/6,0,1);
+  if(enPct>0){
+    ctx.fillStyle=t.energy<1
+      ?(Math.sin(nowMs/140)>0?'#a84444':'#7c3535')
+      :(full?'#19b8d6':'#0e8fa3');
+    ctx.fillRect(barX,enY,barW*enPct,enH);
+    ctx.fillStyle='rgba(255,255,255,'+(full?0.55:0.30)+')';
+    ctx.fillRect(barX,enY,barW*enPct,1);
+  }
+  ctx.fillStyle='rgba(20,19,16,0.60)';
+  for(var si=1;si<6;si++)
+    ctx.fillRect(barX+barW*si/6-0.5,enY,1,enH);
   var statusText='',statusColor='#0e8fa3';
   if(t.laserAim&&!(isPlayerTank(t))){
     statusText='激光瞄准中';statusColor='#e83e8c';
@@ -4625,10 +4656,15 @@ function drawTank(t){
   }else if(t.intent&&t.brainActive){
     statusText=t.intent;statusColor='#4a4436';
   }
+  /* 状态文字与道具图标避开双条:正常在名字上方,贴上边缘翻转时排到双条下方 */
+  var iconY=below?plateY+plateH+12:(labelY>34?labelY-17:clamp(t.y+40,14,H-12));
+  var statusY=below?iconY+19:(labelY>52?labelY-36:clamp(t.y+58,10,H-8));
   if(statusText){
     ctx.font='800 12px "PingFang SC",sans-serif';
+    ctx.lineWidth=3;ctx.strokeStyle='rgba(247,234,208,0.85)';
+    ctx.strokeText(statusText,clamp(t.x,44,W-44),clamp(statusY,10,H-8));
     ctx.fillStyle=statusColor;
-    ctx.fillText(statusText,clamp(t.x,44,W-44),labelY>52?labelY-36:clamp(t.y+58,10,H-8));
+    ctx.fillText(statusText,clamp(t.x,44,W-44),clamp(statusY,10,H-8));
   }
   /* 头顶捏着的道具小图标(照第 3 期):用掉才消失 */
   var held=[];
@@ -4640,7 +4676,6 @@ function drawTank(t){
   if(t.shieldCharge>0)held.push({type:'shield',color:'#2f7fc4'});
   if(t.rapidT>0)held.push({type:'rapid',color:'#e8833a'});
   if(held.length){
-    var iconY=labelY>34?labelY-17:clamp(t.y+40,14,H-12);
     var startX=clamp(t.x,30,W-30)-(held.length-1)*13;
     held.forEach(function(h,hi){
       drawPropIcon(h.type,h.color,startX+hi*26,iconY,10);
