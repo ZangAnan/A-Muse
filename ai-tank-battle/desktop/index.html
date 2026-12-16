@@ -22,19 +22,30 @@
     font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     -webkit-tap-highlight-color:transparent;}
-  .wrap{max-width:1760px;margin:0 auto;padding:6px 6px 24px}
+  .wrap{max-width:1760px;margin:0 auto;padding:4px 4px 20px}
   button{font:inherit;cursor:pointer;min-height:36px}
   button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-  .bar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between;
-    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:5px 8px;box-shadow:var(--shadow);margin:8px auto 0;
-    max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
+  .bar{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;justify-content:space-between;
+    background:rgba(20,19,16,.9);color:#f2ecd9;border:1px solid var(--line);border-radius:var(--radius);
+    backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);
+    padding:4px 8px 5px;box-shadow:var(--shadow);margin:5px auto 0;
+    max-width:min(100%,calc((100dvh - 132px)*2 + 158px))}
   .seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
   .seg button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:5px 11px;
     font-weight:700;font-size:13px;min-height:32px;white-space:nowrap}
   .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .bar-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .bar-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .bar .seg{background:rgba(242,236,217,.08);border-color:rgba(242,236,217,.2);padding:2px}
+  .bar .seg button{color:#d3c9ab;min-height:27px;padding:3px 10px;font-size:12.5px}
+  .bar .seg button[aria-pressed="true"]{background:#ffd94d;color:#141310}
+  .bar .btn{background:rgba(64,60,50,.55);color:#f2ecd9;border-color:rgba(242,236,217,.25);
+    min-height:29px;padding:3px 10px;font-size:12.5px}
+  .bar .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bar .btn[aria-pressed="true"]{background:#f2ecd9;color:#141310;border-color:#f2ecd9}
+  .bar .event-strip{color:#b8ae94;font-size:10px}
+  .bar .ev-track{height:11px}
+  .bar .ev-track::before{background:rgba(242,236,217,.22)}
   .btn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);
     border-radius:11px;padding:5px 11px;font-weight:700;font-size:13px;min-height:32px}
   .btn:active{transform:translateY(1px)}
@@ -70,56 +81,164 @@
   /* ---- stage: arena takes the stage, one slim kill rail beside it.
      Arena width is capped by viewport height so the whole field stays
      on screen; score/round live only in the arena foot bar. ---- */
-  .stage{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:8px;align-items:stretch;
-    max-width:100%;max-width:min(100%,calc((100dvh - 148px)*2 + 194px));margin:0 auto}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:6px;align-items:stretch;
+    max-width:100%;max-width:min(100%,calc((100dvh - 132px)*2 + 158px));margin:0 auto}
   .rail{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:9px 10px;display:flex;flex-direction:column;gap:5px}
-  .rail .rail-title{font-weight:900;font-size:13.5px;line-height:1.35}
-  .kill-sort{font-size:11.5px;color:var(--muted);font-weight:700}
-  .kill-formula{font-size:11px;color:var(--muted);font-weight:700;line-height:1.5}
-  .kill-row{padding:6px 2px;border-top:1px dashed var(--line)}
-  .kill-row .khp{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+    box-shadow:var(--shadow);padding:8px 8px;display:flex;flex-direction:column;gap:4px}
+  .rail .rail-title{font-weight:900;font-size:13px;line-height:1.35}
+  .kill-sort{font-size:11px;color:var(--muted);font-weight:700}
+  .kill-formula{font-size:10px;color:var(--muted);font-weight:700;line-height:1.45}
+  .kill-row{padding:5px 1px;border-top:1px dashed var(--line)}
+  .kill-row .khp{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
   .kill-row.dead{opacity:.42;filter:grayscale(.8)}
   .khead{display:flex;align-items:center;gap:5px}
-  .kill-row .kname{font-size:13px;font-weight:900;white-space:nowrap}
-  .kstats{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:4px;margin-top:6px;text-align:center}
-  .kstat{background:var(--panel2);border-radius:8px;padding:4px 1px 3px}
-  .kstat b{display:block;font-size:15.5px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
-  .kstat span{font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap}
-  .kstat.score b{color:var(--accent)}
+  .kill-row .kname{font-size:12.5px;font-weight:900;white-space:nowrap}
+  .kstats{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:3px;margin-top:5px;text-align:center}
+  .kstat{background:var(--panel2);border-radius:8px;padding:3px 0 2px;min-width:0}
+  .kstat b{display:block;font-size:14.5px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kstat span{font-size:9.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .kstat.score b,.kstat.cum b{color:var(--accent)}
+  .kstat.cum span{color:var(--accent)}
   .kill-row .dot{width:12px;height:12px;border-radius:3px;background:var(--c);
     border:1.5px solid #141310;flex:none}
-  .team-tag{font-size:11px;font-weight:900;color:#fff;border-radius:5px;
-    padding:1px 5px;flex:none;white-space:nowrap}
+  .team-tag{font-size:10px;font-weight:900;color:#fff;border-radius:5px;
+    padding:1px 4px;flex:none;white-space:nowrap}
   .team-tag.a{background:#e8833a}
   .team-tag.b{background:#2f7fc4}
 
   /* ---- 局末结算面板 ---- */
-  .round-stats{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:5;
-    background:rgba(20,19,16,.9);color:#f2ecd9;border:1px solid rgba(242,236,217,.25);
+  .round-stats{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+    background:rgba(20,19,16,.7);color:#f2ecd9;border:1px solid rgba(242,236,217,.3);
     border-radius:14px;padding:14px 18px 10px;min-width:min(540px,94%);
-    box-shadow:0 14px 36px rgba(0,0,0,.4);pointer-events:none}
+    max-height:96%;overflow-y:auto;
+    backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);
+    box-shadow:0 14px 36px rgba(0,0,0,.35);pointer-events:auto}
   .round-stats[hidden]{display:none}
   .rs-title{font-weight:900;font-size:17px;text-align:center;margin-bottom:6px}
   .rs-title .rs-mvp{color:#ffd94d}
-  .rs-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:3px 16px;
+  .rs-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,auto);gap:3px 16px;
     align-items:center;font-size:13.5px;padding:5px 0;
     border-top:1px dashed rgba(242,236,217,.25);font-variant-numeric:tabular-nums}
-  .rs-row.head{color:#b8ae94;font-size:12px;font-weight:800;border-top:0}
+  .rs-row.head{color:#cdc3a6;font-size:12px;font-weight:800;border-top:0}
   .rs-name{font-weight:900;display:flex;gap:7px;align-items:center;white-space:nowrap;overflow:hidden}
   .rs-name .dot{width:11px;height:11px;border-radius:3px;border:1.5px solid #141310;flex:none}
   .rs-row .rs-star{color:#ffd94d;font-weight:900}
+  .rs-row .rs-cum{color:#ffd94d;font-weight:900}
   .rs-series{text-align:center;color:#ffd94d;font-weight:900;font-size:14px;margin:2px 0 7px;line-height:1.5}
   .round-stats.final{top:50%;pointer-events:auto;min-width:min(640px,96%);
     max-height:94%;overflow-y:auto;padding-bottom:16px}
   .rs-row.final-row{grid-template-columns:minmax(0,1.5fr) repeat(4,auto)}
   .rs-row.final-row .rs-name{white-space:normal;line-height:1.3}
-  .rs-formula{text-align:center;color:#b8ae94;font-size:12px;font-weight:700;margin-top:9px;line-height:1.55}
+  .rs-formula{text-align:center;color:#cdc3a6;font-size:12px;font-weight:700;margin-top:9px;line-height:1.55}
   .rs-again{display:block;margin:12px auto 2px;background:#d64545;color:#fff;border:0;
     border-radius:11px;padding:12px 26px;font-size:16px;font-weight:900;min-height:48px}
   .rs-again:active{transform:translateY(1px)}
+  .rs-mvp-card{display:flex;align-items:center;gap:12px;background:rgba(255,217,77,.1);
+    border:1px solid rgba(255,217,77,.45);border-radius:12px;padding:9px 14px 9px 10px;margin-bottom:9px}
+  .rs-mvp-badge{width:46px;height:46px;border-radius:11px;flex:none;display:grid;place-items:center;
+    font-size:24px;color:#141310;border:2px solid rgba(242,236,217,.7)}
+  .rs-mvp-name{font-size:19px;font-weight:900;line-height:1.25}
+  .rs-mvp-name .rs-mvp-tag{color:#ffd94d}
+  .rs-mvp-sub{font-size:12.5px;color:#d8d0ba;font-weight:700;line-height:1.45}
+  .rs-bet{text-align:center;font-size:13.5px;font-weight:800;margin-top:9px;color:#e8dfc8}
+  .rs-bet b{color:#ffd94d}
+  .rs-hl{margin-top:9px;border-top:1px dashed rgba(242,236,217,.25);padding-top:7px}
+  .rs-hl-title{font-size:12px;font-weight:900;color:#ffd94d;margin-bottom:3px}
+  .rs-hl-item{font-size:13px;line-height:1.55;color:#f2ecd9}
+  .rs-hl-item time{color:#cdc3a6;font-size:11.5px;font-variant-numeric:tabular-nums;margin-right:8px}
+  /* 击杀播报横幅:通透底、水平居中、落在战场高度 2/5(40%)处短暂出现;
+     讲解条在下沿错峰后上、倍速牌在右上角(非 ×1 才显示),三件套互不重叠 */
+  .kill-banner{position:absolute;top:40%;left:50%;transform:translate(-50%,calc(-50% - 10px));z-index:8;
+    display:flex;align-items:center;gap:8px;background:rgba(20,19,16,.36);color:#f2ecd9;
+    backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1);
+    border:1px solid rgba(242,236,217,.22);border-radius:999px;padding:5px 13px 5px 8px;
+    opacity:0;pointer-events:none;max-width:96%;white-space:nowrap;overflow:hidden;
+    text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.45);
+    transition:opacity .18s ease,transform .18s ease;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .kill-banner.show{opacity:1;transform:translate(-50%,-50%)}
+  .kb-chip{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px}
+  .kb-chip .dot{width:16px;height:16px;border-radius:4px;border:1.5px solid #f2ecd9;flex:none}
+  .kb-chip.dead{opacity:.55}
+  .kb-chip.dead .kb-name{text-decoration:line-through}
+  .kb-weapon{color:#ffd94d;font-weight:900;font-size:12.5px}
+  .kb-title{font-size:18px;font-weight:900;color:#ffd94d;letter-spacing:1px;
+    text-shadow:0 2px 0 rgba(214,69,69,.65)}
   @media (max-width:560px){
-    .round-stats{padding:10px 12px 7px;top:58%}
+    .kb-chip{font-size:12.5px}.kb-title{font-size:15px}
+    .kill-banner{gap:6px;padding:5px 10px 5px 7px}
+    .rs-mvp-name{font-size:16.5px}.rs-mvp-badge{width:40px;height:40px;font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){.kill-banner{transition:none}}
+  /* 比赛讲解条:战场下沿字幕,只讲关键时刻;击杀讲解等横幅先出、错峰 0.9 秒再上(见 sayCommentary) */
+  .commentary{position:absolute;left:50%;bottom:8px;transform:translate(-50%,8px);z-index:8;
+    display:flex;align-items:center;gap:8px;max-width:94%;width:max-content;
+    background:rgba(20,19,16,.86);color:#f2ecd9;border:1px solid rgba(255,217,77,.4);
+    border-radius:12px;padding:6px 12px 6px 7px;font-size:14px;font-weight:700;line-height:1.4;
+    opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+    box-shadow:0 10px 28px rgba(0,0,0,.38);text-align:left}
+  .commentary.show{opacity:1;transform:translate(-50%,0)}
+  .commentary .cm-tag{flex:none;background:#d64545;color:#fff;font-size:11px;font-weight:900;
+    border-radius:7px;padding:2px 7px;letter-spacing:1px}
+  .commentary .who{font-weight:900;white-space:nowrap}
+  .commentary b{color:#ffd94d}
+  /* 亲自下场时摇杆/开炮占下沿,讲解条抬到它们上方不遮挡操作 */
+  .arena-box:has(.touch.on) .commentary{bottom:132px}
+  /* 倍速:战场右上角,开了倍速(实际倍速≠×1)才显示,×1 时隐藏不占画面(二级菜单开着时
+     例外,保留 ×1 牌子供再点收回);点按呼出/收回横排二级菜单选档,自动慢动作时变红带
+     「慢动作」小字,手动 ×0.5 时金字区分。×1 时靠工具条/底部托盘的倍速键呼出菜单 */
+  .speed-tag{position:absolute;top:8px;right:calc(8px + env(safe-area-inset-right,0px));z-index:9;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-width:54px;min-height:34px;padding:4px 11px;cursor:pointer;
+    background:rgba(20,19,16,.52);color:#f2ecd9;font-size:15px;font-weight:900;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border:1px solid rgba(242,236,217,.3);border-radius:999px;
+    box-shadow:0 4px 14px rgba(0,0,0,.25);letter-spacing:.5px;
+    font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);
+    transition:opacity .2s ease,transform .2s ease,visibility 0s .2s,
+      background .2s ease,color .2s ease}
+  .speed-tag.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .2s ease,transform .2s ease,background .2s ease,color .2s ease}
+  .speed-tag:active{transform:scale(.94)}
+  .speed-tag:focus-visible{outline:2px solid #ffd94d;outline-offset:2px}
+  .speed-tag .sp-slow{font-size:10.5px;font-weight:900;letter-spacing:1px;opacity:.92}
+  .speed-tag.auto{background:rgba(214,69,69,.72);border-color:rgba(255,255,255,.45);color:#fff}
+  .speed-tag.manual{background:rgba(20,19,16,.6);border-color:rgba(255,217,77,.6);color:#ffd94d}
+  @media (max-width:560px){
+    .commentary{font-size:12.5px;bottom:6px;padding:5px 10px 5px 6px;gap:6px}
+    .speed-tag{font-size:13.5px;top:6px;right:calc(6px + env(safe-area-inset-right,0px));
+      min-width:48px;min-height:31px;padding:3px 9px}
+  }
+  /* 倍速二级菜单:点 ×N 呼出、再点 ×N 收回;横向一排、字比一级键小、半透明毛玻璃,
+     固定定位由 JS 按触发键位置锚定(右上角牌下方 / 工具条与托盘上方),z 高于抽屉与托盘 */
+  .speed-menu{position:fixed;left:0;top:0;z-index:60;display:flex;gap:2px;padding:3px;
+    background:rgba(20,19,16,.58);border:1px solid rgba(242,236,217,.28);border-radius:999px;
+    backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);
+    box-shadow:0 8px 24px rgba(0,0,0,.32);
+    opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px) scale(.97);
+    transition:opacity .18s ease,transform .18s ease,visibility 0s .18s}
+  .speed-menu[hidden]{display:none}  /* 收起时真正隐藏:不可点、键盘跳过 */
+  .speed-menu.above{transform:translateY(4px) scale(.97)}
+  .speed-menu.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;
+    transition:opacity .18s ease,transform .18s ease}
+  .speed-menu button{font-size:11.5px;font-weight:900;letter-spacing:.3px;
+    min-width:45px;min-height:34px;padding:4px 8px;border:0;border-radius:999px;
+    background:transparent;color:#f2ecd9;font-variant-numeric:tabular-nums;
+    text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .speed-menu button[aria-pressed="true"]{background:rgba(255,217,77,.92);color:#141310;text-shadow:none}
+  .speed-menu button:active{transform:scale(.94)}
+  .speed-menu button:focus-visible{outline:2px solid #ffd94d;outline-offset:1px}
+  .speed-trigger[aria-expanded="true"]{border-color:rgba(255,217,77,.85);color:#ffd94d}
+  @media (prefers-reduced-motion:reduce){.commentary,.speed-tag,.speed-menu{transition:none}}
+  /* 结算盘点:首杀/最高单发/得分王/存活/道具等关键项 */
+  .rs-review{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:6px;margin-top:4px}
+  .rs-rev-item{background:rgba(255,217,77,.07);border:1px solid rgba(255,217,77,.22);
+    border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.5;color:#f2ecd9}
+  .rs-rev-item .rs-rev-k{display:block;font-size:11px;font-weight:900;color:#ffd94d;letter-spacing:.5px}
+  .rs-rev-item b{color:#ffd94d}
+  .kbar{display:none}
+  @media (max-width:560px){
+    .round-stats{padding:10px 12px 7px;top:50%}
     .rs-title{font-size:15px}
     .rs-row{font-size:12px;gap:3px 9px}
     .rs-row.final-row{font-size:11.5px;gap:3px 6px}
@@ -129,10 +248,6 @@
   .arena-box{background:#f7ead0;border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);overflow:hidden;position:relative}
   canvas{display:block;width:100%;aspect-ratio:2/1;touch-action:none}
-  .arena-foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;
-    padding:6px 12px;background:#141310;color:#e8dfc8;font-size:12.5px;font-variant-numeric:tabular-nums}
-  .arena-foot b{color:#ffd94d}
-  #stat-series{font-weight:900;color:#ffd94d}
   .touch{display:none;justify-content:space-between;align-items:center;padding:12px 16px;background:#141310}
   .touch.on{display:flex}
   .stick-base{width:118px;height:118px;border-radius:50%;border:2px solid #4a4436;background:#211e16;
@@ -164,12 +279,12 @@
 
   .bet-strip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
     background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:6px 10px;box-shadow:var(--shadow);margin:8px auto 0;
-    max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
+    padding:5px 10px;box-shadow:var(--shadow);margin:6px auto 0;
+    max-width:min(100%,calc((100dvh - 132px)*2 + 158px))}
   .bet-label{font-weight:900;font-size:13.5px;white-space:nowrap}
-  .fold{padding:0;margin:8px auto 0;max-width:min(100%,calc((100dvh - 148px)*2 + 194px))}
+  .fold{padding:0;margin:6px auto 0;max-width:min(100%,calc((100dvh - 132px)*2 + 158px))}
   .fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;
-    padding:10px 14px;font-weight:800;font-size:13.5px;color:var(--muted)}
+    padding:7px 14px;font-weight:800;font-size:13.5px;color:var(--muted)}
   .fold>summary::-webkit-details-marker{display:none}
   .fold>summary::after{content:"展开 ▾";margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
   .fold[open]>summary::after{content:"收起 ▴"}
@@ -241,6 +356,7 @@
     .seg{width:100%;justify-content:space-between}
     .seg button{flex:1 1 28%;padding:8px 6px}
     .lineup{flex-direction:column;align-items:stretch}
+    .lineup-main{flex-direction:column;align-items:stretch}
     .lineup-label{min-width:0;width:100%}
     .lineup-label span{display:inline;margin-left:6px}
     .lineup-side{justify-content:space-between}
@@ -249,60 +365,192 @@
     .bar-actions .btn{flex:1;padding:8px 2px;font-size:13px;white-space:nowrap}
   }
 
+  /* ================= 托管观战布局（借皇室战争/部落冲突/PvZ 的信息层级） =================
+     顶栏卡槽=状态（比分/上场小卡/时间），战场=事件（横幅/称号），底部托盘=行动。
+     桌面与手机共用同一条顶栏，手机端由下方媒体查询改成固定/吸顶。 */
+  .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 12px;align-items:center;
+    background:rgba(20,19,16,.94);color:#f2ecd9;border:1px solid var(--line);border-radius:var(--radius);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:var(--shadow);padding:5px 10px;margin:0 auto 5px;
+    max-width:min(100%,calc((100dvh - 132px)*2 + 158px))}
+  .tb-left{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+  #stat-round{font-size:11.5px;font-weight:800;color:#b8ae94;white-space:nowrap}
+  #stat-series{font-size:15.5px;font-weight:900;color:#ffd94d;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;max-width:320px}
+  .status-cards{display:flex;gap:6px;justify-content:center;min-width:0}
+  .sc{flex:1;max-width:152px;min-width:0;background:rgba(242,236,217,.07);
+    border:1px solid rgba(242,236,217,.15);border-top:3px solid var(--c);
+    border-radius:9px;padding:3px 6px 4px}
+  .sc.dead{opacity:.38;filter:grayscale(.9)}
+  .sc-head{display:flex;gap:5px;align-items:center;font-size:12px;font-weight:900;white-space:nowrap}
+  .sc-name{overflow:hidden;text-overflow:ellipsis}
+  .sc-team{font-size:9.5px;font-weight:900;color:#fff;border-radius:4px;padding:0 4px;flex:none}
+  .sc-team.a{background:#e8833a}.sc-team.b{background:#2f7fc4}
+  .sc-hpnum{margin-left:auto;font-size:11px;color:#d8d0ba;font-variant-numeric:tabular-nums;flex:none}
+  .sc-hp{height:5px;background:rgba(255,255,255,.14);border-radius:99px;margin-top:3px;overflow:hidden}
+  .sc-hp i{display:block;height:100%;border-radius:99px;transition:width .3s ease}
+  .sc-en{display:flex;gap:2px;margin-top:2px}
+  .sc-en i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.16)}
+  .sc-en i.on{background:#fff}
+  .sc-en i.half{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.16) 50%)}
+  .tb-right{display:flex;flex-direction:column;text-align:right;line-height:1.25}
+  #stat-time{font-size:15.5px;font-weight:900;font-variant-numeric:tabular-nums}
+  #stat-alive{font-size:11px;font-weight:800;color:#b8ae94;white-space:nowrap}
+  .tb-strip{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0}
+  .series-dots{display:flex;gap:3px;align-items:center;flex:none}
+  .sdot{width:9px;height:9px;border-radius:50%;background:rgba(242,236,217,.16);
+    border:1px solid rgba(242,236,217,.28);flex:none}
+  .sdot.done{border-color:transparent}
+  .sdot.cur{border-color:#ffd94d;box-shadow:0 0 0 2px rgba(255,217,77,.4);
+    animation:sdot-pulse 1.2s ease-in-out infinite}
+  @keyframes sdot-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+  #decisive{background:#d64545;color:#fff;font-size:11px;font-weight:900;
+    border-radius:99px;padding:2px 8px;white-space:nowrap;flex:none}
+  .tug{position:relative;flex:1;height:12px;border-radius:99px;overflow:hidden;
+    background:rgba(242,236,217,.12);display:flex;min-width:70px}
+  .tug-seg{height:100%;transition:width .35s ease}
+  .tug-label{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;
+    font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);white-space:nowrap}
+  .prop-meter{position:relative;flex:none;width:216px;height:12px;border-radius:99px;overflow:hidden;
+    background:repeating-linear-gradient(90deg,rgba(242,236,217,.15) 0 18px,rgba(20,19,16,.6) 18px 20px)}
+  .prop-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#a855f7;transition:width .3s ease}
+  .prop-label{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-weight:900;
+    color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75);white-space:nowrap;overflow:hidden;padding:0 6px}
+  .tb-map{font-size:11px;font-weight:700;color:#b8ae94;white-space:nowrap}
+  @media (max-width:1180px){.tb-map{display:none}.prop-meter{width:168px}}
+  @media (prefers-reduced-motion:reduce){.sdot.cur{animation:none}.sc-hp i,.tug-seg,.prop-fill{transition:none}}
+
+  /* 本局事件进度细条（PvZ 旗帜条式）：贴底部托盘上沿，指针=当前时刻 */
+  .event-strip{flex-basis:100%;display:flex;align-items:center;gap:8px;
+    font-size:10.5px;color:var(--muted);font-weight:800;min-width:0}
+  .ev-track{position:relative;flex:1;height:14px;min-width:40px}
+  .ev-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;
+    border-radius:99px;background:var(--line)}
+  .ev-ptr{position:absolute;top:50%;width:9px;height:9px;background:var(--accent);
+    border:2px solid #fff;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);z-index:2}
+  .ev-mark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:10px;line-height:1;z-index:1}
+  .ev-prop{color:#a855f7}
+  .ev-next{white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* 阵容选卡式（PvZ 选卡）：已选槽位在上，六家卡片网格在下，开赛大按钮吸底 */
+  .lineup{flex-direction:column;align-items:stretch;gap:10px}
+  .lineup-main{display:flex;gap:14px;align-items:center;width:100%}
+  .lineup-slots{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .slot-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .slot-label{font-weight:900;font-size:13.5px}
+  .slot-label.a{color:#c96a1e}.slot-label.b{color:#2f7fc4}
+  .slot{min-width:106px;min-height:40px;border:2px dashed var(--line);border-radius:11px;
+    display:flex;align-items:center;gap:7px;padding:6px 10px;color:var(--muted);
+    font-weight:800;font-size:13px;background:var(--panel2)}
+  .slot.filled{border-style:solid;border-color:var(--c);color:var(--ink);
+    box-shadow:inset 0 -3px 0 var(--c)}
+  .slot .dot{width:12px;height:12px;border-radius:3px;background:var(--c);
+    border:1.5px solid #141310;flex:none}
+  .slot .slot-you{font-size:10.5px;font-weight:900;color:#fff;background:var(--accent);
+    border-radius:4px;padding:0 4px}
+  .slot-vs{font-weight:900;color:var(--accent);font-size:14px}
+  .lineup-preview{font-size:12.5px;color:var(--muted);font-weight:700}
+  .lineup-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+  .lineup-label{grid-column:1/-1;min-width:0}
+  .lineup-label span{display:inline;margin-left:6px}
+  .chip{border-radius:13px;padding:8px 11px;min-height:58px;align-items:flex-start;
+    flex-direction:column;gap:3px;border-top:5px solid var(--c);text-align:left;position:relative}
+  .chip .dot{display:none}
+  .chip[aria-pressed="true"]{border-top-color:var(--c)}
+  .chip[aria-pressed="true"]::after{content:"✓";position:absolute;top:5px;right:9px;
+    color:#ffd94d;font-weight:900;font-size:14px}
+  #btn-start-match{font-size:16.5px;padding:13px 20px;border-radius:13px}
+
+  /* 结算三拍：结果 → MVP/押注 → 数据/高光，逐拍浮现 */
+  .rs-beat{animation:rs-in .45s ease both}
+  .rs-beat.b2{animation-delay:.28s}
+  .rs-beat.b3{animation-delay:.56s}
+  @keyframes rs-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.rs-beat{animation:none}}
+  .rs-result{font-size:22px;font-weight:900;text-align:center;line-height:1.3}
+  .rs-next{text-align:center;color:#cdc3a6;font-size:12.5px;font-weight:800;margin-top:10px}
+  .rs-trophy{font-size:32px;text-align:center;line-height:1.2}
+  .round-stats.final .rs-mvp-badge{width:58px;height:58px;font-size:30px;border-radius:14px}
+  .round-stats.final .rs-mvp-name{font-size:21px}
+
   /* ================= 手机端手游式界面（桌面不生效） ================= */
-  .m-hud,.m-backdrop,.m-drawer,.m-rotate{display:none}
-  @media (max-width:900px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+  .m-tray,.m-backdrop,.m-drawer,.m-rotate{display:none}
+  @media (max-width:900px), (orientation:landscape) and (pointer:coarse) and (min-aspect-ratio:8/5){
     :root{--bg:#141310}
     body{background:#141310;padding-bottom:0;overscroll-behavior:none}
     .wrap{padding:0;max-width:none}
     .stage{display:block;max-width:none}
     .arena-box{border:0;border-radius:0;box-shadow:none;background:#141310}
     .bar{display:none}
-    .arena-foot{display:none}
-    /* 顶部极简 HUD：半透明悬浮 */
-    .m-hud{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:6px;
-      padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) 6px calc(8px + env(safe-area-inset-left,0px));
-      pointer-events:none}
-    .m-hud>*{pointer-events:auto}
-    .m-pill{flex:none;display:flex;align-items:center;gap:8px;background:rgba(20,19,16,.72);color:#f2ecd9;
-      border:1px solid rgba(242,236,217,.22);border-radius:999px;padding:0 12px;min-height:44px;
-      font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-      white-space:nowrap;overflow:hidden}
-    .m-pill .m-series{color:#ffd94d}
-    .m-pill .m-time{color:#b8ae94}
-    .m-spacer{flex:1}
-    .m-hbtn{white-space:nowrap;flex:none;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,236,217,.22);
-      background:rgba(20,19,16,.72);color:#f2ecd9;font-size:13.5px;font-weight:900;
-      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    /* 顶栏卡槽吸顶：比分/上场小卡/时间 + 圆点带/拔河条/道具填充 */
+    body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .topbar{position:sticky;top:0;z-index:40;border:0;border-radius:0;box-shadow:none;margin:0;max-width:none;
+      gap:3px 8px;padding:calc(5px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) 6px calc(8px + env(safe-area-inset-left,0px));
+      border-bottom:1px solid rgba(242,236,217,.14)}
+    #stat-round{font-size:10.5px}
+    #stat-series{font-size:13.5px;max-width:34vw}
+    .sc{padding:3px 5px 4px;border-radius:8px}
+    .sc-head{font-size:11px;gap:4px}
+    .sc-hpnum{font-size:10px}
+    .sc-hp{height:5px;margin-top:2px}
+    .sc-en{margin-top:2px}
+    #stat-time{font-size:14px}
+    #stat-alive{font-size:10px}
+    .tb-strip{gap:7px}
+    .series-dots{gap:2px}
+    .sdot{width:6.5px;height:6.5px}
+    #decisive{font-size:10px;padding:1px 6px}
+    .tug{height:13px;min-width:52px}
+    .prop-meter{width:132px;height:13px}
+    .tb-map{display:none}
+    /* 底部托盘托管细带：事件进度条 + 数据/暂停/倍速/跳过/菜单 */
+    .m-tray{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;flex-direction:column;gap:2px;
+      background:rgba(20,19,16,.8);border-top:1px solid rgba(242,236,217,.14);
+      backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);
+      padding:3px calc(8px + env(safe-area-inset-right,0px)) calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(8px + env(safe-area-inset-left,0px))}
+    .m-tray .event-strip{color:#b8ae94}
+    .m-tray .ev-track::before{background:rgba(242,236,217,.22)}
+    .m-tray-btns{display:flex;gap:6px}
+    .m-hbtn{white-space:nowrap;flex:1;min-width:0;min-height:42px;padding:0 6px;border-radius:12px;border:1px solid rgba(242,236,217,.22);
+      background:rgba(51,48,42,.85);color:#f2ecd9;font-size:13.5px;font-weight:900}
     .m-hbtn:active{transform:scale(.95)}
+    .m-hbtn:disabled{opacity:.38}
     .m-hbtn.on{background:#d64545;border-color:#d64545;color:#fff}
-    #m-menu-btn{background:#d64545;border-color:#d64545;color:#fff;font-size:15px;padding:0 16px}
+    #m-menu-btn{background:#d64545;border-color:#d64545;color:#fff;font-size:15px;flex:1.25}
     /* 击杀榜：可呼出半透明浮层，默认收起 */
-    .rail{position:fixed;z-index:39;top:calc(58px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));
-      width:min(300px,82vw);max-height:calc(100dvh - 76px);overflow-y:auto;
-      --panel:rgba(24,23,19,.88);--panel2:rgba(51,48,42,.9);--ink:#f2ecd9;--muted:#b8ae94;--line:rgba(242,236,217,.18);
+    .rail{position:fixed;z-index:39;top:calc(var(--m-top-h,64px) + 6px);right:calc(8px + env(safe-area-inset-right,0px));
+      width:min(228px,78vw);max-height:calc(100dvh - var(--m-top-h,64px) - var(--m-tray-h,66px) - 12px);overflow-y:auto;
+      --panel:rgba(24,23,19,.62);--panel2:rgba(64,60,50,.5);--ink:#f2ecd9;--muted:#d3c9ab;--line:rgba(242,236,217,.26);
       color:var(--ink);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
       transform:translateX(calc(100% + 16px));visibility:hidden;overflow-x:hidden;transition:transform .28s cubic-bezier(.32,.72,.24,1),visibility 0s .28s}
     body.m-kills-open .rail{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.32,.72,.24,1)}
     .rail #kills{display:block;width:auto}
-    .rail .kstats{min-width:0}.rail .kstat{min-width:0}.rail .kstat span{font-size:10px}
-    /* 抽屉式二级菜单 */
-    .m-backdrop{display:none;position:fixed;inset:0;z-index:50;background:rgba(8,8,6,.55);
+    .rail .kill-row{padding:5px 2px}
+    .rail .kstats{min-width:0;margin-top:4px}.rail .kstat{min-width:0;padding:3px 1px 2px}
+    .rail .kstat b{font-size:13.5px}.rail .kstat span{font-size:9.5px}
+    .rail .kill-formula{font-size:10.5px}
+    .rail .kbar{display:flex;align-items:center;gap:7px;margin-top:6px;
+      font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}
+    .kbar-track{flex:1;height:9px;background:rgba(242,236,217,.14);border-radius:99px;overflow:hidden;min-width:0}
+    .kbar-fill{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .35s ease}
+    .kbar-num{color:var(--ink);font-size:12.5px;min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+    /* 抽屉式二级菜单：约六成不透明，透过面板能看到战场，毛玻璃保文字可读 */
+    .m-backdrop{display:none;position:fixed;inset:0;z-index:50;background:rgba(8,8,6,.3);
       opacity:0;pointer-events:none;transition:opacity .25s}
     body.m-menu-open .m-backdrop{display:block;opacity:1;pointer-events:auto}
     .m-drawer{display:none;flex-direction:column;position:fixed;z-index:51;top:0;right:0;bottom:0;
-      width:min(430px,94vw);background:rgba(24,23,19,.96);color:#f2ecd9;
-      --panel:#26241d;--panel2:#33302a;--ink:#f2ecd9;--muted:#b8ae94;--line:#4a463a;--bg:#191713;
-      border-left:1px solid rgba(242,236,217,.16);border-radius:20px 0 0 20px;
-      box-shadow:-18px 0 44px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      width:min(400px,92vw);background:rgba(24,23,19,.62);color:#f2ecd9;
+      --panel:rgba(38,36,29,.42);--panel2:rgba(64,60,50,.48);--ink:#f2ecd9;--muted:#d3c9ab;--line:rgba(242,236,217,.28);--bg:#191713;
+      border-left:1px solid rgba(242,236,217,.24);border-radius:20px 0 0 20px;
+      box-shadow:-18px 0 44px rgba(0,0,0,.35);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);
       animation:m-slide .3s cubic-bezier(.32,.72,.24,1)}
     body.m-menu-open .m-drawer{display:flex}
     @keyframes m-slide{from{transform:translateX(105%)}to{transform:none}}
     .m-drawer-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
       border-bottom:1px solid rgba(242,236,217,.14)}
     .m-drawer-title{font-size:17px;font-weight:900;flex:1;text-align:center}
-    .m-icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(242,236,217,.2);
-      background:rgba(51,48,42,.85);color:#f2ecd9;font-size:17px;font-weight:900}
+    .m-icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(242,236,217,.3);
+      background:rgba(64,60,50,.45);color:#f2ecd9;font-size:17px;font-weight:900}
     .m-icon-btn:active{transform:scale(.94)}
     .m-icon-btn[hidden]{display:none}
     .m-drawer-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
@@ -311,18 +559,25 @@
     .m-page.on{display:block;animation:m-in .22s ease}
     @keyframes m-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
     @media (prefers-reduced-motion:reduce){.m-page.on{animation:none}.m-drawer,.rail,.m-backdrop{transition:none}}
-    .m-menu-list{display:flex;flex-direction:column;gap:8px}
-    .m-menu-item{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;
-      background:rgba(51,48,42,.75);border:1px solid rgba(242,236,217,.13);border-radius:16px;
-      color:#f2ecd9;padding:10px 14px}
+    .m-pause-note{display:none;text-align:center;font-size:12.5px;font-weight:800;color:#ffd94d;
+      padding:7px 12px;border-bottom:1px solid rgba(242,236,217,.14);background:rgba(255,217,77,.08)}
+    body.m-auto-paused .m-pause-note{display:block}
+    .m-drawer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;z-index:2;
+      background:linear-gradient(to bottom,rgba(24,23,19,0),rgba(24,23,19,.62));
+      border-radius:0 0 0 20px;pointer-events:none;opacity:0;transition:opacity .2s}
+    body.m-can-scroll .m-drawer::after{opacity:1}
+    .m-menu-list{display:flex;flex-direction:column;gap:7px}
+    .m-menu-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;
+      background:rgba(64,60,50,.42);border:1px solid rgba(242,236,217,.22);border-radius:16px;
+      color:#f2ecd9;padding:8px 14px}
     .m-menu-item:active{background:rgba(214,69,69,.85)}
     .m-menu-item .mi-ico{font-size:21px;width:30px;text-align:center;flex:none}
     .m-menu-item .mi-main{flex:1;min-width:0}
     .m-menu-item .mi-t{display:block;font-size:16px;font-weight:900}
-    .m-menu-item .mi-s{display:block;font-size:12px;color:#b8ae94;font-weight:700;margin-top:2px}
+    .m-menu-item .mi-s{display:block;font-size:12px;color:#d3c9ab;font-weight:700;margin-top:2px}
     .m-menu-item:active .mi-s{color:#ffe2e2}
-    .m-menu-item .mi-arrow{font-size:20px;color:#b8ae94;flex:none}
-    .m-menu-foot{margin-top:14px;color:#b8ae94;font-size:12.5px;line-height:1.6;text-align:center}
+    .m-menu-item .mi-arrow{font-size:20px;color:#d3c9ab;flex:none}
+    .m-menu-foot{margin-top:14px;color:#d3c9ab;font-size:12.5px;line-height:1.6;text-align:center}
     /* 抽屉内搬入的原控件 */
     .m-page .fold{margin:0;max-width:none;background:transparent;border:0;box-shadow:none}
     .m-page .fold>summary{display:none}
@@ -333,11 +588,21 @@
     .m-page .bet-note{font-size:13px;margin-top:6px}
     .m-page .seg{width:100%;justify-content:space-between;margin-bottom:14px}
     .m-page .seg button{flex:1 1 30%;min-height:46px;font-size:14px}
-    .m-page .lineup{flex-direction:column;align-items:stretch;gap:14px}
+    .m-page .lineup{flex-direction:column;align-items:stretch;gap:12px}
+    .m-page .lineup-main{flex-direction:column;align-items:stretch;gap:12px}
+    .m-page .lineup-group{grid-template-columns:1fr 1fr}
+    .m-page .lineup-slots{flex-direction:column;align-items:stretch;gap:6px}
+    .m-page .slot{min-width:0;flex:1;min-height:44px;white-space:nowrap;overflow:hidden}
+    .m-page .slot-group{flex:1;min-width:0;width:100%}
+    .m-page .slot-vs{text-align:center}
     .m-page .lineup-label{min-width:0;width:100%}
     .m-page .lineup-label span{display:inline;margin-left:6px}
     .m-page .chip{min-height:46px;font-size:15px;padding:8px 14px}
-    .m-page .lineup-side{flex-direction:column;align-items:stretch;gap:10px}
+    .m-page .lineup-side{flex-direction:column;align-items:stretch;gap:10px;
+      position:sticky;bottom:-14px;z-index:3;background:rgba(24,23,19,.66);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      padding:10px 0 calc(4px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      margin-top:2px;border-top:1px solid rgba(242,236,217,.14)}
     .m-page #lineup-hint{text-align:left;max-width:none;font-size:13px}
     .m-page #btn-start-match{min-height:54px;font-size:17px;border-radius:14px}
     .m-page .bar-actions{flex-direction:column;align-items:stretch;gap:10px;width:100%}
@@ -346,39 +611,71 @@
     .m-page .brain-slots{grid-template-columns:1fr}
     .m-page .brain-cols{grid-template-columns:1fr}
     .m-page .panel p,.m-page .foot-note{color:var(--muted)}
+    .m-page .codebox{background:rgba(20,19,16,.55)}
     /* 亲自下场：摇杆/开火悬浮在战场下角，不占战场高度 */
     .touch.on{position:absolute;left:0;right:0;bottom:0;z-index:6;background:transparent;
+      display:flex;align-items:flex-end;justify-content:flex-start;gap:10px;
       padding:8px calc(14px + env(safe-area-inset-right,0px)) calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));
       pointer-events:none}
     .touch.on>*{pointer-events:auto}
     .touch .hint{display:none}
     .stick-base{width:104px;height:104px;background:rgba(33,30,22,.55);border-color:rgba(242,236,217,.35)}
     .fire-btn{width:88px;height:88px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-    .skill-btn,.heal-btn,.mine-btn{width:92px;height:44px}
+    /* 护罩/回血/地雷贴开炮键左侧弧形排布,拇指够得着、不挡中路 */
+    .touch-actions{margin-left:auto;align-items:flex-end;gap:8px;margin-bottom:30px}
+    .skill-btn,.heal-btn,.mine-btn{width:86px;height:44px;opacity:.95}
+    .touch-actions .skill-btn{margin-right:30px}
+    .touch-actions .heal-btn{margin-right:14px}
+    .touch-actions .mine-btn{margin-right:2px}
     .round-stats{z-index:7}
   }
-  /* 手机横屏（APK 主形态）：战场铺满、不滚动 */
-  @media (orientation:landscape) and (max-height:500px){
+  /* 手机横屏（APK 主形态）：战场铺满、不滚动;触摸大屏(960x540/1280x720)同走此布局 */
+  @media (orientation:landscape) and (max-height:500px),
+         (orientation:landscape) and (pointer:coarse) and (min-aspect-ratio:8/5){
     html,body{height:100dvh;overflow:hidden}
-    /* 16:9 屏上 2:1 竞技场上下余量 = 屏高 - 屏宽/2，正好做顶部 HUD 条 */
-    .m-hud{height:clamp(44px,calc(100dvh - 50vw),56px);align-items:center;
-      background:rgba(20,19,16,.92);border-bottom:1px solid rgba(242,236,217,.14);
-      padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
-    .m-pill{min-height:38px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
-    .m-hbtn{min-height:38px}
-    .stage{margin-top:clamp(44px,calc(100dvh - 50vw),56px);display:flex;align-items:stretch}
-    .arena-box{flex:1;min-width:0;height:calc(100dvh - clamp(44px,calc(100dvh - 50vw),56px));
+    /* 托管观战三层：顶栏卡槽（状态）+ 战场（事件）+ 底部托盘（行动），不滚动 */
+    :root{--m-top-h:50px;--m-tray-h:52px}
+    body{padding-bottom:0}
+    .topbar{position:fixed;top:0;left:0;right:0;height:var(--m-top-h);align-content:center;
+      padding-top:calc(3px + env(safe-area-inset-top,0px));padding-bottom:4px}
+    .m-tray{height:var(--m-tray-h);justify-content:center;gap:1px;
+      padding-top:2px;padding-bottom:calc(3px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .m-tray .event-strip{font-size:9.5px}
+    .m-tray .ev-track{height:10px}
+    .m-hbtn{min-height:34px;font-size:13px}
+    /* 顶栏内部同步压缩,50px 内装下小卡+圆点带 */
+    .topbar{padding-top:calc(2px + env(safe-area-inset-top,0px));padding-bottom:3px;gap:2px 8px}
+    #stat-round{font-size:9.5px}
+    #stat-series{font-size:12.5px}
+    #stat-time{font-size:13px}
+    #stat-alive{font-size:9.5px}
+    .sc{padding:2px 5px 3px}
+    .sc-head{font-size:10.5px}
+    .sc-hp{height:4px;margin-top:1px}
+    .sc-en{margin-top:1px}
+    .sc-en i{height:3px}
+    .tug,.prop-meter{height:11px}
+    .sdot{width:6px;height:6px}
+    .stage{margin-top:var(--m-top-h);display:flex;align-items:stretch}
+    .arena-box{flex:1;min-width:0;height:calc(100dvh - var(--m-top-h) - var(--m-tray-h));
       display:flex;align-items:center;justify-content:center}
-    canvas{width:min(100%,calc(2*(100dvh - clamp(44px,calc(100dvh - 50vw),56px))))}
+    canvas{width:min(100%,calc(2*(100dvh - var(--m-top-h) - var(--m-tray-h))))}
     .m-rotate{display:none!important}
   }
   /* 超宽横屏（≥2:1）：右侧余量常驻击杀榜，不用呼出 */
-  @media (orientation:landscape) and (max-height:500px) and (min-aspect-ratio:2/1){
+  @media (orientation:landscape) and (max-height:500px) and (min-aspect-ratio:2/1),
+         (orientation:landscape) and (pointer:coarse) and (min-aspect-ratio:2/1){
     .rail{position:static;transform:none;visibility:visible;flex:none;align-self:stretch;
-      width:min(196px,calc(100vw - 2*(100dvh - 44px)));max-height:none;border-radius:0;
+      width:clamp(140px,calc(100vw - 2*(100dvh - var(--m-top-h,50px) - var(--m-tray-h,52px))),168px);
+      max-height:none;border-radius:0;
       border:0;border-left:1px solid rgba(242,236,217,.14);padding:8px 9px}
     #m-kills-btn{display:none}
-    .rail .kstat b{font-size:14px}
+    .rail .team-tag{display:none}
+    .rail .kill-formula{display:none}
+    .rail .khp{display:none}
+    .rail .kname{font-size:12px}
+    .rail .kstat b{font-size:12.5px}
+    .rail .kstat span{font-size:9px}
   }
   /* 手机竖屏：战场全宽 + 横屏提示 */
   @media (orientation:portrait) and (max-width:900px){
@@ -391,26 +688,59 @@
     .stick-base{width:88px;height:88px}
     .fire-btn{width:76px;height:76px;font-size:16px}
     .skill-btn,.heal-btn,.mine-btn{width:80px;height:40px;font-size:12.5px}
-    .m-hud{flex-wrap:wrap;background:rgba(20,19,16,.92);border-bottom:1px solid rgba(242,236,217,.14);
-      padding-bottom:8px}
-    .m-pill{order:1;flex:1 1 58%;min-width:0;justify-content:center;font-size:13px;padding:0 10px;gap:8px}
-    #m-menu-btn{order:2;flex:0 0 auto}
-    .m-spacer{display:none}
-    #m-kills-btn{order:3;flex:1 1 30%}
-    #m-pause-btn{order:4;flex:1 1 30%}
-    #m-speed-btn{order:5;flex:1 1 30%}
-    .stage{margin-top:calc(108px + env(safe-area-inset-top,0px))}
-    .rail{top:calc(116px + env(safe-area-inset-top,0px))}
+    /* 竖屏顶栏三行：比分+时间 / 上场小卡 / 圆点+拔河+道具 */
+    .topbar{grid-template-columns:minmax(0,1fr) auto}
+    .tb-left{grid-column:1;grid-row:1}
+    .tb-right{grid-column:2;grid-row:1}
+    #stat-series{max-width:62vw}
+    .status-cards{grid-column:1/-1;grid-row:2}
+    .sc-team{display:none}   /* 竖屏卡太窄,队别看下方击杀榜标签 */
+    .sc-head{font-size:10.5px}
+    .tb-strip{grid-row:3;flex-wrap:wrap}
+    .tug{flex:1.4}
+    .prop-meter{flex:1;width:auto;min-width:150px}
+    #m-kills-btn{display:none}
+    .m-hbtn{font-size:12.5px;padding:0 2px}
+    .stage{margin-top:0}
+    /* 竖屏下半屏常驻数据榜(击杀/得分/本局伤害条),不再纯黑空白 */
+    .rail{position:static;transform:none;visibility:visible;width:auto;max-height:none;
+      margin:14px 16px 0;border-radius:16px}
+    .m-rotate{margin-bottom:18px}
+    .touch-actions{margin-bottom:20px}
+    .touch-actions .skill-btn{margin-right:22px}
+    .touch-actions .heal-btn{margin-right:10px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <header class="topbar" aria-label="对局状态">
+    <div class="tb-left">
+      <span id="stat-round">第 1 局 / 20</span>
+      <span id="stat-series">比分 A队 0 : 0 B队</span>
+    </div>
+    <div class="status-cards" id="status-cards" aria-label="上场坦克状态"></div>
+    <div class="tb-right">
+      <span id="stat-time">00:00</span>
+      <span id="stat-alive">存活 4/4</span>
+    </div>
+    <div class="tb-strip">
+      <div class="series-dots" id="series-dots" aria-label="系列赛 20 局进度"></div>
+      <span id="decisive" hidden>决胜局</span>
+      <div class="tug" id="tug" aria-label="战况对比"><span class="tug-label" id="tug-label"></span></div>
+      <div class="prop-meter" aria-label="道具刷新进度"><span class="prop-fill" id="prop-fill"></span><span class="prop-label" id="stat-prop">道具刷新中</span></div>
+      <span class="tb-map" id="stat-map">随机地图</span>
+    </div>
+  </header>
+
   <div class="stage">
     <div class="arena-box">
       <canvas id="game" width="1200" height="600" aria-label="AI坦克大乱斗战场"></canvas>
       <div class="round-stats" id="round-stats" hidden aria-live="polite"></div>
+      <div class="kill-banner" id="kill-banner" aria-live="polite"></div>
+      <button type="button" class="speed-tag speed-trigger" id="speed-tag" aria-haspopup="true" aria-expanded="false" aria-controls="speed-menu" aria-label="播放速度，当前 1 倍，点按展开倍速菜单" title="倍速：点按展开菜单选 ×0.5 / ×1 / ×2 / ×4，再点收回">×1</button>
+      <div class="commentary" id="commentary" aria-live="polite"></div>
       <div class="touch" id="touch">
         <div class="stick-base" id="stick"><div class="stick-knob" id="knob"></div></div>
         <div class="hint">左手摇杆开坦克<br>满能量:护罩耗6格 / 回血耗3格,二选一<br>电脑 WASD + 鼠标,E 护罩,R 回血,Q 地雷</div>
@@ -421,24 +751,17 @@
         </div>
         <button class="fire-btn" id="fire">开炮</button>
       </div>
-      <div class="arena-foot">
-        <span id="stat-round">第 1 局 / 20</span>
-        <span id="stat-series">比分 A队 0 : 0 B队</span>
-        <span id="stat-time">00:00</span>
-        <span id="stat-alive">存活 4/4</span>
-        <span id="stat-map">随机地图</span>
-        <span id="stat-prop">道具刷新中</span>
-      </div>
     </div>
 
     <aside class="rail kill-rail" aria-label="击杀榜">
       <div class="rail-title">击杀榜 <span class="kill-sort">按得分排序</span></div>
-      <div class="kill-formula">得分 = 累计输出伤害（1 点 = 1 分）</div>
+      <div class="kill-formula">本局击杀每局清零；累积击杀 / 得分按 20 局累计。得分 = 累计输出伤害，条形 = 本局伤害</div>
       <div id="kills"></div>
     </aside>
   </div>
 
   <div class="bar">
+    <div class="event-strip" aria-label="本局事件进度"></div>
     <div class="seg" role="group" aria-label="赛制">
       <button id="mode-2" aria-pressed="false">2家单挑</button>
       <button id="mode-3" aria-pressed="false">3家混战</button>
@@ -449,7 +772,9 @@
     <div class="bar-actions">
       <button class="btn primary" id="btn-pause">暂停</button>
       <button class="btn" id="btn-restart">重开一局</button>
-      <button class="btn" id="btn-speed" aria-label="播放速度">速度 1×</button>
+      <button class="btn speed-trigger" id="btn-speed" aria-haspopup="true" aria-expanded="false" aria-controls="speed-menu" aria-label="播放速度，当前 1 倍，点按展开倍速菜单" title="倍速：点按展开菜单选 ×0.5 / ×1 / ×2 / ×4，再点收回">×1</button>
+      <button class="btn" id="btn-slowmo" aria-pressed="true" title="关键时刻自动慢动作：击杀、激光命中、连杀、残血反杀时自动切 ×0.5 约 2 秒再恢复原倍速">慢动作 开</button>
+      <button class="btn" id="btn-skip" title="快速模拟完本局，直接看结算">跳过本局</button>
       <button class="btn" id="btn-sound" aria-pressed="false">音效 关</button>
       <button class="btn" id="btn-airdrop" aria-pressed="false" title="打开后每过一分钟在每辆坦克的出生点各投放一个随机道具,不影响正常道具刷新">空投 关</button>
     </div>
@@ -459,10 +784,14 @@
     <summary>阵容选择<span class="fold-sub">展开换人，选完点开赛</span></summary>
     <div class="fold-body">
 <div class="lineup" aria-label="选择上场阵容">
-    <div class="lineup-groups" id="lineup-groups"></div>
-    <div class="lineup-side">
-      <div id="lineup-hint"></div>
-      <button class="btn primary" id="btn-start-match">按此阵容开赛</button>
+    <div class="lineup-slots" id="lineup-slots" aria-label="已选阵容槽位"></div>
+    <div class="lineup-preview" id="lineup-preview"></div>
+    <div class="lineup-main">
+      <div class="lineup-groups" id="lineup-groups"></div>
+      <div class="lineup-side">
+        <div id="lineup-hint"></div>
+        <button class="btn primary" id="btn-start-match">按此阵容开赛</button>
+      </div>
     </div>
   </div>
 
@@ -494,7 +823,7 @@
       <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">盾</span><span><b>护盾</b> 蓝色盾牌。挂在身上，<b>挡下一次攻击（含激光）</b>后消失</span></div>
       <div><span class="swatch" style="color:#e8833a;border-radius:7px">▶</span><span><b>连发</b> 橙色三角。<b>6 秒内开炮间隔变为 42%</b>，射速大涨</span></div>
       <div><span class="swatch" style="color:#7a9a01;border-radius:7px">»</span><span><b>三连发</b> 黄绿双箭头。下 2 炮每炮三发齐射，<b>每发伤害为普通的 55%</b></span></div>
-      <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 黑色尖刺。捏在手里布下，<b>对敌方隐藏</b>（敌方不知道有没有埋、埋在哪，观战能看到、圈边是埋雷方颜色），踩中爆炸，<b>最高 72 点伤害</b>、离爆心越远越低</span></div>
+      <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 黑色尖刺。捏在手里布下，<b>对敌方隐藏</b>（敌方不知道有没有埋、埋在哪，观战能看到、圈边是埋雷方颜色），踩中爆炸，<b>最高 72 点伤害</b>、离爆心越远越低。<b>地雷无差别触发</b>：自己和队友踩中同样炸（他们知道雷在哪、会绕开走位，观战时虚线圈是触发范围），只是炸到自己/队友不计分、不算击杀，护盾可挡</span></div>
       <div><span class="swatch" style="color:#6d4fc4;border-radius:7px">✦</span><span><b>破片弹</b> 紫色碎片星。下一发<b>撞墙碎成 5 片</b>散射，<b>每片 9 点伤害</b>，碎片再撞墙照常反弹</span></div>
       <div><span class="swatch" style="color:#1d9d63;border-radius:7px">+</span><span><b>回血包</b> 绿色十字。捡到即恢复 <b>30% 血量</b>，不占道具位</span></div>
       <div><span class="swatch" style="color:#ffffff;background:#141310">▰</span><span><b>能量条</b> 血条正下方白色细条，刻度分成 6 格，每发炮弹耗 1 格，空了打不出炮；满格整条发亮，停火片刻后回能量</span></div>
@@ -502,7 +831,7 @@
       <div><span class="swatch" style="color:#1d9d63">↻</span><span><b>能量转化</b> 能量满格时消耗 3 格，恢复 20% 血量（与护罩二选一）</span></div>
     </div>
     <p style="margin-top:10px">道具规则：<b>一次只刷新一个，10 秒没人捡就消失</b>，捡走或消失后过几秒再刷下一个；<b>每辆坦克只能带一个，消耗掉才能捡下一个</b>（护盾被打掉、连发时间结束、追踪弹/三连发打完才算用掉；回血包捡到即消耗）。地面是彩色描边的圆角方框，周围的圈是剩余时间；捡到后小图标浮在坦克头顶。坦克会按需求抢道具——残血优先回血包和护盾、会算角度的抢激光、瞄不准的要追踪弹——出发前还会看路上是否被架枪，不安全就放弃。亲自下场时捡到激光下一炮就是激光，地雷按 Q 或点「地雷」按钮放置；满能量按 E 放护罩、按 R 转化回血。</p>
-    <p style="margin-top:10px">每局随机刷新一张新地图：2:1 横向竞技场、黑线墙迷宫、中心对称保证公平，有开阔/均衡/迷宫三种密度，生成后自动修掉死胡同。赛制在战场下方工具条选、阵容展开下方「阵容选择」选，选完点「开赛」。击毁带称号播报（首杀、双杀、残血反杀、激光绝杀、反弹击杀），每局结束弹出结算面板并评出本局 MVP；<b>打满 20 局停赛出总结算</b>，点「再来一个系列赛」才清零重开。工具条里的「空投」开关默认关，打开后<b>每过一分钟在每辆坦克的出生点各投放一个随机道具</b>（8 种里随机，带降落伞落下，落地后 20 秒没人捡就消失），与正常道具刷新互不影响——正常道具照常一次一个、10 秒消失。</p>
+    <p style="margin-top:10px">每局随机刷新一张新地图：2:1 横向竞技场、黑线墙迷宫、中心对称保证公平，有开阔/均衡/迷宫三种密度，生成后自动修掉死胡同。赛制在战场下方工具条选、阵容展开下方「阵容选择」选，选完点「开赛」。击毁带称号播报（首杀、双杀、残血反杀、激光绝杀、反弹击杀）。托管观战可切<b>×0.5 慢放</b>看关键击杀/得分（点工具条/底部托盘的 ×N 键展开横排倍速菜单单独选 ×0.5/×1/×2/×4，再点 ×N 收回；开了倍速战场右上角才出现 ×N 牌子，×1 时隐藏，点牌子同样展开/收回菜单）；「慢动作」开着时，击杀、激光命中、连杀、残血反杀会自动切 ×0.5 约 2 秒再恢复原倍速，手动选 ×0.5 不会被打断。战场下方有<b>讲解条</b>讲关键时刻（击杀死法、得分反超、抢激光、空投、残血），每局结算带<b>本局盘点</b>（首杀、最高单发、得分王、存活最久、道具利用与转折时刻），20 局总结算带<b>系列赛盘点</b>（走势、连胜、得分/击杀/MVP 王与最佳一局）。每局结束弹出结算面板并评出本局 MVP；<b>打满 20 局停赛出总结算</b>，点「再来一个系列赛」才清零重开。工具条里的「空投」开关默认关，打开后<b>每过一分钟在每辆坦克的出生点各投放一个随机道具</b>（8 种里随机，带降落伞落下，落地后 20 秒没人捡就消失），与正常道具刷新互不影响——正常道具照常一次一个、10 秒消失。</p>
   </section>
 </div>
     </div>
@@ -513,7 +842,7 @@
     <div class="fold-body">
       <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶粗条是血量，紧贴其正下方的白色细条是能量（刻度分 6 格，满格发亮）。</p>
   <p class="foot-note" id="mode-note"></p>
-  <p class="foot-note">组队规则：队友之间不会互相瞄准，AI 会集火队友正在打的目标；但子弹和激光不会穿过队友——自己打出的子弹（普通弹、折射反弹弹、追踪弹、三连发、破片弹）或激光命中自己或队友时，被打者不掉血、不消耗护盾，子弹命中即消失，被命中的那辆扣 2 格能量（能量不够扣到 0 为止）。混战/单挑里反弹打中自己同理。地雷自己和队友不触发、也不扣能量。坦克之间有碰撞体积，不能叠在一起，挤到一起会互相推开（激光蓄力站定的那辆不动，由对方让开）。车身外圈橙色是 A 队、蓝色是 B 队，名字前也标了 [A]/[B]。</p>
+  <p class="foot-note">组队规则：队友之间不会互相瞄准，AI 会集火队友正在打的目标；但子弹和激光不会穿过队友——自己打出的子弹（普通弹、折射反弹弹、追踪弹、三连发、破片弹）或激光命中自己或队友时，被打者不掉血、不消耗护盾，子弹命中即消失，被命中的那辆扣 2 格能量（能量不够扣到 0 为止）。混战/单挑里反弹打中自己同理。地雷无差别触发：自己和队友踩中同样爆炸掉血（护盾可挡），只是炸到自己/队友不计分、不算击杀；自己和队友知道雷的位置，AI 靠快照绕开走位，玩家亲自下场时自己的雷也看得见、别往回踩。坦克之间有碰撞体积，不能叠在一起，挤到一起会互相推开（激光蓄力站定的那辆不动，由对方让开）。车身外圈橙色是 A 队、蓝色是 B 队，名字前也标了 [A]/[B]。</p>
     </div>
   </details>
 
@@ -529,7 +858,7 @@
     <div>
       <h3>契约要点（六家完全一致）</h3>
       <ul>
-        <li><b>输入快照</b>：self / teammates / enemies（坐标、速度、车身与炮塔角、血量、能量、冷却、持有道具、队伍、intent）、bullets、mines（<b>只有自己和队友埋的雷，敌方雷对敌方隐藏、连数量都不给</b>）、props、walls、map、局时与模式，全部深拷贝只读，改它影响不了引擎。</li>
+        <li><b>输入快照</b>：self / teammates / enemies（坐标、速度、车身与炮塔角、血量、能量、冷却、持有道具、队伍、intent）、bullets、mines（<b>只有自己和队友埋的雷，敌方雷对敌方隐藏、连数量都不给</b>；但雷无差别触发，自己/队友踩中同样炸，要靠快照里的位置绕开）、props、walls、map、局时与模式，全部深拷贝只读，改它影响不了引擎。</li>
         <li><b>辅助函数</b>只给几何与模拟：los、findPath、pathLength、bounceAim、traceLaser、heldPropType、dist、angleDiff。选目标、躲子弹、捡道具、激光搜角都要各家自己写。</li>
         <li><b>输出动作</b>：{move, aim, fire, skill:'shield'|'heal'|null, mine, intent}，激光另用 laserAngle + laserCharge 表达蓄力瞄准，引擎仍要求停稳蓄力 0.35 秒、瞄准线可见。</li>
         <li><b>memory</b> 每家独立、跨周期保存，局间保留，开始新系列赛（20 局打完点「再来一个系列赛」）或切换模式时重置；<b>intent</b> 显示在头顶，队友下一周期能从快照读到，可作组队沟通。</li>
@@ -574,13 +903,22 @@ return {
 
 <div class="m-rotate" aria-hidden="true"><span class="rot-ico">📱</span><span>横屏游玩体验最佳<br>把手机转过来，战场铺满全屏</span></div>
 
-<div class="m-hud" aria-label="比赛状态与快捷操作">
-  <div class="m-pill"><span id="m-round">第 1 局 / 20</span><span class="m-series" id="m-series">A队 0 : 0 B队</span><span class="m-time" id="m-time">00:00</span></div>
-  <div class="m-spacer"></div>
-  <button class="m-hbtn" id="m-kills-btn" aria-pressed="false">击杀榜</button>
-  <button class="m-hbtn" id="m-pause-btn">暂停</button>
-  <button class="m-hbtn" id="m-speed-btn">1×</button>
-  <button class="m-hbtn" id="m-menu-btn" aria-haspopup="dialog">☰ 菜单</button>
+<div class="speed-menu" id="speed-menu" role="group" aria-label="选择播放倍速" hidden>
+  <button type="button" data-speed="0.5" aria-pressed="false" aria-label="0.5 倍速慢放">×0.5</button>
+  <button type="button" data-speed="1" aria-pressed="true" aria-label="1 倍速">×1</button>
+  <button type="button" data-speed="2" aria-pressed="false" aria-label="2 倍速">×2</button>
+  <button type="button" data-speed="4" aria-pressed="false" aria-label="4 倍速">×4</button>
+</div>
+
+<div class="m-tray" aria-label="观战快捷操作">
+  <div class="event-strip" aria-label="本局事件进度"></div>
+  <div class="m-tray-btns">
+    <button class="m-hbtn" id="m-kills-btn" aria-pressed="false">数据</button>
+    <button class="m-hbtn" id="m-pause-btn">暂停</button>
+    <button class="m-hbtn speed-trigger" id="m-speed-btn" aria-haspopup="true" aria-expanded="false" aria-controls="speed-menu" aria-label="播放速度，点按展开倍速菜单" title="倍速：点按展开菜单选 ×0.5 / ×1 / ×2 / ×4，再点收回">×1</button>
+    <button class="m-hbtn" id="m-skip-btn" title="快速模拟完本局，直接看结算">跳过本局</button>
+    <button class="m-hbtn" id="m-menu-btn" aria-haspopup="dialog">☰ 菜单</button>
+  </div>
 </div>
 
 <div class="m-backdrop" id="m-backdrop"></div>
@@ -590,12 +928,13 @@ return {
     <div class="m-drawer-title" id="m-drawer-title">菜单</div>
     <button class="m-icon-btn" id="m-close-btn" aria-label="关闭菜单">✕</button>
   </div>
+  <div class="m-pause-note">⏸ 对局已自动暂停，关闭菜单继续</div>
   <div class="m-drawer-body" id="m-drawer-body">
     <div class="m-page on" data-page="home">
       <div class="m-menu-list">
         <button class="m-menu-item" data-go="lineup"><span class="mi-ico">⚔️</span><span class="mi-main"><span class="mi-t">赛制与阵容</span><span class="mi-s">单挑 / 混战 / 2 VS 2 / 亲自下场，选人开赛</span></span><span class="mi-arrow">›</span></button>
         <button class="m-menu-item" data-go="bet"><span class="mi-ico">🎯</span><span class="mi-main"><span class="mi-t">押注</span><span class="mi-s">押谁赢，首辆阵亡前有效</span></span><span class="mi-arrow">›</span></button>
-        <button class="m-menu-item" data-go="settings"><span class="mi-ico">⚙️</span><span class="mi-main"><span class="mi-t">设置</span><span class="mi-s">暂停 / 重开 / 倍速 / 音效 / 空投</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="settings"><span class="mi-ico">⚙️</span><span class="mi-main"><span class="mi-t">设置</span><span class="mi-s">暂停 / 重开 / 倍速（含 ×0.5）/ 慢动作 / 音效 / 空投</span></span><span class="mi-arrow">›</span></button>
         <button class="m-menu-item" data-go="feed"><span class="mi-ico">📣</span><span class="mi-main"><span class="mi-t">战况播报</span><span class="mi-s">击杀、称号与回退记录</span></span><span class="mi-arrow">›</span></button>
         <button class="m-menu-item" data-go="props"><span class="mi-ico">🧰</span><span class="mi-main"><span class="mi-t">地图与道具介绍</span><span class="mi-s">8 种道具与能量条说明</span></span><span class="mi-arrow">›</span></button>
         <button class="m-menu-item" data-go="rules"><span class="mi-ico">📜</span><span class="mi-main"><span class="mi-t">规则说明</span><span class="mi-s">子弹、友军与组队规则</span></span><span class="mi-arrow">›</span></button>
@@ -658,7 +997,8 @@ function isTeamMode(){return mode!=='ffa';}
 function isEnemy(t,o){return o!==t&&(!isTeamMode()||t.team!==o.team);}
 /* 队友判定(组队/亲自下场):自己的子弹/激光命中自己或队友都不掉血——
    被打者不扣血、不消耗护盾、不计得分,子弹命中即消失(不再穿过),
-   被命中的那辆扣 2 格能量(下限 0);打敌方照常扣血计分,地雷维持不触发。 */
+   被命中的那辆扣 2 格能量(下限 0);打敌方照常扣血计分。地雷例外:无差别触发,
+   自己/队友踩中同样掉血(护盾可挡),只是不计分、不算击杀。 */
 function isTeammate(t,o){return !!t&&!!o&&t!==o&&isTeamMode()&&t.team===o.team;}
 function fighterById(id){
   for(var i=0;i<FIGHTERS.length;i++)if(FIGHTERS[i].id===id)return FIGHTERS[i];
@@ -2843,6 +3183,16 @@ function findPath(sx,sy,tx,ty){
 
 /* ================= 状态 ================= */
 var mode='2v2',state='countdown',paused=false,speedMul=1,soundOn=false;
+/* 倍速 0.5/1/2/4:speedMul=用户选的档;关键时刻自动慢动作只临时把实际倍速
+   压到 0.5(slowmoT 为剩余真实秒数),到时恢复用户档。手动选 0.5 时
+   实际倍速本就是 0.5,自动慢动作不会把它"恢复"掉。慢放只缩放游戏时间,
+   决策周期/物理都按游戏时间走,不改变对局逻辑。 */
+var autoSlowOn=true,slowmoT=0;
+function effSpeed(){
+  return (autoSlowOn&&slowmoT>0&&speedMul>0.5)?0.5:speedMul;
+}
+function isAutoSlowmo(){return autoSlowOn&&slowmoT>0&&speedMul>0.5;}
+var skipping=false;   /* 跳过本局后台模拟中:不触发慢动作/讲解(声明提前,各事件函数共用) */
 var formatCount=4;   /* 混战参赛家数:2 单挑 / 3 / 4 */
 function copyLineup(l){return{ffa:l.ffa.slice(),a:l.a.slice(),b:l.b.slice()};}
 var lineup={ffa:['claude','gpt','gemini','doubao'],
@@ -2856,6 +3206,11 @@ var lastTitleText='',lastTitleT=-99;   /* 最近一次击毁称号(终局击杀�
 var airdropOn=false,airdropAt=null;   /* 空投:默认关;打开后每 60 秒在每辆坦克出生点各投一个随机道具,airdropAt=下一次投放的局内时刻 */
 var banner={text:'',sub:'',t:0,dur:0,color:'#141310'};
 var betId=null,betSnapshot=null;
+var roundHighlights=[],seriesHighlights=[];   /* 高光事件:本局/系列赛结算清单 */
+var roundReview=null;   /* 本局盘点原始数据:首杀/最高单发/本局伤害领跑者,开局重置 */
+var seriesRoundLog=[];  /* 每局一行:{round,mvpId,dmg:{},kills:{}} 系列赛盘点用 */
+var lastBetResult=null,betHitCount=0,betTotalCount=0;   /* 本局押注结果与系列赛押注战绩 */
+var roundStatsToken=0;   /* 结算面板延迟弹出令牌,重开/跳局时作废旧的 */
 function emptyWins(){
   var w={};FIGHTERS.forEach(function(f){w[f.id]=0;});return w;
 }
@@ -2865,6 +3220,7 @@ var seriesKills=emptyWins();   /* 系列赛累计击杀(击杀榜展示) */
 var seriesDmg=emptyWins();     /* 系列赛累计输出伤害,即得分(1 点伤害=1 分) */
 var seriesMvp=emptyWins();     /* 系列赛 MVP 次数 */
 var teamWins={a:0,b:0};        /* 2 对 2 两队胜场 */
+var seriesHistory=[];          /* 每局胜方序列,顶栏 20 局圆点带用:{team:0/1}|{id}|{draw:true} */
 function fighterWins(id){
   return isTeamMode()?(teamOfId(id)===0?teamWins.a:teamWins.b):wins[id];
 }
@@ -2884,7 +3240,16 @@ function rankedIds(){   /* 击杀榜排序:得分(输出伤害) -> 累计击杀 
 function resetSeriesStats(){
   wins=emptyWins();seriesKills=emptyWins();
   seriesDmg=emptyWins();seriesMvp=emptyWins();
-  teamWins={a:0,b:0};
+  teamWins={a:0,b:0};seriesHistory=[];seriesRoundLog=[];
+  seriesHighlights=[];betHitCount=0;betTotalCount=0;lastBetResult=null;
+}
+function pushHighlight(weight,text){
+  var h={t:roundTime,round:round,weight:weight,text:text};
+  roundHighlights.push(h);seriesHighlights.push(h);
+}
+function topHighlights(list,n){
+  return list.slice().sort(function(a,b){return b.weight-a.weight||a.t-b.t;})
+    .slice(0,n).sort(function(a,b){return a.round-b.round||a.t-b.t;});
 }
 /* 四角小间出生,谁在哪角每局轮换 */
 var CORNERS=[
@@ -2908,12 +3273,15 @@ FIGHTERS.forEach(function(f,fi){
     '<span class="kname">'+f.name+'</span><span class="khp"></span></div>'+
     '<div class="kstats">'+
     '<div class="kstat"><b class="knum">0</b><span>本局击杀</span></div>'+
-    '<div class="kstat"><b class="kcum">0</b><span>累计击杀</span></div>'+
-    '<div class="kstat score"><b class="kscore">0</b><span>得分</span></div></div>';
+    '<div class="kstat cum"><b class="kcum">0</b><span>累积击杀</span></div>'+
+    '<div class="kstat score"><b class="kscore">0</b><span>得分</span></div></div>'+
+    '<div class="kbar"><span>本局伤害</span><span class="kbar-track">'+
+    '<span class="kbar-fill"></span></span><b class="kbar-num">0</b></div>';
   killsEl.appendChild(kr);
   killEls[f.id]={root:kr,num:kr.querySelector('.knum'),cum:kr.querySelector('.kcum'),
     score:kr.querySelector('.kscore'),tag:kr.querySelector('.team-tag'),
-    hp:kr.querySelector('.khp')};
+    hp:kr.querySelector('.khp'),bar:kr.querySelector('.kbar-fill'),
+    barNum:kr.querySelector('.kbar-num')};
 
   var b=document.createElement('button');
   b.className='bet';b.style.setProperty('--c',f.color);
@@ -2922,6 +3290,152 @@ FIGHTERS.forEach(function(f,fi){
   b.addEventListener('click',function(){setBet(f.id);});
   betsEl.appendChild(b);betEls[f.id]=b;
 });
+/* ---- 顶栏卡槽:上场小卡 / 20 局圆点 / 战况拔河条 / 事件进度条 ---- */
+var SHORT_NAME={claude:'Fable',gpt:'GPT',gemini:'Gemini',deepseek:'DeepSeek',grok:'Grok',doubao:'豆包'};
+var statusEls={},dotEls=[],tugSegs=[],eventStrips=[];
+(function buildTopbar(){
+  var cards=document.getElementById('status-cards');
+  FIGHTERS.forEach(function(f){
+    var sc=document.createElement('div');
+    sc.className='sc';sc.style.setProperty('--c',f.color);
+    var en='';
+    for(var i=0;i<6;i++)en+='<i></i>';
+    sc.innerHTML='<div class="sc-head"><span class="sc-team a">A队</span>'+
+      '<span class="sc-name">'+(SHORT_NAME[f.id]||f.name)+'</span>'+
+      '<span class="sc-hpnum"></span></div>'+
+      '<div class="sc-hp"><i></i></div><div class="sc-en">'+en+'</div>';
+    cards.appendChild(sc);
+    statusEls[f.id]={root:sc,team:sc.querySelector('.sc-team'),
+      hpNum:sc.querySelector('.sc-hpnum'),hpBar:sc.querySelector('.sc-hp i'),
+      pips:sc.querySelectorAll('.sc-en i')};
+  });
+  var dots=document.getElementById('series-dots');
+  for(var d=0;d<SERIES_ROUNDS;d++){
+    var s=document.createElement('span');
+    s.className='sdot';s.title='第 '+(d+1)+' 局';
+    dots.appendChild(s);dotEls.push(s);
+  }
+  var tug=document.getElementById('tug'),label=document.getElementById('tug-label');
+  for(var g=0;g<4;g++){
+    var seg=document.createElement('span');
+    seg.className='tug-seg';
+    tug.insertBefore(seg,label);tugSegs.push(seg);
+  }
+  document.querySelectorAll('.event-strip').forEach(function(strip){
+    strip.innerHTML='<span>本局进程</span><div class="ev-track"></div>'+
+      '<span class="ev-next"></span>';
+    var track=strip.querySelector('.ev-track'),marks=[];
+    [60,120,180,240,300].forEach(function(t){
+      var m=document.createElement('span');
+      m.className='ev-mark ev-air';m.textContent='🪂';m.title='空投 · '+t+' 秒';
+      m.style.display='none';track.appendChild(m);
+      marks.push({el:m,t:t});
+    });
+    var pm=document.createElement('span');
+    pm.className='ev-mark ev-prop';pm.textContent='◆';pm.title='道具';
+    track.appendChild(pm);
+    var ptr=document.createElement('span');
+    ptr.className='ev-ptr';track.appendChild(ptr);
+    eventStrips.push({air:marks,prop:pm,ptr:ptr,next:strip.querySelector('.ev-next')});
+  });
+})();
+function updateTopbar(){
+  var cards=document.getElementById('status-cards');
+  var onField={};
+  tanks.forEach(function(t){
+    onField[t.id]=true;
+    var el=statusEls[t.id];
+    if(!el)return;
+    cards.appendChild(el.root);   /* 按上场顺序排(A组在左、B组在右) */
+    el.root.style.display='';
+    el.root.classList.toggle('dead',!t.alive);
+    el.team.style.display=isTeamMode()?'':'none';
+    el.team.textContent=t.team===0?'A队':'B队';
+    el.team.className='sc-team '+(t.team===0?'a':'b');
+    var pct=t.maxHp?Math.max(0,t.hp)/t.maxHp:0;
+    el.hpBar.style.width=Math.round(pct*100)+'%';
+    el.hpBar.style.background=pct>0.5?'#35b558':(pct>0.25?'#f2c200':'#d64545');
+    el.hpNum.textContent=t.alive?Math.max(0,Math.ceil(t.hp)):'已淘汰';
+    for(var i=0;i<el.pips.length;i++)
+      el.pips[i].className=t.energy>=i+0.99?'on':(t.energy>=i+0.5?'half':'');
+  });
+  FIGHTERS.forEach(function(f){
+    if(!onField[f.id]&&statusEls[f.id])statusEls[f.id].root.style.display='none';
+  });
+  /* 20 局圆点:已打按胜方色点亮,当前局脉冲,未打置灰 */
+  dotEls.forEach(function(s,i){
+    var h=seriesHistory[i];
+    s.className='sdot'+(h?' done':(i===round-1&&state!=='seriesEnd'?' cur':''));
+    s.style.background=h?(h.team===0?'#e8833a':h.team===1?'#2f7fc4':
+      h.id?fighterById(h.id).color:'#8f887a'):'';
+  });
+  var dec=document.getElementById('decisive');
+  if(dec){
+    var diff;
+    if(isTeamMode())diff=Math.abs(teamWins.a-teamWins.b);
+    else{
+      var ws=activeIds().map(function(id){return wins[id];})
+        .sort(function(a,b){return b-a;});
+      diff=ws.length>1?ws[0]-ws[1]:99;
+    }
+    var show=state!=='seriesEnd'&&round>=SERIES_ROUNDS-1&&diff<=1;
+    dec.hidden=!show;
+    dec.textContent=round>=SERIES_ROUNDS?'决胜局':'关键局';
+  }
+  /* 战况拔河条:组队看两队总血量,混战看各家血量占比 */
+  var entries;
+  if(isTeamMode()){
+    var hpA=0,hpB=0;
+    tanks.forEach(function(t){
+      if(t.alive){if(t.team===0)hpA+=t.hp;else hpB+=t.hp;}
+    });
+    entries=[{v:hpA,c:'#e8833a'},{v:hpB,c:'#2f7fc4'}];
+    document.getElementById('tug-label').textContent=
+      '战况 A '+Math.round(hpA)+' : '+Math.round(hpB)+' B';
+  }else{
+    entries=tanks.map(function(t){
+      return{v:t.alive?Math.max(0,t.hp):0,c:t.color};
+    });
+    document.getElementById('tug-label').textContent='存活血量 '+
+      Math.round(entries.reduce(function(s,e){return s+e.v;},0));
+  }
+  var total=entries.reduce(function(s,e){return s+e.v;},0)||1;
+  tugSegs.forEach(function(seg,i){
+    if(i<entries.length){
+      seg.style.display='';
+      seg.style.width=(entries[i].v/total*100)+'%';
+      seg.style.background=entries[i].c;
+    }else seg.style.display='none';
+  });
+  /* 道具圣水式填充 + 本局事件进度(道具/空投时刻标记) */
+  var normalProp=null;
+  props.forEach(function(pr){if(!pr.airdrop)normalProp=pr;});
+  var fill=document.getElementById('prop-fill');
+  if(fill){
+    if(normalProp){
+      fill.style.width=Math.round(clamp(normalProp.life/(normalProp.maxLife||10),0,1)*100)+'%';
+      fill.style.background=normalProp.color==='#141310'?'#8f887a':normalProp.color;
+    }else{
+      fill.style.width=Math.round(clamp(1-propTimer/5,0,1)*100)+'%';
+      fill.style.background='#a855f7';
+    }
+  }
+  var nextPropT=normalProp?roundTime+normalProp.life:roundTime+Math.max(0,propTimer);
+  var scale=Math.max(240,Math.ceil((roundTime+30)/60)*60);
+  var nextText=airdropOn&&airdropAt!==null?
+    '🪂 空投 '+Math.max(0,Math.ceil(airdropAt-roundTime))+' 秒':
+    (normalProp?'◆ 道具 '+Math.ceil(normalProp.life)+' 秒后消失':
+      '◆ 道具 '+Math.max(0,Math.ceil(propTimer))+' 秒后刷新');
+  eventStrips.forEach(function(st){
+    st.ptr.style.left=(clamp(roundTime/scale,0,1)*100)+'%';
+    st.prop.style.left=(clamp(nextPropT/scale,0,1)*100)+'%';
+    st.air.forEach(function(m){
+      m.el.style.display=(airdropOn&&m.t<=scale)?'':'none';
+      m.el.style.left=(m.t/scale*100)+'%';
+    });
+    st.next.textContent=nextText;
+  });
+}
 function fighterName(id){
   for(var i=0;i<FIGHTERS.length;i++)if(FIGHTERS[i].id===id)return FIGHTERS[i].name;
   return id;
@@ -2957,6 +3471,118 @@ function who(t){
 function showBanner(text,sub,dur,color){
   banner={text:text,sub:sub||'',t:dur,dur:dur,color:color||'#141310'};
 }
+var killBannerTimer=null;
+function showKillBanner(killer,victim,weapon,titles,friendlyMine){
+  var el=document.getElementById('kill-banner');if(!el)return;
+  function chip(t,dead){
+    return '<span class="kb-chip'+(dead?' dead':'')+'">'+
+      '<span class="dot" style="background:'+t.color+'"></span>'+
+      '<span class="kb-name">'+t.name+'</span></span>';
+  }
+  var title=titles&&titles.length?titles[0]:'';
+  el.innerHTML=(title?'<span class="kb-title">'+title+'!</span>':'')+
+    (friendlyMine
+      ?chip(victim,true)+'<span class="kb-weapon">踩中队友地雷</span>'+chip(killer,false)
+      :killer===victim
+      ?chip(victim,true)+'<span class="kb-weapon">被自己的'+weapon+'带走</span>'
+      :chip(killer,false)+'<span class="kb-weapon">⚔ '+weapon+'</span>'+chip(victim,true)+
+       (titles&&titles.length>1
+         ?'<span class="kb-weapon">'+titles.slice(1).join(' · ')+'</span>':''));
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  if(killBannerTimer)clearTimeout(killBannerTimer);
+  killBannerTimer=setTimeout(function(){el.classList.remove('show');},title?2000:1600);
+}
+function hideKillBanner(){
+  var el=document.getElementById('kill-banner');
+  if(el)el.classList.remove('show');
+  if(killBannerTimer){clearTimeout(killBannerTimer);killBannerTimer=null;}
+}
+/* ---- 关键时刻自动慢动作 + 比赛讲解 ----
+   只讲关键时刻:击杀/连杀/激光命中/得分反超/抢激光/残血抢回血/空投/残血告急,
+   普通命中不讲。高优先级(击杀)可打断低优先级,低优先级之间有冷却,不刷屏。
+   跳过本局后台模拟时一律不触发。 */
+function triggerSlowmo(dur){
+  if(!autoSlowOn||skipping||speedMul<=0.5)return;
+  if(state!=='playing'&&state!=='ended')return;
+  slowmoT=Math.max(slowmoT,dur||1.7);
+}
+function isKeyRound(){   /* 决胜局/关键局:最后一两局且胜场差<=1 */
+  if(round>=SERIES_ROUNDS)return true;
+  if(round<SERIES_ROUNDS-1)return false;
+  var diff;
+  if(isTeamMode())diff=Math.abs(teamWins.a-teamWins.b);
+  else{
+    var ws=activeIds().map(function(id){return wins[id];})
+      .sort(function(a,b){return b-a;});
+    diff=ws.length>1?ws[0]-ws[1]:99;
+  }
+  return diff<=1;
+}
+function whoDark(t){
+  return '<span class="who" style="color:'+t.color+'">'+t.name+'</span>';
+}
+var commentaryTimer=null,commentaryPri=0,commentaryAt=0,lastLowPriAt=0;
+var commentaryPendingTimer=null,commentaryPendingPri=0;
+function showCommentaryNow(html,pri){
+  var el=document.getElementById('commentary');if(!el)return;
+  commentaryPri=pri;commentaryAt=Date.now();
+  el.innerHTML='<span class="cm-tag">讲解</span><span>'+html+'</span>';
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  if(commentaryTimer)clearTimeout(commentaryTimer);
+  commentaryTimer=setTimeout(function(){
+    el.classList.remove('show');commentaryPri=0;
+  },pri>=9?3600:3400);
+}
+function sayCommentary(html,pri){
+  if(skipping)return;
+  var el=document.getElementById('commentary');if(!el)return;
+  var now=Date.now();
+  if(pri<=5&&now-lastLowPriAt<6000)return;   /* 低优先级讲解冷却,防刷屏 */
+  if(commentaryPendingTimer&&pri<commentaryPendingPri)return;   /* 击杀讲解已排队,低优先级不插队 */
+  if(pri<9&&el.classList.contains('show')&&pri<commentaryPri&&now-commentaryAt<1700)return;
+  if(pri<=5)lastLowPriAt=now;
+  if(pri>=9){
+    /* 三件套错开:击杀横幅在战场 2/5 高度先出、倍速牌在右上角(非 ×1 才显示),
+       讲解等 0.9 秒再在下沿上,不与横幅同屏抢战场中心;
+       期间新击杀讲解替换旧的排队讲解 */
+    if(commentaryPendingTimer)clearTimeout(commentaryPendingTimer);
+    commentaryPendingPri=pri;
+    commentaryPendingTimer=setTimeout(function(){
+      commentaryPendingTimer=null;commentaryPendingPri=0;
+      if(!skipping)showCommentaryNow(html,pri);
+    },900);
+    return;
+  }
+  showCommentaryNow(html,pri);
+}
+function hideCommentary(){
+  var el=document.getElementById('commentary');
+  if(el)el.classList.remove('show');
+  if(commentaryTimer){clearTimeout(commentaryTimer);commentaryTimer=null;}
+  if(commentaryPendingTimer){clearTimeout(commentaryPendingTimer);commentaryPendingTimer=null;}
+  commentaryPri=0;commentaryPendingPri=0;
+}
+/* 右上角倍速牌:开了倍速才显示——实际倍速≠×1(手动 ×0.5/×2/×4 或自动慢动作
+   ×0.5)时出现,×1 时隐藏;二级菜单开着时保留显示,好让用户再点 ×N 收回菜单。
+   与工具条/托盘倍速键共用同一菜单与 setSpeedMul,状态始终一致 */
+var speedTagState='';
+function updateSpeedTag(){
+  var el=document.getElementById('speed-tag');if(!el)return;
+  var eff=effSpeed();
+  var modeTag=isAutoSlowmo()?'auto':(speedMul===0.5?'manual':'');
+  var menuOpen=(typeof speedMenuOpen!=='undefined'&&speedMenuOpen);
+  var show=eff!==1||menuOpen;
+  var stateKey=modeTag+'|'+eff+'|'+(show?1:0)+'|'+(menuOpen?1:0);
+  if(stateKey===speedTagState)return;
+  speedTagState=stateKey;
+  el.className='speed-tag speed-trigger'+(show?' show':'')+(modeTag?' '+modeTag:'');
+  el.tabIndex=show?0:-1;
+  el.setAttribute('aria-hidden',show?'false':'true');
+  el.innerHTML='×'+eff+(modeTag==='auto'?'<span class="sp-slow">慢动作</span>':'');
+  el.setAttribute('aria-label','播放速度，当前 '+eff+' 倍'+
+    (modeTag==='auto'?'，关键时刻自动慢动作中':'')+
+    (menuOpen?'，点按收回倍速菜单':'，点按展开倍速菜单'));
+}
 function updateRosterVisibility(){
   var ids=activeIds();
   FIGHTERS.forEach(function(f){
@@ -2972,7 +3598,13 @@ function updateRosterVisibility(){
   }
 }
 function refreshHUD(){
+  var maxRoundDmg=1;
+  tanks.forEach(function(t){if(t.stats.dmg>maxRoundDmg)maxRoundDmg=t.stats.dmg;});
   tanks.forEach(function(t){
+    if(killEls[t.id].bar){
+      killEls[t.id].bar.style.width=Math.round(t.stats.dmg/maxRoundDmg*100)+'%';
+      killEls[t.id].barNum.textContent=Math.round(t.stats.dmg);
+    }
     killEls[t.id].num.textContent=t.kills;
     killEls[t.id].cum.textContent=seriesKills[t.id];
     killEls[t.id].score.textContent=fighterScore(t.id);
@@ -3006,12 +3638,13 @@ function refreshHUD(){
     sp.textContent=propText;
   }
   rankedIds().forEach(function(id){killsEl.appendChild(killEls[id].root);});
-  /* 比分与局数只在战场下方常驻一处 */
+  /* 比分与局数只在顶栏卡槽常驻一处 */
   document.getElementById('stat-round').textContent=
     state==='seriesEnd'?SERIES_ROUNDS+' 局打完 · 已停赛':
     '第 '+round+' 局 / '+SERIES_ROUNDS;
   document.getElementById('stat-series').textContent='比分 '+seriesScoreText();
   document.getElementById('stat-alive').textContent='存活 '+aliveTanks().length+'/'+tanks.length;
+  updateTopbar();
   refreshBrainPanel();
 }
 
@@ -3019,6 +3652,9 @@ function refreshHUD(){
 var audioCtx=null;
 function beep(freq,dur,type,vol,slideTo){
   if(!soundOn)return;
+  /* 0.5× 慢放时音效降调拉长,不刺耳;快放略升调 */
+  var pf=effSpeed()<1?0.7:(effSpeed()>1?1.12:1);
+  freq*=pf;if(slideTo)slideTo*=pf;if(effSpeed()<1)dur*=1.4;
   try{
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==='suspended')audioCtx.resume();
@@ -3033,6 +3669,7 @@ function beep(freq,dur,type,vol,slideTo){
 }
 function noiseBurst(dur,vol){
   if(!soundOn)return;
+  if(effSpeed()<1)dur*=1.4;   /* 慢放爆炸声拉长变闷 */
   try{
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     if(audioCtx.state==='suspended')audioCtx.resume();
@@ -3041,7 +3678,8 @@ function noiseBurst(dur,vol){
     for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
     var src=audioCtx.createBufferSource();src.buffer=buf;
     var g=audioCtx.createGain();g.gain.value=vol;
-    var f=audioCtx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;
+    var f=audioCtx.createBiquadFilter();f.type='lowpass';
+    f.frequency.value=effSpeed()<1?520:900;
     src.connect(f);f.connect(g);g.connect(audioCtx.destination);src.start();
   }catch(e){}
 }
@@ -3051,7 +3689,13 @@ function startRound(){
   generateMap();   /* 每一局随机刷新地图 */
   bullets=[];particles=[];floats=[];props=[];wrecks=[];mines=[];lasers=[];rings=[];
   roundTime=0;firstDeath=false;propTimer=rand(4,6);shake=0;
+  if(seriesHistory.length>round-1)seriesHistory.length=round-1;   /* 局后手动重开:圆点带与局数对齐 */
+  if(seriesRoundLog.length>round-1)seriesRoundLog.length=round-1;
   lastTitleText='';lastTitleT=-99;
+  roundHighlights=[];lastBetResult=null;roundStatsToken++;
+  roundReview={firstKill:null,maxHit:null,leaderId:null};
+  slowmoT=0;hideCommentary();updateSpeedTag();
+  hideKillBanner();
   airdropAt=airdropOn?60:null;   /* 空投开着:本局每过一分钟(60/120/180…秒)全出生点投放 */
   var rsEl=document.getElementById('round-stats');
   if(rsEl){rsEl.hidden=true;rsEl.classList.remove('final');}
@@ -3085,7 +3729,7 @@ function startRound(){
       target:null,aimX:W/2,aimY:H/2,moveX:0,moveY:0,wantFire:false,
       strafe:Math.random()<0.5?1:-1,strafeT:rand(1,2.5),
       shieldCharge:0,rapidT:0,homing:0,laser:0,triple:0,shrapnel:0,mineHeld:0,laserReadyT:0,mineReadyT:0,laserAim:false,laserHoldT:0,laserGoal:null,laserGoalT:0,laserChargeT:0,laserTarget:null,laserBounces:0,laserAng:0,convertCdT:0,kills:0,stats:{dmg:0,shots:0,hits:0,props:0},
-      lastKillT:-99,killStreak:0,hitT:0,
+      lastKillT:-99,killStreak:0,hitT:0,bestTitle:'',deathT:null,lowHpWarned:false,
       energy:6,lastShotT:99,noEnergyT:0,energyShieldT:0,
       hiding:false,coverGoal:null,coverT:0,
       propGoal:null,propSeekT:0,propBan:null,propBanT:0,
@@ -3405,6 +4049,15 @@ function think(t,dt){
     var d=dist(t.x,t.y,o.x,o.y);
     if(d<78&&d>0.1){mx+=(t.x-o.x)/d*0.7;my+=(t.y-o.y)/d*0.7;}
   });
+  /* 地雷无差别触发:自己和队友的雷位置已知,走位绕开(敌方雷看不见,不在此列) */
+  mines.forEach(function(m){
+    if(isEnemy(t,m.owner))return;
+    var d=dist(t.x,t.y,m.x,m.y);
+    if(d<95&&d>0.1){
+      var push=(95-d)/95*1.7;
+      mx+=(t.x-m.x)/d*push;my+=(t.y-m.y)/d*push;
+    }
+  });
   var ml=Math.sqrt(mx*mx+my*my);
   if(ml>0.01){t.moveX=mx/ml;t.moveY=my/ml;}
   else{t.moveX=0;t.moveY=0;}
@@ -3439,6 +4092,8 @@ function findCover(t){
     if(!path)continue;
     var score=exposed*1200+path.length*CELL*0.85
       -Math.min(nearest,460)*0.55+(nearest<110?700:0);
+    for(var mi=0;mi<mines.length;mi++)   /* 掩体别选在自己/队友的雷边上 */
+      if(!isEnemy(t,mines[mi].owner)&&dist(x,y,mines[mi].x,mines[mi].y)<75)score+=900;
     if(score<bestScore){bestScore=score;best={x:x,y:y,exposed:exposed};}
   }
   return best;
@@ -3660,7 +4315,8 @@ function buildApi(t){
         fragment:!!b.fragment,dmg:b.dmg,age:b.age,lifeRemaining:Math.max(0,b.life)};
     }),
     /* 地雷对敌方隐藏:快照里只有自己和队友埋的雷,敌方雷连数量都不暴露,
-       埋了没埋、埋在哪敌方一概不知道(观战画面仍全可见,见 draw) */
+       埋了没埋、埋在哪敌方一概不知道(观战画面仍全可见,见 draw)。
+       但雷无差别触发:自己/队友知道位置,靠各自代码走位绕开,引擎不替他们躲 */
     mines:mines.filter(function(m){return !isEnemy(t,m.owner);}).map(function(m){
       return{x:m.x,y:m.y,ownerId:m.owner.id,ownerTeam:m.owner.team,
         relation:m.owner===t?'own':'teammate',
@@ -4038,15 +4694,20 @@ function fireLaser(t){
         ',不掉血,'+who(tr.hit)+' 扣 2 格能量',true);
     else if(!dealt&&tr.hit.alive)
       addFeed(who(tr.hit)+' 的护盾挡下了 '+who(t)+' 的激光!',true);
-    else if(tr.hit.alive)
+    else if(tr.hit.alive){
       addFeed(who(t)+' 一道<b>激光</b>'+(tr.bounces>0?'反弹 '+tr.bounces+' 次,':'')+
         '隔 '+Math.max(1,Math.round(tr.length/CELL))+' 格打中 '+who(tr.hit)+',打掉一半血量!',true);
+      triggerSlowmo(1.5);   /* 激光命中是关键时刻,自动慢放看清折射落点 */
+      sayCommentary(whoDark(t)+' 一道<b>激光</b>'+
+        (tr.bounces>0?'折射 '+tr.bounces+' 次':'')+'命中 '+whoDark(tr.hit)+
+        '，一半血量没了，只剩 <b>'+Math.max(0,Math.ceil(tr.hit.hp))+' 血</b>',8);
+    }
   }else if(Math.random()<0.7){
     addFeed(who(t)+' 的激光折射 '+tr.bounces+' 次,打空了');
   }
 }
 /* 地雷可见性:纯观战(AI 对 AI)全可见给观众看;亲自下场时玩家和 AI 同规则,
-   敌方雷在玩家画面里隐藏,只看得到自己和队友的雷 */
+   敌方雷在玩家画面里隐藏,只看得到自己和队友的雷——自己雷同样会炸自己,看得见才躲得开 */
 function mineVisible(m){
   if(mode!=='player')return true;
   for(var i=0;i<tanks.length;i++)
@@ -4056,7 +4717,9 @@ function mineVisible(m){
 function deployMine(t){
   if(!t.alive||t.mineHeld<=0||state!=='playing')return false;
   t.mineHeld--;
-  var bx=t.x-Math.cos(t.hull)*30,by=t.y-Math.sin(t.hull)*30;
+  /* 布在车身后方 46(触发半径 36 之外):站着不动布雷不会待机一结束就自爆,
+     但往回走、或队友路过踩进 36 内,照样无差别引爆 */
+  var bx=t.x-Math.cos(t.hull)*46,by=t.y-Math.sin(t.hull)*46;
   var m={x:clamp(bx,20,W-20),y:clamp(by,20,H-20),owner:t,armT:0.7,t:0};
   mines.push(m);
   if(mineVisible(m)){   /* 敌方布雷不飘字不响声,免得玩家白知道埋了雷 */
@@ -4161,11 +4824,13 @@ function spawnAirdrops(){
   if(dropped){
     addFeed('<b>空投来了!</b> 每辆坦克的出生点各投放一个随机道具,先到先得',true);
     showBanner('空投!','各出生点随机道具降落中 · 落地后 20 秒消失',1.8,'#c2185b');
+    sayCommentary('<b>空投落下</b>，每辆坦克的出生点都有随机道具——谁回头捡，谁就赚到',6);
     beep(520,0.25,'sine',0.05,1040);
   }
   return dropped;
 }
 function applyProp(t,p){
+  var hpPctBefore=t.maxHp?t.hp/t.maxHp:1;
   if(t.stats)t.stats.props++;
   if(p.type==='shield'){t.shieldCharge=1;addFloat(t.x,t.y-34,'护盾 · 挡一次攻击','#2f7fc4',16);}
   if(p.type==='homing'){t.homing=2;addFloat(t.x,t.y-34,'追踪弹 ×2','#2f7fc4',17);}
@@ -4184,17 +4849,29 @@ function applyProp(t,p){
   beep(660,0.14,'sine',0.05,990);
   if(p.type==='laser'||Math.random()<0.6)
     addFeed(who(t)+' 抢到了<b>'+PROP_NAMES[p.type]+'</b>');
+  /* 讲解只讲关键拾取:激光易主、残血抢到回血包续命 */
+  if(p.type==='laser')
+    sayCommentary(whoDark(t)+' 抢到<b>激光</b>，下一炮全场都得躲着走',5);
+  else if(p.type==='repair'&&hpPctBefore<0.55)
+    sayCommentary(whoDark(t)+' 残血抢到<b>回血包</b>，这一口把命续上了',5);
 }
 var lastFriendlyFeedT=-99;
+function weaponName(bullet){
+  if(!bullet)return '子弹';
+  if(bullet.laser)return bullet.bounces>0?'折射激光':'激光';
+  if(bullet.mine)return '地雷';
+  if(bullet.homing)return '追踪弹';
+  if(bullet.bounced)return '反弹弹';
+  return '子弹';
+}
 function damageTank(victim,amount,bullet){
   if(!victim.alive)return false;
   /* 命中自己/队友(子弹含折射/追踪/三连发/破片,及激光):被命中者不掉血、
      不耗护盾、不计得分,子弹由碰撞层消耗;被命中的那辆扣 2 格能量,下限 0
-     (不是开枪者扣)。地雷不走这里(自己/队友不触发、不扣能量),
-     敌方命中照常扣血计分。 */
-  if(bullet&&bullet.owner&&
+     (不是开枪者扣)。地雷例外:无差别触发,自己/队友踩中同样掉血、护盾可挡,
+     只是下方计分与击杀归属不算布雷者的;敌方命中照常扣血计分。 */
+  if(bullet&&bullet.owner&&!bullet.mine&&
      (bullet.owner===victim||isTeammate(bullet.owner,victim))){
-    if(bullet.mine)return false;   /* 地雷自己/队友不触发,也不扣能量 */
     victim.energy=Math.max(0,victim.energy-2);
     addFloat(victim.x,victim.y-52,'-2 能量','#0e8fa3',17);
     spawnParticles(bullet.x,bullet.y,10,'#19b8d6',180,0.35,2.6);
@@ -4218,12 +4895,33 @@ function damageTank(victim,amount,bullet){
     return false;
   }
   var dealtAmt=Math.min(amount,Math.max(0,victim.hp));
-  if(bullet&&bullet.owner&&bullet.owner!==victim&&bullet.owner.stats){
+  if(bullet&&bullet.owner&&bullet.owner!==victim&&!isTeammate(bullet.owner,victim)&&bullet.owner.stats){
     bullet.owner.stats.dmg+=dealtAmt;bullet.owner.stats.hits++;
     seriesDmg[bullet.owner.id]+=dealtAmt;
+    /* 盘点数据:最高单发伤害;讲解:本局伤害(得分)领跑者易主 */
+    if(roundReview&&dealtAmt>0){
+      if(!roundReview.maxHit||dealtAmt>roundReview.maxHit.amount)
+        roundReview.maxHit={attacker:bullet.owner.name,attackerId:bullet.owner.id,
+          victim:victim.name,amount:dealtAmt,weapon:weaponName(bullet),t:roundTime};
+      var leader=tanks.slice().sort(function(a,b){
+        return b.stats.dmg-a.stats.dmg;})[0];
+      if(leader&&roundReview.leaderId&&leader.id!==roundReview.leaderId&&
+         leader===bullet.owner&&roundTime>12&&state==='playing'){
+        var prev=null;
+        tanks.forEach(function(t){if(t.id===roundReview.leaderId)prev=t;});
+        if(prev)sayCommentary(whoDark(leader)+' 本局伤害反超 '+whoDark(prev)+
+          '，<b>'+Math.round(leader.stats.dmg)+' 分</b>暂时领跑本局得分',5);
+      }
+      if(leader)roundReview.leaderId=leader.id;
+    }
   }
   victim.hitT=0.14;
   victim.hp-=amount;
+  if(victim.alive&&victim.hp>0&&victim.hp<=victim.maxHp*0.25&&!victim.lowHpWarned){
+    victim.lowHpWarned=true;   /* 每辆每局只告急一次,不刷屏 */
+    sayCommentary(whoDark(victim)+' 只剩 <b>'+Math.ceil(victim.hp)+
+      ' 血</b>，再挨一发就可能出局',4);
+  }
   spawnParticles(bullet.x,bullet.y,11,'#e8833a',230,0.35,3);
   addFloat(victim.x+rand(-10,10),victim.y-52,'-'+Math.round(amount),'#141310',15);
   beep(160,0.08,'sawtooth',0.035,70);
@@ -4232,7 +4930,7 @@ function damageTank(victim,amount,bullet){
   return true;
 }
 function killTank(victim,bullet){
-  victim.hp=0;victim.alive=false;
+  victim.hp=0;victim.alive=false;victim.deathT=roundTime;
   var killer=bullet?bullet.owner:null;
   var isFirst=!firstDeath;
   wrecks.push({x:victim.x,y:victim.y,a:victim.hull,color:victim.color});
@@ -4245,7 +4943,9 @@ function killTank(victim,bullet){
   shake=Math.max(shake,7);
   noiseBurst(0.5,0.16);beep(90,0.5,'sawtooth',0.06,38);
   if(!firstDeath){firstDeath=true;betSnapshot=betId;updateBetNote();}
-  if(killer&&killer!==victim){
+  var friendlyMineKill=!!(killer&&killer!==victim&&bullet&&bullet.mine&&
+    isTeammate(killer,victim));
+  if(killer&&killer!==victim&&!friendlyMineKill){
     killer.kills++;seriesKills[killer.id]++;
     if(roundTime-killer.lastKillT<=6)killer.killStreak++;
     else killer.killStreak=1;
@@ -4271,37 +4971,167 @@ function killTank(victim,bullet){
       msg=who(killer)+' 的追踪弹咬死了 '+who(victim);
     else msg=who(killer)+' 击毁 '+who(victim);
     addFeed(msg+titleTag,titles.length>0||!!(bullet&&(bullet.laser||bullet.mine||bullet.bounced)));
+    var weapon=(bullet&&bullet.laser)?(bullet.bounces>0?'折射激光':'激光')
+      :(bullet&&bullet.mine)?'地雷':(bullet&&bullet.homing)?'追踪弹'
+      :(bullet&&bullet.bounced)?'反弹弹':'子弹';
+    var hw=30;
+    if(isFirst)hw=Math.max(hw,50);
+    if(bullet&&bullet.laser)hw=Math.max(hw,bullet.bounces>0?90:80);
+    if(bullet&&bullet.mine)hw=Math.max(hw,60);
+    if(killer.killStreak>=3)hw=100;
+    else if(killer.killStreak===2)hw=Math.max(hw,70);
+    if(titles.indexOf('残血反杀')>=0)hw=Math.max(hw,75);
+    pushHighlight(hw,killer.name+' '+weapon+'击毁 '+victim.name+
+      (titles.length?'（'+titles.join(' · ')+'）':''));
+    if(isFirst&&roundReview)
+      roundReview.firstKill={killer:killer.name,killerId:killer.id,
+        victim:victim.name,weapon:weapon,t:roundTime};
+    /* 关键击杀自动慢动作(决胜局更久一点)+ 讲解一句:死法 + 局势 */
+    triggerSlowmo(isKeyRound()?2.2:1.8);
+    var aliveAfter=aliveTanks(),sit;
+    if(titles.indexOf('三连杀')>=0)sit='三连杀，势头完全起来了';
+    else if(titles.indexOf('残血反杀')>=0)sit='残血反杀，这一下太惊险';
+    else if(titles.indexOf('双杀')>=0)sit='双杀到手，火力正热';
+    else if(isFirst)sit='首杀打开局面';
+    else if(isKeyRound())sit='决胜时刻的这一杀价值连城';
+    else if(aliveAfter.length===2)sit='场上只剩两辆，进入一对一决胜';
+    else if(isTeamMode()){
+      var na=aliveAfter.filter(function(t){return t.team===0;}).length;
+      sit='场上人数 A队 '+na+' : '+(aliveAfter.length-na)+' B队';
+    }else sit='还剩 '+aliveAfter.length+' 辆在场';
+    var clause;
+    if(weapon==='激光')clause=whoDark(killer)+' 一道<b>激光</b>带走 '+whoDark(victim);
+    else if(weapon==='折射激光')clause=whoDark(killer)+' 一道<b>折射激光</b>绕过掩体带走 '+whoDark(victim);
+    else if(weapon==='地雷')clause=whoDark(victim)+' 踩中了 '+whoDark(killer)+' 埋下的<b>地雷</b>';
+    else if(weapon==='追踪弹')clause=whoDark(killer)+' 的<b>追踪弹</b>咬死了 '+whoDark(victim);
+    else if(weapon==='反弹弹')clause=whoDark(killer)+' 一发<b>反弹弹</b>绕过掩体带走 '+whoDark(victim);
+    else clause=whoDark(killer)+' 一炮带走 '+whoDark(victim);
+    var isLeader=killer.stats.dmg>0&&tanks.every(function(t){
+      return t.stats.dmg<=killer.stats.dmg;});
+    sayCommentary(clause+'——'+sit+
+      (isLeader?'，本局伤害 <b>'+Math.round(killer.stats.dmg)+' 分</b>领跑':''),10);
+    if(titles.length&&!killer.bestTitle)killer.bestTitle=titles[0];
+    showKillBanner(killer,victim,weapon,titles);
     if(titles.length){
       lastTitleText=titles.join(' · ');lastTitleT=roundTime;
       addFloat(victim.x,victim.y-58,titles[0]+'!',
         killer.id==='gpt'?'#6d675a':killer.dark,22);
-      showBanner(titles[0]+'!',
-        killer.name+' 击毁 '+victim.name+
-        (titles.length>1?' · '+titles.slice(1).join(' · '):''),
-        1.7,killer.id==='gpt'?'#6d675a':killer.dark);
       beep(740,0.16,'square',0.045,1180);
     }
+  }else if(friendlyMineKill){
+    /* 队友踩中自己的雷阵亡:不计击杀/连杀/得分,播报说清是误伤 */
+    addFeed(who(victim)+' 踩中了队友 '+who(killer)+' 布下的<b>地雷</b>,误伤阵亡!不计击杀',true);
+    pushHighlight(60,victim.name+' 踩中队友 '+killer.name+' 的地雷阵亡（误伤）');
+    if(isFirst&&roundReview)
+      roundReview.firstKill={killer:killer.name,killerId:killer.id,
+        victim:victim.name,weapon:'地雷（误伤队友）',t:roundTime};
+    triggerSlowmo(1.8);
+    sayCommentary(whoDark(victim)+' 踩中了队友 '+whoDark(killer)+
+      ' 埋下的<b>地雷</b>——雷不认人，这一下太亏',9);
+    showKillBanner(killer,victim,'地雷',['误伤队友'],true);
   }else if(killer===victim){
-    addFeed(who(victim)+' 被自己反弹回来的子弹打中,自作自受!',true);
+    var selfMine=!!(bullet&&bullet.mine);
+    addFeed(selfMine
+      ?who(victim)+' 踩中了自己埋下的<b>地雷</b>,自作自受!'
+      :who(victim)+' 被自己反弹回来的子弹打中,自作自受!',true);
+    pushHighlight(65,victim.name+(selfMine
+      ?' 踩中自己的地雷带走自己（自作自受）':' 被自己的反弹弹带走（自作自受）'));
+    if(isFirst&&roundReview)
+      roundReview.firstKill={killer:victim.name,killerId:victim.id,
+        victim:victim.name,weapon:selfMine?'自己的地雷':'反弹弹（自伤）',t:roundTime};
+    triggerSlowmo(1.8);
+    sayCommentary(selfMine
+      ?whoDark(victim)+' 踩中了自己埋下的<b>地雷</b>，雷不认人，这分送得太可惜'
+      :whoDark(victim)+' 被自己的<b>反弹弹</b>带走，这分送得太可惜',9);
+    showKillBanner(victim,victim,selfMine?'地雷':'反弹弹',['自作自受']);
   }
   refreshHUD();
   checkRoundEnd();
 }
-function showRoundStats(){
+function computeRoundMvp(){
+  if(!tanks.length)return null;
+  return tanks.slice().sort(function(a,b){
+    return (b.stats.dmg+b.kills*120+b.stats.hits*2)-
+           (a.stats.dmg+a.kills*120+a.stats.hits*2);
+  })[0];
+}
+/* 本局盘点:首杀/最高单发/得分王/存活最久/道具利用,与高光(转折时刻)合并呈现 */
+function roundReviewHtml(){
+  var items=[];
+  if(roundReview&&roundReview.firstKill){
+    var fk=roundReview.firstKill;
+    items.push(['首杀',fk.killer+' '+fk.weapon+'带走 '+fk.victim+
+      '（'+fmtTime(fk.t)+'）']);
+  }
+  if(roundReview&&roundReview.maxHit){
+    var mh=roundReview.maxHit;
+    items.push(['最高单发',mh.attacker+' '+mh.weapon+'打掉 '+mh.victim+
+      ' <b>'+Math.round(mh.amount)+' 血</b>（'+fmtTime(mh.t)+'）']);
+  }
+  var scoreKing=tanks.slice().sort(function(a,b){
+    return b.stats.dmg-a.stats.dmg;})[0];
+  if(scoreKing&&scoreKing.stats.dmg>0)
+    items.push(['本局得分王',scoreKing.name+' 伤害 <b>'+
+      Math.round(scoreKing.stats.dmg)+' 分</b> · 击杀 '+scoreKing.kills]);
+  var survivor=tanks.slice().sort(function(a,b){
+    /* 活到最后的优先于同刻阵亡的(终局击杀时刻=局时,会打平) */
+    var sa=a.alive?roundTime+1:(a.deathT||0),sb=b.alive?roundTime+1:(b.deathT||0);
+    return sb-sa;})[0];
+  if(survivor){
+    var survT=survivor.alive?roundTime:(survivor.deathT||0);
+    items.push(['存活最久',survivor.name+' '+fmtTime(survT)+
+      (survivor.alive?'（活到最后）':'')]);
+  }
+  var propKing=tanks.slice().sort(function(a,b){
+    return b.stats.props-a.stats.props;})[0];
+  if(propKing&&propKing.stats.props>0)
+    items.push(['道具利用',propKing.name+' 抢到 <b>'+propKing.stats.props+
+      ' 个</b>道具']);
+  if(!items.length)return '';
+  var html='<div class="rs-hl"><div class="rs-hl-title">本局盘点</div>'+
+    '<div class="rs-review">';
+  items.forEach(function(it){
+    html+='<div class="rs-rev-item"><span class="rs-rev-k">'+it[0]+
+      '</span>'+it[1]+'</div>';
+  });
+  return html+'</div></div>';
+}
+function showRoundStats(mvp){
   var el=document.getElementById('round-stats');
   if(!el||!tanks.length)return null;
   var rows=tanks.slice().sort(function(a,b){
     return (b.stats.dmg+b.kills*120+b.stats.hits*2)-
            (a.stats.dmg+a.kills*120+a.stats.hits*2);
   });
-  var mvp=rows[0];
+  mvp=mvp||rows[0];
   el.classList.remove('final');
-  var html='<div class="rs-title">第 '+round+' 局结算 · 本局 MVP <span class="rs-mvp">★ '+
-    mvp.name+'</span></div>'+
-    '<div class="rs-series">系列赛比分（已打 '+round+' / '+SERIES_ROUNDS+' 局）· '+
-    seriesScoreText()+(round>=SERIES_ROUNDS?' · 马上出 20 局总结算':'')+'</div>'+
+  var mvpAcc=mvp.stats.shots?Math.round(mvp.stats.hits/mvp.stats.shots*100):0;
+  /* 三拍:①胜负结果 ②MVP+押注盈亏 ③数据表+高光 */
+  var aliveNow=aliveTanks(),resultText,resultColor='#f2ecd9';
+  if(isTeamMode()){
+    var aAlive=aliveNow.some(function(t){return t.team===0;});
+    var bAlive=aliveNow.some(function(t){return t.team===1;});
+    if(aAlive&&!bAlive){resultText='A队 获胜';resultColor='#e8833a';}
+    else if(bAlive&&!aAlive){resultText='B队 获胜';resultColor='#2f7fc4';}
+    else resultText='同归于尽';
+  }else if(aliveNow.length===1){
+    resultText=aliveNow[0].name+' 获胜';resultColor=aliveNow[0].color;
+  }else resultText='同归于尽';
+  var html='<div class="rs-beat b1"><div class="rs-result" style="color:'+
+    resultColor+'">'+resultText+'</div>'+
+    '<div class="rs-series">第 '+round+' 局结算 · 系列赛已打 '+round+' / '+
+    SERIES_ROUNDS+' 局 · '+seriesScoreText()+'</div></div>'+
+    '<div class="rs-beat b2"><div class="rs-mvp-card"><span class="rs-mvp-badge" style="background:'+
+    mvp.color+'">★</span><div><div class="rs-mvp-name"><span class="rs-mvp-tag">MVP</span> '+
+    mvp.name+(mvp.bestTitle?' · '+mvp.bestTitle:'')+'</div>'+
+    '<div class="rs-mvp-sub">本局伤害 '+Math.round(mvp.stats.dmg)+' · 击杀 '+mvp.kills+
+    ' · 命中率 '+mvpAcc+'% · 道具 '+mvp.stats.props+'</div></div></div>';
+  if(lastBetResult)
+    html+='<div class="rs-bet">🎯 押注 '+fighterName(lastBetResult.id)+' · '+
+      (lastBetResult.won?'<b>押中了 ✓</b>':'未押中')+'</div>';
+  html+='</div><div class="rs-beat b3">'+
     '<div class="rs-row head"><span>坦克</span><span>伤害</span><span>命中/开炮</span>'+
-    '<span>击杀</span><span>道具</span></div>';
+    '<span>本局击杀</span><span>累积击杀</span><span>道具</span></div>';
   rows.forEach(function(t){
     var acc=t.stats.shots?Math.round(t.stats.hits/t.stats.shots*100):0;
     html+='<div class="rs-row"><span class="rs-name">'+
@@ -4310,8 +5140,20 @@ function showRoundStats(){
       (t.alive?'':' · 已淘汰')+'</span>'+
       '<span>'+Math.round(t.stats.dmg)+'</span>'+
       '<span>'+t.stats.hits+'/'+t.stats.shots+' · '+acc+'%</span>'+
-      '<span>'+t.kills+'</span><span>'+t.stats.props+'</span></div>';
+      '<span>'+t.kills+'</span><span class="rs-cum">'+seriesKills[t.id]+'</span>'+'<span>'+t.stats.props+'</span></div>';
   });
+  html+=roundReviewHtml();
+  var hl=topHighlights(roundHighlights,3);
+  if(hl.length){
+    html+='<div class="rs-hl"><div class="rs-hl-title">转折时刻</div>';
+    hl.forEach(function(h){
+      html+='<div class="rs-hl-item"><time>'+fmtTime(h.t)+'</time>'+h.text+'</div>';
+    });
+    html+='</div>';
+  }
+  html+='<div class="rs-next">'+(round>=SERIES_ROUNDS?
+    '20 局打完 · 总结算马上出':'下一局马上开始 · 换新地图')+'</div></div>';
+  hideCommentary();   /* 结算盘点出来后讲解条退场,不叠字 */
   el.innerHTML=html;
   el.hidden=false;
   return mvp;
@@ -4329,10 +5171,12 @@ function checkRoundEnd(){
     if(alive.length===1)winner=alive[0];
     else if(alive.length>1)return;
   }
-  state='ended';endT=5.5;
+  state='ended';endT=6.8;   /* 留足看结算盘点的时间再进下一局 */
   tanks.forEach(function(t){t.propGoal=null;});
   if(winner)wins[winner.id]++;
   if(teamWin!==null)teamWins[teamWin===0?'a':'b']++;
+  seriesHistory.push(teamWin!==null?{team:teamWin}:
+    (winner?{id:winner.id}:{draw:true}));
   var isFinal=round>=SERIES_ROUNDS;
   var title,sub;
   if(teamWin!==null){
@@ -4360,6 +5204,8 @@ function checkRoundEnd(){
     var betWon=isTeamMode()
       ?(teamWin!==null&&teamOfId(betSnapshot)===teamWin)
       :(winner&&winner.id===betSnapshot);
+    betTotalCount++;if(betWon)betHitCount++;
+    lastBetResult={id:betSnapshot,won:betWon};
     if(betWon){
       sub+=' · 你押中了!';
       addFeed('<b>你押中了!</b>眼光不错',true);
@@ -4373,13 +5219,85 @@ function checkRoundEnd(){
     }else addFeed('你押的 '+fighterName(betSnapshot)+(isTeamMode()?' 所在的队伍':'')+' 没能笑到最后');
   }
   showBanner(title,sub,4.2,'#141310');
-  var mvp=showRoundStats();
+  var mvp=computeRoundMvp();
   if(mvp)seriesMvp[mvp.id]++;
+  /* 系列赛盘点流水:本局各家伤害/击杀/MVP,总结算算最佳一局与走势 */
+  var logDmg={},logKills={};
+  tanks.forEach(function(t){
+    logDmg[t.id]=Math.round(t.stats.dmg);logKills[t.id]=t.kills;
+  });
+  seriesRoundLog.push({round:round,mvpId:mvp?mvp.id:null,
+    dmg:logDmg,kills:logKills});
   if(mvp)addFeed('本局 <b>MVP ★ '+mvp.name+'</b> · 伤害 '+Math.round(mvp.stats.dmg)+
     ' · 命中 '+mvp.stats.hits+'/'+mvp.stats.shots+' · 击杀 '+mvp.kills,true);
+  var statsToken=++roundStatsToken;
+  setTimeout(function(){
+    if(statsToken===roundStatsToken&&state==='ended')showRoundStats(mvp);
+  },1800);   /* 先看胜利横幅,结算面板随后出,不叠字 */
   refreshHUD();
 }
 
+/* 系列赛盘点:走势/连胜/得分王/击杀王/MVP王/最佳一局,与高光合并呈现 */
+function seriesReviewHtml(champIds){
+  var items=[],ids=activeIds();
+  function kingOf(obj){
+    return ids.slice().sort(function(a,b){return obj[b]-obj[a];})[0];
+  }
+  /* 走势:冠军上/下半场胜场 + 最长连胜 */
+  if(champIds&&champIds.length){
+    var champTeam=isTeamMode()?teamOfId(champIds[0]):null;
+    function isChampWin(h){
+      if(!h||h.draw)return false;
+      return isTeamMode()?h.team===champTeam:champIds.indexOf(h.id)>=0;
+    }
+    var half=Math.floor(seriesHistory.length/2),firstHalf=0,secondHalf=0;
+    seriesHistory.forEach(function(h,i){
+      if(isChampWin(h)){if(i<half)firstHalf++;else secondHalf++;}
+    });
+    var streak=0,bestStreak=0;
+    seriesHistory.forEach(function(h){
+      streak=isChampWin(h)?streak+1:0;
+      if(streak>bestStreak)bestStreak=streak;
+    });
+    var champName=isTeamMode()?TEAMS[champTeam].name:
+      champIds.map(function(id){return fighterById(id).name;}).join('、');
+    items.push(['冠军走势',champName+' 上半场胜 <b>'+firstHalf+
+      '</b> 局 · 下半场胜 <b>'+secondHalf+'</b> 局'+
+      (bestStreak>=2?' · 最长 <b>'+bestStreak+' 连胜</b>':'')]);
+  }
+  var scoreKing=kingOf(seriesDmg);
+  if(scoreKing&&seriesDmg[scoreKing]>0)
+    items.push(['系列赛得分王',fighterById(scoreKing).name+' 累计 <b>'+
+      fighterScore(scoreKing)+' 分</b>']);
+  var killKing=kingOf(seriesKills);
+  if(killKing&&seriesKills[killKing]>0)
+    items.push(['击杀王',fighterById(killKing).name+' 累积击杀 <b>'+
+      seriesKills[killKing]+'</b>']);
+  var mvpKing=kingOf(seriesMvp);
+  if(mvpKing&&seriesMvp[mvpKing]>0)
+    items.push(['MVP 王',fighterById(mvpKing).name+' 拿下 <b>'+
+      seriesMvp[mvpKing]+' 次</b>单局 MVP']);
+  var bestRound=null;
+  seriesRoundLog.forEach(function(log){
+    ids.forEach(function(id){
+      if(log.dmg[id]!=null&&(!bestRound||log.dmg[id]>bestRound.dmg))
+        bestRound={round:log.round,id:id,dmg:log.dmg[id],
+          kills:log.kills[id]||0};
+    });
+  });
+  if(bestRound&&bestRound.dmg>0)
+    items.push(['最佳一局','第 '+bestRound.round+' 局 '+
+      fighterById(bestRound.id).name+' 单局伤害 <b>'+bestRound.dmg+
+      ' 分</b> · 击杀 '+bestRound.kills]);
+  if(!items.length)return '';
+  var html='<div class="rs-hl"><div class="rs-hl-title">系列赛盘点</div>'+
+    '<div class="rs-review">';
+  items.forEach(function(it){
+    html+='<div class="rs-rev-item"><span class="rs-rev-k">'+it[0]+
+      '</span>'+it[1]+'</div>';
+  });
+  return html+'</div></div>';
+}
 /* 20 局打完:停赛出总结算,不自动循环;点按钮才开新系列赛 */
 function showSeriesFinal(){
   state='seriesEnd';
@@ -4395,11 +5313,11 @@ function showSeriesFinal(){
     if(teamWins.a!==teamWins.b)winTeam=teamWins.a>teamWins.b?0:1;
     else if(teamTotal(0,seriesKills)!==teamTotal(1,seriesKills)){
       winTeam=teamTotal(0,seriesKills)>teamTotal(1,seriesKills)?0:1;
-      tieNote='（胜场相同,按累计击杀 '+teamTotal(0,seriesKills)+' : '+
+      tieNote='（胜场相同,按累积击杀 '+teamTotal(0,seriesKills)+' : '+
         teamTotal(1,seriesKills)+' 定冠军）';
     }else if(teamTotal(0,seriesDmg)!==teamTotal(1,seriesDmg)){
       winTeam=teamTotal(0,seriesDmg)>teamTotal(1,seriesDmg)?0:1;
-      tieNote='（胜场、累计击杀相同,按得分即总输出伤害定冠军）';
+      tieNote='（胜场、累积击杀相同,按得分即总输出伤害定冠军）';
     }
     champIds=winTeam===null?[]:(winTeam===0?lineup.a.slice():lineup.b.slice());
     champTitle=winTeam===null?'两队打平':TEAMS[winTeam].name+' 夺冠';
@@ -4418,16 +5336,24 @@ function showSeriesFinal(){
     champIds=tied?[top,second]:[top];
     champTitle=(tied?'并列冠军 ':'冠军 ')+
       champIds.map(function(id){return fighterById(id).name;}).join('、');
-    scoreLine='胜场 '+seriesScoreText()+' · 冠军按胜场定,并列比累计击杀、得分';
+    scoreLine='胜场 '+seriesScoreText()+' · 冠军按胜场定,并列比累积击杀、得分';
   }
-  var html='<div class="rs-title">'+SERIES_ROUNDS+' 局系列赛结束 · '+
+  var champF=champIds.length?fighterById(champIds[0]):null;
+  var html='<div class="rs-beat b1"><div class="rs-trophy">🏆</div>'+
+    (champF?'<div class="rs-mvp-card"><span class="rs-mvp-badge" style="background:'+
+    champF.color+'">★</span><div><div class="rs-mvp-name"><span class="rs-mvp-tag">冠军</span> '+
+    champIds.map(function(id){return fighterById(id).name;}).join('、')+'</div>'+
+    '<div class="rs-mvp-sub">'+scoreLine+'</div></div></div>':'')+
+    '<div class="rs-title">'+SERIES_ROUNDS+' 局系列赛结束 · '+
     '<span class="rs-mvp">★ '+champTitle+'</span></div>'+
-    '<div class="rs-series">'+scoreLine+'</div>'+
+    '<div class="rs-series">'+scoreLine+'</div></div>'+
+    '<div class="rs-beat b2">'+
     '<div class="rs-row final-row head"><span>坦克</span><span>胜场</span>'+
-    '<span>累计击杀</span><span>MVP</span><span>得分</span></div>';
-  rowIds.forEach(function(id){
+    '<span>累积击杀</span><span>MVP</span><span>得分</span></div>';
+  rowIds.forEach(function(id,ri){
     var f=fighterById(id);
-    html+='<div class="rs-row final-row"><span class="rs-name">'+
+    html+='<div class="rs-row final-row rs-beat" style="animation-delay:'+
+      (0.35+ri*0.09)+'s"><span class="rs-name">'+
       '<span class="dot" style="background:'+f.color+'"></span>'+
       (isTeamMode()?'['+(teamOfId(id)===0?'A':'B')+'] ':'')+f.name+
       (champIds.indexOf(id)>=0?' <span class="rs-star">★冠军</span>':'')+'</span>'+
@@ -4435,9 +5361,23 @@ function showSeriesFinal(){
       '<span>'+seriesMvp[id]+'</span>'+
       '<span><b>'+fighterScore(id)+'</b></span></div>';
   });
+  html+='</div><div class="rs-beat b3">';
+  if(betTotalCount)
+    html+='<div class="rs-bet">🎯 本系列赛押注战绩：押中 <b>'+betHitCount+
+      '</b> / '+betTotalCount+' 局</div>';
+  html+=seriesReviewHtml(champIds);
+  var shl=topHighlights(seriesHighlights,5);
+  if(shl.length){
+    html+='<div class="rs-hl"><div class="rs-hl-title">高光时刻 Top '+shl.length+'</div>';
+    shl.forEach(function(h){
+      html+='<div class="rs-hl-item"><time>第'+h.round+'局 '+fmtTime(h.t)+'</time>'+h.text+'</div>';
+    });
+    html+='</div>';
+  }
   html+='<div class="rs-formula">得分 = 累计输出伤害（1 点伤害 = 1 分,'+
     '护盾挡下、打中自己/队友不算）· 已停赛,不会自动重开</div>'+
-    '<button class="rs-again" id="btn-again-series" type="button">再来一个系列赛</button>';
+    '<button class="rs-again" id="btn-again-series" type="button">再来一个系列赛</button></div>';
+  hideCommentary();
   el.innerHTML=html;
   el.classList.add('final');
   el.hidden=false;
@@ -4640,23 +5580,30 @@ function update(dt){
     }
   });
   separateTanks();   /* 位移结算后统一分离,玩家手动驾驶的坦克同样参与 */
-  /* 地雷:布下后短暂待机,敌军踩近就炸(队友和自己不触发) */
+  /* 地雷:布下后短暂待机,之后无差别触发——自己、队友、敌方谁踩进 36 都炸,
+     爆炸范围内(78)所有坦克按距离衰减掉血;炸到敌方计布雷者得分,
+     炸到自己/队友不计分不算击杀(见 damageTank/killTank),护盾可挡。
+     自己/队友靠快照知道雷的位置走位绕开,敌方看不见雷。 */
   mines=mines.filter(function(m){
     m.t+=dt;m.armT=Math.max(0,m.armT-dt);
     if(m.armT>0)return true;
     for(var mi=0;mi<tanks.length;mi++){
       var o=tanks[mi];
-      if(!o.alive||!isEnemy(m.owner,o))continue;
+      if(!o.alive)continue;
       if(dist(m.x,m.y,o.x,o.y)<36){
         spawnParticles(m.x,m.y,30,'#e8833a',300,0.55,3.6);
         spawnParticles(m.x,m.y,14,'#141310',180,0.7,3);
         shake=Math.max(shake,5);noiseBurst(0.35,0.13);
         tanks.forEach(function(v){
-          if(!v.alive||!isEnemy(m.owner,v))return;
+          if(!v.alive)return;
           var d=dist(m.x,m.y,v.x,v.y);
           if(d<78)damageTank(v,Math.round(72*(1-d/110)),{x:m.x,y:m.y,owner:m.owner,mine:true});
         });
-        addFeed(who(o)+' 踩响了 '+who(m.owner)+' 的地雷');
+        if(o.alive)addFeed(o===m.owner
+          ?who(o)+' 踩响了自己埋的地雷'
+          :isTeammate(m.owner,o)
+            ?who(o)+' 踩响了队友 '+who(m.owner)+' 的地雷'
+            :who(o)+' 踩响了 '+who(m.owner)+' 的地雷');
         return false;
       }
     }
@@ -4895,12 +5842,19 @@ function draw(){
     ctx.restore();
   });
 
-  /* 已布下的地雷:半透明灰圈 + 十字,待机时闪烁;圈边用埋雷方的颜色标识敌我。
+  /* 已布下的地雷:半透明灰圈 + 十字,待机时闪烁;圈边用埋雷方的颜色标识敌我,
+     外圈虚线是 36 触发范围——雷无差别触发,自己/队友看得见就绕开这个圈。
      观战全可见,亲自下场时敌方雷隐藏(见 mineVisible)——AI 快照里同样只有
      自己和队友的雷,敌方不知道有没有埋雷,踩中才知道 */
   mines.forEach(function(m){
     if(!mineVisible(m))return;
     ctx.save();ctx.translate(m.x,m.y);
+    if(m.armT<=0){
+      ctx.globalAlpha=0.32;ctx.strokeStyle=m.owner.dark||'#6d675a';ctx.lineWidth=1.5;
+      ctx.setLineDash([5,5]);
+      ctx.beginPath();ctx.arc(0,0,36,0,Math.PI*2);ctx.stroke();
+      ctx.setLineDash([]);
+    }
     ctx.globalAlpha=m.armT>0?(Math.sin(m.t*16)>0?0.85:0.35):0.8;
     ctx.fillStyle='rgba(109,103,90,0.28)';
     ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();
@@ -5132,6 +6086,13 @@ function draw(){
     ctx.fillText('已暂停',W/2,H/2);
   }
 }
+function prettyIntent(s){
+  var map={claude:'Fable',gpt:'GPT',gemini:'Gemini',deepseek:'DeepSeek',
+    grok:'Grok',doubao:'豆包',laser:'激光',homing:'追踪弹',shield:'护盾',
+    rapid:'连发',triple:'三连发',mine:'地雷',shrapnel:'破片弹',
+    repair:'回血包',gg:'阵亡'};
+  return String(s).replace(/[a-z]+/g,function(w){return map[w]||w;});
+}
 function drawTank(t){
   ctx.save();ctx.translate(t.x,t.y);
   if(isTeamMode()){   /* 队伍光圈:A队橙,B队蓝 */
@@ -5265,11 +6226,16 @@ function drawTank(t){
   var iconY=below?plateY+plateH+12:(labelY>34?labelY-17:clamp(t.y+40,14,H-12));
   var statusY=below?iconY+19:(labelY>52?labelY-36:clamp(t.y+58,10,H-8));
   if(statusText){
+    statusText=prettyIntent(statusText);
     ctx.font='800 12px "PingFang SC",sans-serif';
-    ctx.lineWidth=3;ctx.strokeStyle='rgba(247,234,208,0.85)';
-    ctx.strokeText(statusText,clamp(t.x,44,W-44),clamp(statusY,10,H-8));
+    var tw=ctx.measureText(statusText).width;
+    var sx=clamp(t.x,tw/2+8,W-tw/2-8),sy=clamp(statusY,11,H-9);
+    ctx.fillStyle='rgba(247,234,208,0.86)';
+    rr(sx-tw/2-6,sy-9,tw+12,18,9);ctx.fill();
+    ctx.strokeStyle='rgba(20,19,16,0.16)';ctx.lineWidth=1;
+    rr(sx-tw/2-6,sy-9,tw+12,18,9);ctx.stroke();
     ctx.fillStyle=statusColor;
-    ctx.fillText(statusText,clamp(t.x,44,W-44),clamp(statusY,10,H-8));
+    ctx.fillText(statusText,sx,sy);
   }
   /* 头顶捏着的道具小图标(照第 3 期):用掉才消失 */
   var held=[];
@@ -5303,7 +6269,7 @@ function modeNoteText(){
   if(mode==='player')
     return '你亲自开 '+fighterById(playerId).name+'(A 组第一家),'+
       fighterById(lineup.a[1]).name+' 是你的 AI 队友,对面是 '+teamMembersText(1)+
-      ':电脑用 WASD/方向键移动、鼠标瞄准、按住鼠标或空格开炮;手机用左手摇杆 + 开炮按钮,炮塔自动瞄准。每发炮弹耗 1 格能量(满 6 格),打空了找掩体回能量;满能量按 E 或点「护罩」激发护罩(耗 6 格),或按 R / 点「回血」消耗 3 格能量恢复 20% 血量;道具只能带一个,用掉才能捡下一个,捡到激光下一炮就是激光(命中打掉一半血量),捡到地雷按 Q 或点「地雷」按钮放置。想换队友或对手,展开下方「阵容选择」改 A、B 组阵容再点开赛。打满 20 局停赛出总结算,点「再来一个系列赛」才重开。';
+      ':电脑用 WASD/方向键移动、鼠标瞄准、按住鼠标或空格开炮;手机用左手摇杆 + 开炮按钮,炮塔自动瞄准。每发炮弹耗 1 格能量(满 6 格),打空了找掩体回能量;满能量按 E 或点「护罩」激发护罩(耗 6 格),或按 R / 点「回血」消耗 3 格能量恢复 20% 血量;道具只能带一个,用掉才能捡下一个,捡到激光下一炮就是激光(命中打掉一半血量),捡到地雷按 Q 或点「地雷」按钮放置，地雷无差别触发：自己的雷看得见、别往回踩，队友踩中也炸（炸到自己/队友不计分）。想换队友或对手,展开下方「阵容选择」改 A、B 组阵容再点开赛。打满 20 局停赛出总结算,点「再来一个系列赛」才重开。';
   if(mode==='2v2')
     return '2 对 2 组队:A 队 '+teamMembersText(0)+'(左侧出生)对 B 队 '+teamMembersText(1)+
       '(右侧出生)。队友会集火同一个目标、优先补残血,自己的子弹/激光打中自己或队友都不掉血、不耗护盾,但子弹会消失、被命中的那辆扣 2 格能量;一队两辆全灭才算输。每一局随机刷新新地图,地图中心对称保证公平,20 局系列赛看哪队拿下更多局,打满停赛出总结算,点「再来一个系列赛」才重开。想换搭配,展开下方「阵容选择」点选 A、B 组阵容再点开赛。';
@@ -5323,11 +6289,17 @@ function toggleDraft(group,id){
   var list=draft[group],idx=list.indexOf(id);
   if(idx>=0)list.splice(idx,1);
   else{
-    list.push(id);
+    var other=null;
     if(group==='a'||group==='b'){   /* 同一家不能同时在两组 */
-      var other=draft[group==='a'?'b':'a'],oi=other.indexOf(id);
+      other=draft[group==='a'?'b':'a'];
+      var oi=other.indexOf(id);
       if(oi>=0)other.splice(oi,1);
     }
+    var cap=group==='ffa'?formatCount:2,evicted=null;
+    while(list.length>=cap)evicted=list.shift();   /* 选满再点新一家:自动替换最早选的,不超选 */
+    list.push(id);
+    if(evicted&&other&&other.length<2&&other.indexOf(evicted)<0)
+      other.push(evicted);   /* 跨组换人时被替换的去对面组,两组都保持选满 */
   }
   refreshSetupUI();
   var chip=document.querySelector('.chip[data-group="'+group+'"][data-id="'+id+'"]');
@@ -5367,6 +6339,32 @@ function refreshSetupUI(){
   });
   document.getElementById('touch').classList.toggle('on',mode==='player');
   modeNote.textContent=modeNoteText();
+  /* 选卡式槽位:已选占位可视,空位虚线待选 */
+  var slots=document.getElementById('lineup-slots');
+  if(slots){
+    function slotHtml(id,you){
+      if(!id)return '<span class="slot">待选</span>';
+      var f=fighterById(id);
+      return '<span class="slot filled" style="--c:'+f.color+'">'+
+        '<span class="dot"></span>'+f.name+
+        (you?'<span class="slot-you">你来开</span>':'')+'</span>';
+    }
+    function slotGroup(label,cls,list,cap,youFirst){
+      var h='<span class="slot-group"><span class="slot-label '+cls+'">'+label+'</span>';
+      for(var i=0;i<cap;i++)h+=slotHtml(list[i],youFirst&&i===0&&!!list[i]);
+      return h+'</span>';
+    }
+    slots.innerHTML=mode==='ffa'
+      ?slotGroup('上场','',draft.ffa,formatCount,false)
+      :slotGroup('A组','a',draft.a,2,mode==='player')+
+       '<span class="slot-vs">VS</span>'+slotGroup('B组','b',draft.b,2,false);
+    var prev=document.getElementById('lineup-preview');
+    if(prev)prev.textContent='本局预览：'+formatLabel()+' · 空投'+
+      (airdropOn?'开（每分钟全出生点投放）':'关')+
+      ' · 每局随机地图 · 打满 20 局停赛结算';
+  }
+  var skipDesk=document.getElementById('btn-skip');
+  if(skipDesk)skipDesk.disabled=(mode==='player');
   var box=document.getElementById('lineup-groups');
   box.innerHTML='';
   if(mode==='ffa'){
@@ -5397,8 +6395,7 @@ function refreshSetupUI(){
   btn.textContent=dirty?'开赛 · 新阵容':'按此阵容开赛';
 }
 function startSeries(announce){
-  paused=false;
-  document.getElementById('btn-pause').textContent='暂停';
+  setPaused(false);
   feedEl.innerHTML='';
   resetBrains();validateBrains(true);
   round=1;seriesOver=false;
@@ -5440,9 +6437,34 @@ document.getElementById('btn-start-match').addEventListener('click',function(){
   startSeries('按新阵容开赛 · '+formatLabel()+' · '+lineupText());
 });
 var pauseBtn=document.getElementById('btn-pause');
-pauseBtn.addEventListener('click',function(){
-  paused=!paused;
+function setPaused(v){
+  paused=!!v;
   pauseBtn.textContent=paused?'继续':'暂停';
+}
+pauseBtn.addEventListener('click',function(){setPaused(!paused);});
+function skipRound(){
+  if(skipping||mode==='player')return false;   /* 亲自下场不跳过 */
+  if(state!=='playing'&&state!=='countdown')return false;
+  skipping=true;slowmoT=0;hideCommentary();updateSpeedTag();
+  var wasSound=soundOn;soundOn=false;
+  if(paused)setPaused(false);
+  addFeed('跳过本局,后台快速模拟中…');
+  var guard=0;
+  while((state==='playing'||state==='countdown')&&guard<8000){
+    update(0.05);guard++;   /* 400 秒局内时间上限,正常一局远用不满 */
+  }
+  soundOn=wasSound;skipping=false;
+  refreshHUD();
+  return true;
+}
+document.getElementById('btn-skip').addEventListener('click',function(){
+  if(this.disabled)return;
+  var btn=this,old=btn.textContent;
+  btn.disabled=true;btn.textContent='模拟中…';
+  setTimeout(function(){
+    skipRound();
+    btn.textContent=old;btn.disabled=(mode==='player');
+  },40);
 });
 document.getElementById('btn-restart').addEventListener('click',function(){
   if(state==='seriesEnd'){   /* 已停赛结算:重开即新系列赛,比分清零 */
@@ -5450,14 +6472,104 @@ document.getElementById('btn-restart').addEventListener('click',function(){
       ',比分清零开打');
     return;
   }
-  paused=false;pauseBtn.textContent='暂停';
+  setPaused(false);
   addFeed('手动重开一局');
   startRound();
 });
 var speedBtn=document.getElementById('btn-speed');
-speedBtn.addEventListener('click',function(){
-  speedMul=speedMul===1?2:(speedMul===2?4:1);
-  speedBtn.textContent='速度 '+speedMul+'×';
+var SPEED_GEARS=[0.5,1,2,4];
+/* 倍速二级菜单:点任意 ×N 键(右上角牌/工具条/底部托盘)呼出横排小菜单单独选档,
+   再点同一个 ×N 收回;选档后菜单保持展开看高亮,点菜单外或 Esc 也收回 */
+var speedMenu=document.getElementById('speed-menu');
+var speedMenuOpen=false,speedMenuAnchor=null,speedMenuHideTimer=null;
+function syncSpeedMenuOptions(){
+  if(!speedMenu)return;
+  speedMenu.querySelectorAll('button[data-speed]').forEach(function(b){
+    b.setAttribute('aria-pressed',
+      parseFloat(b.getAttribute('data-speed'))===speedMul?'true':'false');
+  });
+}
+function setSpeedTriggersExpanded(){
+  document.querySelectorAll('.speed-trigger').forEach(function(b){
+    b.setAttribute('aria-expanded',speedMenuOpen?'true':'false');
+  });
+}
+function positionSpeedMenu(){
+  if(!speedMenuOpen||!speedMenu||!speedMenuAnchor)return;
+  var r=speedMenuAnchor.getBoundingClientRect();
+  if(!r.width&&!r.height){closeSpeedMenu();return;}  /* 锚点已隐藏(如抽屉关了)就收回 */
+  var w=speedMenu.offsetWidth,h=speedMenu.offsetHeight;
+  var above=r.top>window.innerHeight*0.55;  /* 托盘/工具条在下半屏:菜单往上弹;右上角牌:往下弹 */
+  speedMenu.classList.toggle('above',above);
+  var left=(r.right>window.innerWidth*0.6)?(r.right-w):(r.left+r.width/2-w/2);
+  left=Math.max(8,Math.min(left,window.innerWidth-w-8));
+  var top=above?(r.top-h-6):(r.bottom+6);
+  top=Math.max(8,Math.min(top,window.innerHeight-h-8));
+  speedMenu.style.left=left+'px';speedMenu.style.top=top+'px';
+}
+function openSpeedMenu(anchor){
+  speedMenuAnchor=anchor;speedMenuOpen=true;
+  if(speedMenuHideTimer){clearTimeout(speedMenuHideTimer);speedMenuHideTimer=null;}
+  syncSpeedMenuOptions();setSpeedTriggersExpanded();
+  if(speedMenu){speedMenu.hidden=false;
+    void speedMenu.offsetWidth;  /* 先显示再加 .show,呼出动画才播 */
+    speedMenu.classList.add('show');}
+  updateSpeedTag();       /* ×1 时也亮出右上角牌,供再点收回 */
+  positionSpeedMenu();
+}
+function closeSpeedMenu(){
+  if(!speedMenuOpen)return;
+  speedMenuOpen=false;speedMenuAnchor=null;
+  if(speedMenu){speedMenu.classList.remove('show');
+    speedMenuHideTimer=setTimeout(function(){
+      speedMenuHideTimer=null;
+      if(!speedMenuOpen)speedMenu.hidden=true;  /* 收回动画播完再真正隐藏 */
+    },190);}
+  setSpeedTriggersExpanded();
+  updateSpeedTag();       /* 收回后 ×1 牌子按原规则隐藏 */
+}
+function toggleSpeedMenu(anchor){
+  if(speedMenuOpen&&speedMenuAnchor===anchor)closeSpeedMenu();
+  else openSpeedMenu(anchor);   /* 开着时点另一处 ×N:菜单挪到那处,不收回 */
+}
+function setSpeedMul(v){
+  speedMul=v;slowmoT=0;   /* 手动选档接管节奏,取消进行中的自动慢动作 */
+  speedBtn.textContent='×'+speedMul;
+  speedBtn.setAttribute('aria-label',
+    '播放速度，当前 '+speedMul+' 倍，点按'+(speedMenuOpen?'收回':'展开')+'倍速菜单');
+  syncSpeedMenuOptions();
+  updateSpeedTag();
+  positionSpeedMenu();    /* ×0.5 键变宽时菜单重新对齐 */
+}
+speedBtn.addEventListener('click',function(){toggleSpeedMenu(this);});
+/* 右上角倍速牌与工具条/托盘共用同一二级菜单 */
+var speedTag=document.getElementById('speed-tag');
+if(speedTag)speedTag.addEventListener('click',function(){toggleSpeedMenu(this);});
+if(speedMenu)speedMenu.querySelectorAll('button[data-speed]').forEach(function(b){
+  b.addEventListener('click',function(){
+    setSpeedMul(parseFloat(b.getAttribute('data-speed')));
+  });
+});
+document.addEventListener('pointerdown',function(e){
+  if(!speedMenuOpen)return;
+  if(e.target.closest&&e.target.closest('#speed-menu,.speed-trigger'))return;
+  closeSpeedMenu();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeSpeedMenu();
+});
+window.addEventListener('resize',positionSpeedMenu);
+window.addEventListener('scroll',positionSpeedMenu,{passive:true});
+var slowmoBtn=document.getElementById('btn-slowmo');
+slowmoBtn.addEventListener('click',function(){
+  autoSlowOn=!autoSlowOn;
+  if(!autoSlowOn)slowmoT=0;
+  slowmoBtn.textContent='慢动作 '+(autoSlowOn?'开':'关');
+  slowmoBtn.setAttribute('aria-pressed',autoSlowOn?'true':'false');
+  updateSpeedTag();
+  addFeed(autoSlowOn?
+    '「关键慢动作」已开启:击杀/激光命中/连杀/残血反杀时自动切 ×0.5 约 2 秒':
+    '「关键慢动作」已关闭:只按所选倍速播放,想慢看点倍速键切 ×0.5');
 });
 var airdropBtn=document.getElementById('btn-airdrop');
 airdropBtn.addEventListener('click',function(){
@@ -5471,6 +6583,8 @@ airdropBtn.addEventListener('click',function(){
     airdropAt=null;
     addFeed('「空投」已关闭');
   }
+  refreshSetupUI();   /* 同步阵容页的本局预览(空投开关状态) */
+  refreshHUD();
 });
 var soundBtn=document.getElementById('btn-sound');
 soundBtn.addEventListener('click',function(){
@@ -5539,9 +6653,9 @@ function briefFor(f){
 '## 规则要点',
 '- 能量 6 格：每开一炮耗 1 格（激光/三连发一炮也算 1 格），满格正好连发 6 发；能量空了打不出炮。停火 0.45 秒后开始回能量，约 1.2 秒回 1 格。',
 '- 能量满格时二选一：skill:"shield" 耗光 6 格激发护罩，3 秒无敌并加速 18%；skill:"heal" 耗 3 格恢复 20% 血量（两次转化间隔至少 20 秒，引擎强制）。',
-'- 子弹速度 560，撞墙反弹不限次数，发射 4.5 秒后消失；所有子弹都不会穿墙（贴墙开火也在墙前出生，追踪弹撞墙毁、破片弹撞墙碎、其余撞墙反弹，隔墙不算命中）；反弹回来的子弹能打中自己。打中自己或队友都不掉血：普通弹、折射反弹弹、追踪弹、三连发、破片弹或激光命中自己/队友时，被打者不扣血、不消耗护盾、不计得分，但子弹命中即消失（不会穿过队友），被命中的那辆扣 2 格能量（下限 0，不是开枪者扣）。所以队友挡在弹道上要停火或换角度，折射路线也要避开自己和队友，免得害队友/自己掉能量。地雷自己/队友不触发、不扣能量。炮塔转速有限，瞄准方向和炮塔夹角够小引擎才真正开火。',
+'- 子弹速度 560，撞墙反弹不限次数，发射 4.5 秒后消失；所有子弹都不会穿墙（贴墙开火也在墙前出生，追踪弹撞墙毁、破片弹撞墙碎、其余撞墙反弹，隔墙不算命中）；反弹回来的子弹能打中自己。打中自己或队友都不掉血：普通弹、折射反弹弹、追踪弹、三连发、破片弹或激光命中自己/队友时，被打者不扣血、不消耗护盾、不计得分，但子弹命中即消失（不会穿过队友），被命中的那辆扣 2 格能量（下限 0，不是开枪者扣）。所以队友挡在弹道上要停火或换角度，折射路线也要避开自己和队友，免得害队友/自己掉能量。地雷例外、无差别触发：自己或队友踩中同样爆炸掉血（护盾可挡），只是不计分、不算击杀，所以布雷后别往回走，也要给队友留出绕行空间。炮塔转速有限，瞄准方向和炮塔夹角够小引擎才真正开火。',
 '- 正常道具一次只刷新一个，10 秒没人捡就消失，捡走/消失后 3~5 秒刷下一个；用户打开「空投」开关时（默认关），每过一分钟还在每辆坦克的出生点各投放一个随机道具（落地后 20 秒消失），与正常刷新互不影响，所以场上可能同时有多个道具；每辆坦克只能带一个道具，消耗掉才能捡下一个（回血包捡到即消耗、不占位；接近满血时引擎不会让你吃掉回血包）。开局约 4~6 秒刷第一个。',
-'- 8 种道具：laser 激光（下一炮变激光，瞬间折射最多 9 次，命中打掉目标一半血量，见下方激光用法）；homing 追踪弹（下 2 发锁定导弹：开火瞬间锁定炮口前方 150° 扇区内最近的存活敌方，扇区内没敌人则不锁定直飞；导弹自主转向追目标的预测位置，转向约 166°/秒，弹速 465，每发伤害同普通子弹 16、耗 1 格能量；制导 3 秒，超时/目标阵亡/被护盾挡下即失效变直飞；目标甩到导弹侧后方超出约 100° 导引头视场会丢锁，贴身急转进入近距离盲区也能让它擦过去；撞墙、坦克、地雷、道具等任何物体都销毁，不反弹不穿透——引它撞墙、钻掩体、护盾挡下都是正经躲法。被锁时 bullets 里那发导弹的 targetId 就是你的 id）；shield 护盾（挡下一次攻击含激光）；rapid 连发（6 秒开炮间隔变为 42%）；triple 三连发（下 2 炮每炮 3 发，每发伤害为普通的 55%）；mine 地雷（捏在手里，action.mine=true 布在车身后方，待机 0.7 秒后敌军靠近 36 单位触发，范围伤害最高约 72，队友和自己不触发；地雷对敌方隐藏，敌方快照里看不到你的雷、不知道你埋没埋，踩中才知道）；shrapnel 破片弹（下一发撞墙碎成 5 片，每片伤害 9）；repair 回血包（恢复 30% 血量）。',
+'- 8 种道具：laser 激光（下一炮变激光，瞬间折射最多 9 次，命中打掉目标一半血量，见下方激光用法）；homing 追踪弹（下 2 发锁定导弹：开火瞬间锁定炮口前方 150° 扇区内最近的存活敌方，扇区内没敌人则不锁定直飞；导弹自主转向追目标的预测位置，转向约 166°/秒，弹速 465，每发伤害同普通子弹 16、耗 1 格能量；制导 3 秒，超时/目标阵亡/被护盾挡下即失效变直飞；目标甩到导弹侧后方超出约 100° 导引头视场会丢锁，贴身急转进入近距离盲区也能让它擦过去；撞墙、坦克、地雷、道具等任何物体都销毁，不反弹不穿透——引它撞墙、钻掩体、护盾挡下都是正经躲法。被锁时 bullets 里那发导弹的 targetId 就是你的 id）；shield 护盾（挡下一次攻击含激光）；rapid 连发（6 秒开炮间隔变为 42%）；triple 三连发（下 2 炮每炮 3 发，每发伤害为普通的 55%）；mine 地雷（捏在手里，action.mine=true 布在车身后方 46 单位，待机 0.7 秒后任何坦克靠近 36 单位都触发——含自己和队友，往回走就会踩响；范围伤害最高约 72、离爆心越远越低，炸到敌方计分，炸到自己/队友不计分、不算击杀，护盾可挡；地雷对敌方隐藏，敌方快照里看不到你的雷、不知道你埋没埋，踩中才知道）；shrapnel 破片弹（下一发撞墙碎成 5 片，每片伤害 9）；repair 回血包（恢复 30% 血量）。',
 '- 激光用法：捏着激光时返回 laserCharge:true 和 laserAngle:弧度，引擎强制停稳蓄力 0.35 秒，期间瞄准线对所有人可见（目标能变向躲），炮塔对准后你再返回 fire:true（或从一开始就 fire:true，引擎会等蓄力完成再发射）。蓄力中途改角度超过 0.03 弧度要重新蓄力。激光折射越多角度误差越大。捏着激光时随便 fire:true 会把激光按瞄准方向打出去，浪费由你自己避免。',
 '- 2 对 2 一队两辆全灭才判负；2/3/4 家混战活到最后获胜（2家即单挑）。',
 '',
@@ -5554,7 +6668,7 @@ function briefFor(f){
 '  heldProp 当前捏着的道具类型字符串或 null；shieldCharge / energyShieldT / rapidT 护盾与连发剩余；homing / laser / triple / shrapnel / mineHeld 各道具剩余发数；laserReadyT / mineReadyT 拾取后可用倒计时；laserAim 是否在蓄力瞄激光，laserChargeT 已蓄力秒数',
 '  intent 对方上一周期声明的意图字符串（头顶可见）；kills 本局击毁数',
 'api.bullets[]：{x,y,vx,vy,speed,ownerId,ownerTeam,relation:"own"/"teammate"/"enemy",bounced 是否已反弹,homing 是否追踪导弹,targetId 导弹当前锁定目标的 id（未锁定/制导失效为 null）,guideRemaining 制导剩余秒数,shrapnel,fragment,dmg,age,lifeRemaining}',
-'api.mines[]：{x,y,ownerId,ownerTeam,relation:"own"/"teammate",armRemaining,armed}——只有自己和队友埋的雷；敌方地雷对你完全隐藏（连数量都不暴露），不要指望躲敌方雷，布雷埋伏也别怕被对方提前绕开',
+'api.mines[]：{x,y,ownerId,ownerTeam,relation:"own"/"teammate",armRemaining,armed}——只有自己和队友埋的雷；敌方地雷对你完全隐藏（连数量都不暴露），不要指望躲敌方雷，布雷埋伏也别怕被对方提前绕开。但雷无差别触发：api.mines 里的雷你或队友踩中同样爆炸掉血（不计分），走位、寻路、选掩体都要绕开它们，别把雷布在自己/队友的必经之路上',
 'api.props[]：场上道具 {x,y,type,airdrop 是否空投道具,lifeRemaining}，按离你距离由近到远排序（props[0] 是最近的）；正常刷新最多 1 个，空投开启时各出生点另有随机道具',
 'api.walls[]：墙段 {x1,y1,x2,y2,vert 是否竖墙,border 是否外边框}',
 'api.map：{width:1200,height:600,cols:18,rows:9,cell,seed,style}',
@@ -5642,6 +6756,20 @@ function copyBrief(f){
   }
 }
 
+window.__tankGame={
+  skipRound:skipRound,
+  setPaused:setPaused,
+  isPaused:function(){return paused;},
+  isPlayerMode:function(){return mode==='player';},
+  userSpeed:function(){return speedMul;},
+  effSpeed:effSpeed,
+  isSlowmo:isAutoSlowmo,
+  setSpeed:setSpeedMul,
+  toggleSpeedMenu:toggleSpeedMenu,
+  closeSpeedMenu:closeSpeedMenu,
+  isSpeedMenuOpen:function(){return speedMenuOpen;}
+};
+
 /* ================= 主循环 ================= */
 feedEl.innerHTML='<li class="empty"><span>'+formatLabel()+' · '+lineupText()+
   ',每一局都是新地图,马上开打…</span></li>';
@@ -5654,7 +6782,8 @@ function loop(ts){
   var dt=Math.min((ts-lastTs)/1000,0.05);
   lastTs=ts;
   if(!paused){
-    var simDt=dt*speedMul;
+    if(slowmoT>0)slowmoT=Math.max(0,slowmoT-dt);   /* 慢动作按真实时间倒数,到时恢复用户档 */
+    var simDt=dt*effSpeed();
     var steps=Math.max(1,Math.ceil(simDt/0.0167));
     var sdt=simDt/steps;
     for(var i=0;i<steps;i++)update(sdt);
@@ -5665,6 +6794,7 @@ function loop(ts){
       refreshHUD();
     }
   }
+  updateSpeedTag();
   draw();
 }
 requestAnimationFrame(loop);
@@ -5676,7 +6806,7 @@ requestAnimationFrame(loop);
    桌面宽度下完全不启用，布局保持原样。 */
 (function(){
 "use strict";
-var mq=window.matchMedia("(max-width:900px), (max-height:500px) and (orientation:landscape) and (pointer:coarse)");
+var mq=window.matchMedia("(max-width:900px), (orientation:landscape) and (pointer:coarse) and (min-aspect-ratio:8/5)");
 var $=function(s){return document.querySelector(s);};
 var folds=document.querySelectorAll("details.fold");
 var moves=[
@@ -5695,7 +6825,14 @@ moves.forEach(function(m){
   if(m.el.tagName==="DETAILS")m.wasOpen=m.el.open;
 });
 var titles={home:"菜单",lineup:"赛制与阵容",bet:"押注",settings:"设置",feed:"战况播报",props:"地图与道具介绍",rules:"规则说明",brain:"AI 代码与简报"};
-var cur="home", enabled=false;
+var cur="home", enabled=false, autoPaused=false, killsTimer=null;
+function game(){return window.__tankGame||null;}
+function checkDrawerScroll(){
+  var body=$("#m-drawer-body");
+  var can=body&&document.body.classList.contains("m-menu-open")&&
+    body.scrollHeight-body.scrollTop-body.clientHeight>24;
+  document.body.classList.toggle("m-can-scroll",!!can);
+}
 function showPage(name){
   cur=name;
   document.querySelectorAll(".m-page").forEach(function(p){
@@ -5704,15 +6841,33 @@ function showPage(name){
   $("#m-drawer-title").textContent=titles[name]||"菜单";
   $("#m-back-btn").hidden=(name==="home");
   $("#m-drawer-body").scrollTop=0;
+  setTimeout(checkDrawerScroll,60);
 }
 function openMenu(page){
   showPage(page||"home");
   document.body.classList.add("m-menu-open");
-  document.body.classList.remove("m-kills-open");
-  $("#m-kills-btn").classList.remove("on");
-  $("#m-kills-btn").setAttribute("aria-pressed","false");
+  closeKills();
+  var g=game();
+  if(g&&!g.isPaused()){g.setPaused(true);autoPaused=true;}
+  document.body.classList.toggle("m-auto-paused",autoPaused);
+  sync();
+  setTimeout(checkDrawerScroll,60);
 }
-function closeMenu(){document.body.classList.remove("m-menu-open");}
+function closeMenu(){
+  document.body.classList.remove("m-menu-open");
+  document.body.classList.remove("m-can-scroll");
+  var g=game();
+  if(autoPaused&&g)g.setPaused(false);
+  autoPaused=false;
+  document.body.classList.remove("m-auto-paused");
+  sync();
+}
+function closeKills(){
+  document.body.classList.remove("m-kills-open");
+  var b=$("#m-kills-btn");
+  b.classList.remove("on");b.setAttribute("aria-pressed","false");
+  if(killsTimer){clearTimeout(killsTimer);killsTimer=null;}
+}
 function enable(){
   if(enabled)return; enabled=true;
   moves.forEach(function(m){
@@ -5735,12 +6890,19 @@ function disable(){
 }
 function sync(){
   if(!enabled)return;
-  var r=$("#stat-round"),s=$("#stat-series"),t=$("#stat-time");
-  if(r)$("#m-round").textContent=r.textContent;
-  if(s)$("#m-series").textContent=s.textContent.replace(/^比分\s*/,"");
-  if(t)$("#m-time").textContent=t.textContent;
+  /* 顶栏卡槽桌面/手机共用同一份状态,托盘只同步按钮文案 */
   var p=$("#btn-pause"); if(p)$("#m-pause-btn").textContent=p.textContent;
-  var sp=$("#btn-speed"); if(sp)$("#m-speed-btn").textContent=sp.textContent.replace(/^速度\s*/,"");
+  var g=game();
+  var sp=$("#btn-speed"),msp=$("#m-speed-btn");
+  if(sp&&msp){
+    /* 自动慢动作期间托盘倍速键显示实际 ×0.5 并高亮,恢复后回到用户档;
+       与右上角倍速牌、工具条倍速键同为 ×N 格式、状态一致 */
+    var autoSlow=!!(g&&g.isSlowmo&&g.isSlowmo());
+    msp.textContent=autoSlow?"×0.5":sp.textContent;
+    msp.classList.toggle("on",autoSlow);
+  }
+  var sk=$("#m-skip-btn");
+  if(sk)sk.disabled=!!(g&&g.isPlayerMode());
 }
 $("#m-menu-btn").addEventListener("click",function(){openMenu("home");});
 $("#m-close-btn").addEventListener("click",closeMenu);
@@ -5750,14 +6912,39 @@ document.querySelectorAll(".m-menu-item").forEach(function(b){
   b.addEventListener("click",function(){showPage(b.getAttribute("data-go"));});
 });
 $("#m-kills-btn").addEventListener("click",function(){
-  var on=document.body.classList.toggle("m-kills-open");
-  this.classList.toggle("on",on);
-  this.setAttribute("aria-pressed",on?"true":"false");
+  if(document.body.classList.contains("m-kills-open")){closeKills();return;}
+  document.body.classList.add("m-kills-open");
+  this.classList.add("on");this.setAttribute("aria-pressed","true");
+  if(killsTimer)clearTimeout(killsTimer);
+  killsTimer=setTimeout(closeKills,7000);
+});
+document.addEventListener("pointerdown",function(e){
+  if(!enabled||!document.body.classList.contains("m-kills-open"))return;
+  if(e.target.closest&&!e.target.closest(".rail")&&!e.target.closest("#m-kills-btn"))
+    closeKills();
+});
+$("#m-drawer-body").addEventListener("scroll",checkDrawerScroll);
+$("#m-skip-btn").addEventListener("click",function(){
+  var g=game();if(!g||this.disabled)return;
+  var btn=this,old=btn.textContent;
+  btn.disabled=true;btn.textContent="模拟中…";
+  setTimeout(function(){
+    g.skipRound();
+    btn.textContent=old;btn.disabled=false;
+    sync();
+  },40);
 });
 $("#m-pause-btn").addEventListener("click",function(){var b=$("#btn-pause");if(b)b.click();sync();});
-$("#m-speed-btn").addEventListener("click",function(){var b=$("#btn-speed");if(b)b.click();sync();});
+$("#m-speed-btn").addEventListener("click",function(){
+  var g=game();
+  if(g&&g.toggleSpeedMenu)g.toggleSpeedMenu(this);  /* 呼出/收回横排倍速菜单,锚在托盘键上方 */
+  else{var b=$("#btn-speed");if(b)b.click();}
+  sync();
+});
 var startBtn=$("#btn-start-match");
-if(startBtn)startBtn.addEventListener("click",function(){if(enabled)setTimeout(closeMenu,60);});
+if(startBtn)startBtn.addEventListener("click",function(){
+  if(enabled&&!startBtn.disabled)setTimeout(closeMenu,60);
+});
 var bets=$("#bets");
 if(bets)bets.addEventListener("click",function(){if(enabled)setTimeout(closeMenu,450);});
 document.addEventListener("keydown",function(e){
