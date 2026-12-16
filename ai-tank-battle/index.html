@@ -204,7 +204,7 @@
   .swatch.tri{border-radius:0;border:0;background:none;color:#e8833a;font-size:22px}
   .foot-note{color:var(--muted);font-size:12.5px;line-height:1.65;margin:14px 2px 0}
   
-  .brain-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+  .brain-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
   .brain-slot{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px}
   .brain-slot .bs-head{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px}
   .brain-slot .dot{width:13px;height:13px;border-radius:3px;background:var(--c);border:1.5px solid #141310;flex:none}
@@ -247,6 +247,160 @@
     #lineup-hint{text-align:left}
     .bar-actions{width:100%;justify-content:space-between}
     .bar-actions .btn{flex:1;padding:8px 2px;font-size:13px;white-space:nowrap}
+  }
+
+  /* ================= 手机端手游式界面（桌面不生效） ================= */
+  .m-hud,.m-backdrop,.m-drawer,.m-rotate{display:none}
+  @media (max-width:900px), (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+    :root{--bg:#141310}
+    body{background:#141310;padding-bottom:0;overscroll-behavior:none}
+    .wrap{padding:0;max-width:none}
+    .stage{display:block;max-width:none}
+    .arena-box{border:0;border-radius:0;box-shadow:none;background:#141310}
+    .bar{display:none}
+    .arena-foot{display:none}
+    /* 顶部极简 HUD：半透明悬浮 */
+    .m-hud{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;align-items:center;gap:6px;
+      padding:calc(6px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) 6px calc(8px + env(safe-area-inset-left,0px));
+      pointer-events:none}
+    .m-hud>*{pointer-events:auto}
+    .m-pill{flex:none;display:flex;align-items:center;gap:8px;background:rgba(20,19,16,.72);color:#f2ecd9;
+      border:1px solid rgba(242,236,217,.22);border-radius:999px;padding:0 12px;min-height:44px;
+      font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      white-space:nowrap;overflow:hidden}
+    .m-pill .m-series{color:#ffd94d}
+    .m-pill .m-time{color:#b8ae94}
+    .m-spacer{flex:1}
+    .m-hbtn{white-space:nowrap;flex:none;min-width:44px;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(242,236,217,.22);
+      background:rgba(20,19,16,.72);color:#f2ecd9;font-size:13.5px;font-weight:900;
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .m-hbtn:active{transform:scale(.95)}
+    .m-hbtn.on{background:#d64545;border-color:#d64545;color:#fff}
+    #m-menu-btn{background:#d64545;border-color:#d64545;color:#fff;font-size:15px;padding:0 16px}
+    /* 击杀榜：可呼出半透明浮层，默认收起 */
+    .rail{position:fixed;z-index:39;top:calc(58px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));
+      width:min(300px,82vw);max-height:calc(100dvh - 76px);overflow-y:auto;
+      --panel:rgba(24,23,19,.88);--panel2:rgba(51,48,42,.9);--ink:#f2ecd9;--muted:#b8ae94;--line:rgba(242,236,217,.18);
+      color:var(--ink);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      transform:translateX(calc(100% + 16px));visibility:hidden;overflow-x:hidden;transition:transform .28s cubic-bezier(.32,.72,.24,1),visibility 0s .28s}
+    body.m-kills-open .rail{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.32,.72,.24,1)}
+    .rail #kills{display:block;width:auto}
+    .rail .kstats{min-width:0}.rail .kstat{min-width:0}.rail .kstat span{font-size:10px}
+    /* 抽屉式二级菜单 */
+    .m-backdrop{display:none;position:fixed;inset:0;z-index:50;background:rgba(8,8,6,.55);
+      opacity:0;pointer-events:none;transition:opacity .25s}
+    body.m-menu-open .m-backdrop{display:block;opacity:1;pointer-events:auto}
+    .m-drawer{display:none;flex-direction:column;position:fixed;z-index:51;top:0;right:0;bottom:0;
+      width:min(430px,94vw);background:rgba(24,23,19,.96);color:#f2ecd9;
+      --panel:#26241d;--panel2:#33302a;--ink:#f2ecd9;--muted:#b8ae94;--line:#4a463a;--bg:#191713;
+      border-left:1px solid rgba(242,236,217,.16);border-radius:20px 0 0 20px;
+      box-shadow:-18px 0 44px rgba(0,0,0,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      animation:m-slide .3s cubic-bezier(.32,.72,.24,1)}
+    body.m-menu-open .m-drawer{display:flex}
+    @keyframes m-slide{from{transform:translateX(105%)}to{transform:none}}
+    .m-drawer-head{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;
+      border-bottom:1px solid rgba(242,236,217,.14)}
+    .m-drawer-title{font-size:17px;font-weight:900;flex:1;text-align:center}
+    .m-icon-btn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(242,236,217,.2);
+      background:rgba(51,48,42,.85);color:#f2ecd9;font-size:17px;font-weight:900}
+    .m-icon-btn:active{transform:scale(.94)}
+    .m-icon-btn[hidden]{display:none}
+    .m-drawer-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+      padding:12px 12px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .m-page{display:none}
+    .m-page.on{display:block;animation:m-in .22s ease}
+    @keyframes m-in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+    @media (prefers-reduced-motion:reduce){.m-page.on{animation:none}.m-drawer,.rail,.m-backdrop{transition:none}}
+    .m-menu-list{display:flex;flex-direction:column;gap:8px}
+    .m-menu-item{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;text-align:left;
+      background:rgba(51,48,42,.75);border:1px solid rgba(242,236,217,.13);border-radius:16px;
+      color:#f2ecd9;padding:10px 14px}
+    .m-menu-item:active{background:rgba(214,69,69,.85)}
+    .m-menu-item .mi-ico{font-size:21px;width:30px;text-align:center;flex:none}
+    .m-menu-item .mi-main{flex:1;min-width:0}
+    .m-menu-item .mi-t{display:block;font-size:16px;font-weight:900}
+    .m-menu-item .mi-s{display:block;font-size:12px;color:#b8ae94;font-weight:700;margin-top:2px}
+    .m-menu-item:active .mi-s{color:#ffe2e2}
+    .m-menu-item .mi-arrow{font-size:20px;color:#b8ae94;flex:none}
+    .m-menu-foot{margin-top:14px;color:#b8ae94;font-size:12.5px;line-height:1.6;text-align:center}
+    /* 抽屉内搬入的原控件 */
+    .m-page .fold{margin:0;max-width:none;background:transparent;border:0;box-shadow:none}
+    .m-page .fold>summary{display:none}
+    .m-page .fold-body{padding:0}
+    .m-page .bet-strip{margin:0;max-width:none;background:transparent;border:0;box-shadow:none;padding:0;flex-direction:column;align-items:stretch}
+    .m-page .bet-grid{gap:8px}
+    .m-page .bet{min-height:48px;padding:8px 16px;font-size:15px}
+    .m-page .bet-note{font-size:13px;margin-top:6px}
+    .m-page .seg{width:100%;justify-content:space-between;margin-bottom:14px}
+    .m-page .seg button{flex:1 1 30%;min-height:46px;font-size:14px}
+    .m-page .lineup{flex-direction:column;align-items:stretch;gap:14px}
+    .m-page .lineup-label{min-width:0;width:100%}
+    .m-page .lineup-label span{display:inline;margin-left:6px}
+    .m-page .chip{min-height:46px;font-size:15px;padding:8px 14px}
+    .m-page .lineup-side{flex-direction:column;align-items:stretch;gap:10px}
+    .m-page #lineup-hint{text-align:left;max-width:none;font-size:13px}
+    .m-page #btn-start-match{min-height:54px;font-size:17px;border-radius:14px}
+    .m-page .bar-actions{flex-direction:column;align-items:stretch;gap:10px;width:100%}
+    .m-page .bar-actions .btn{min-height:52px;font-size:15.5px;border-radius:14px}
+    .m-page .legend{grid-template-columns:1fr}
+    .m-page .brain-slots{grid-template-columns:1fr}
+    .m-page .brain-cols{grid-template-columns:1fr}
+    .m-page .panel p,.m-page .foot-note{color:var(--muted)}
+    /* 亲自下场：摇杆/开火悬浮在战场下角，不占战场高度 */
+    .touch.on{position:absolute;left:0;right:0;bottom:0;z-index:6;background:transparent;
+      padding:8px calc(14px + env(safe-area-inset-right,0px)) calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))) calc(14px + env(safe-area-inset-left,0px));
+      pointer-events:none}
+    .touch.on>*{pointer-events:auto}
+    .touch .hint{display:none}
+    .stick-base{width:104px;height:104px;background:rgba(33,30,22,.55);border-color:rgba(242,236,217,.35)}
+    .fire-btn{width:88px;height:88px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+    .skill-btn,.heal-btn,.mine-btn{width:92px;height:44px}
+    .round-stats{z-index:7}
+  }
+  /* 手机横屏（APK 主形态）：战场铺满、不滚动 */
+  @media (orientation:landscape) and (max-height:500px){
+    html,body{height:100dvh;overflow:hidden}
+    /* 16:9 屏上 2:1 竞技场上下余量 = 屏高 - 屏宽/2，正好做顶部 HUD 条 */
+    .m-hud{height:clamp(44px,calc(100dvh - 50vw),56px);align-items:center;
+      background:rgba(20,19,16,.92);border-bottom:1px solid rgba(242,236,217,.14);
+      padding-top:env(safe-area-inset-top,0px);padding-bottom:0}
+    .m-pill{min-height:38px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .m-hbtn{min-height:38px}
+    .stage{margin-top:clamp(44px,calc(100dvh - 50vw),56px);display:flex;align-items:stretch}
+    .arena-box{flex:1;min-width:0;height:calc(100dvh - clamp(44px,calc(100dvh - 50vw),56px));
+      display:flex;align-items:center;justify-content:center}
+    canvas{width:min(100%,calc(2*(100dvh - clamp(44px,calc(100dvh - 50vw),56px))))}
+    .m-rotate{display:none!important}
+  }
+  /* 超宽横屏（≥2:1）：右侧余量常驻击杀榜，不用呼出 */
+  @media (orientation:landscape) and (max-height:500px) and (min-aspect-ratio:2/1){
+    .rail{position:static;transform:none;visibility:visible;flex:none;align-self:stretch;
+      width:min(196px,calc(100vw - 2*(100dvh - 44px)));max-height:none;border-radius:0;
+      border:0;border-left:1px solid rgba(242,236,217,.14);padding:8px 9px}
+    #m-kills-btn{display:none}
+    .rail .kstat b{font-size:14px}
+  }
+  /* 手机竖屏：战场全宽 + 横屏提示 */
+  @media (orientation:portrait) and (max-width:900px){
+    .m-rotate{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 16px 0;
+      color:#e8dfc8;background:rgba(51,48,42,.8);border:1px solid rgba(242,236,217,.16);
+      border-radius:16px;padding:16px;font-size:15px;font-weight:800;text-align:center;line-height:1.6}
+    .m-rotate .rot-ico{font-size:26px;animation:m-rot 1.8s ease-in-out infinite}
+    @keyframes m-rot{0%,55%{transform:rotate(0)}80%,100%{transform:rotate(90deg)}}
+    @media (prefers-reduced-motion:reduce){.m-rotate .rot-ico{animation:none}}
+    .stick-base{width:88px;height:88px}
+    .fire-btn{width:76px;height:76px;font-size:16px}
+    .skill-btn,.heal-btn,.mine-btn{width:80px;height:40px;font-size:12.5px}
+    .m-hud{flex-wrap:wrap;background:rgba(20,19,16,.92);border-bottom:1px solid rgba(242,236,217,.14);
+      padding-bottom:8px}
+    .m-pill{order:1;flex:1 1 58%;min-width:0;justify-content:center;font-size:13px;padding:0 10px;gap:8px}
+    #m-menu-btn{order:2;flex:0 0 auto}
+    .m-spacer{display:none}
+    #m-kills-btn{order:3;flex:1 1 30%}
+    #m-pause-btn{order:4;flex:1 1 30%}
+    #m-speed-btn{order:5;flex:1 1 30%}
+    .stage{margin-top:calc(108px + env(safe-area-inset-top,0px))}
+    .rail{top:calc(116px + env(safe-area-inset-top,0px))}
   }
 </style>
 </head>
@@ -297,7 +451,7 @@
       <button class="btn" id="btn-restart">重开一局</button>
       <button class="btn" id="btn-speed" aria-label="播放速度">速度 1×</button>
       <button class="btn" id="btn-sound" aria-pressed="false">音效 关</button>
-      <button class="btn" id="btn-airdrop" aria-pressed="false" title="随机事件:每局中段空投一个强力道具">空投 关</button>
+      <button class="btn" id="btn-airdrop" aria-pressed="false" title="打开后每过一分钟在每辆坦克的出生点各投放一个随机道具,不影响正常道具刷新">空投 关</button>
     </div>
   </div>
 
@@ -335,20 +489,20 @@
     <div class="fold-body">
 
     <div class="legend">
-      <div><span class="swatch" style="color:#e83e8c;border-radius:7px">↗</span><span><b>激光</b> 粉红框斜箭头。下一炮变激光，瞬间折射最多 6 次，<b>命中打掉一半血量</b>；蓄力瞄准线可见，变向能躲</span></div>
-      <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">◎</span><span><b>追踪弹</b> 蓝框靶心。下 2 发锁定追踪、转弯有限，<b>撞墙就毁</b>——拐弯或引它撞墙能甩掉</span></div>
+      <div><span class="swatch" style="color:#e83e8c;border-radius:7px">↗</span><span><b>激光</b> 粉红框斜箭头。下一炮变激光，瞬间折射最多 9 次，<b>命中打掉一半血量</b>；蓄力瞄准线可见，变向能躲</span></div>
+      <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">◎</span><span><b>追踪弹</b> 蓝框靶心。下 2 发是锁定导弹：开火瞬间锁定炮口前方扇区内最近的敌方（被锁的坦克身上有红色准星圈），导弹自主转向追它的预测位置，转向约 166°/秒、制导 3 秒，弹速 465、每发伤害同普通子弹。能躲：<b>撞墙、坦克、地雷、道具等任何物体都销毁，不反弹不穿透</b>——引它撞墙、钻掩体、贴身急转让它擦过去、护盾挡下，或拖满 3 秒制导失效，都能甩掉</span></div>
       <div><span class="swatch" style="color:#2f7fc4;border-radius:7px">盾</span><span><b>护盾</b> 蓝色盾牌。挂在身上，<b>挡下一次攻击（含激光）</b>后消失</span></div>
       <div><span class="swatch" style="color:#e8833a;border-radius:7px">▶</span><span><b>连发</b> 橙色三角。<b>6 秒内开炮间隔变为 42%</b>，射速大涨</span></div>
       <div><span class="swatch" style="color:#7a9a01;border-radius:7px">»</span><span><b>三连发</b> 黄绿双箭头。下 2 炮每炮三发齐射，<b>每发伤害为普通的 55%</b></span></div>
       <div><span class="swatch" style="color:#141310;border-radius:7px">✳</span><span><b>地雷</b> 黑色尖刺。捏在手里布下，<b>对敌方隐藏</b>（敌方不知道有没有埋、埋在哪，观战能看到、圈边是埋雷方颜色），踩中爆炸，<b>最高 72 点伤害</b>、离爆心越远越低</span></div>
       <div><span class="swatch" style="color:#6d4fc4;border-radius:7px">✦</span><span><b>破片弹</b> 紫色碎片星。下一发<b>撞墙碎成 5 片</b>散射，<b>每片 9 点伤害</b>，碎片再撞墙照常反弹</span></div>
       <div><span class="swatch" style="color:#1d9d63;border-radius:7px">+</span><span><b>回血包</b> 绿色十字。捡到即恢复 <b>30% 血量</b>，不占道具位</span></div>
-      <div><span class="swatch" style="color:#0e8fa3">▰</span><span><b>能量条</b> 血条正下方青色细条，刻度分成 6 格，每发炮弹耗 1 格，空了打不出炮；满格整条发亮，停火片刻后回能量</span></div>
+      <div><span class="swatch" style="color:#ffffff;background:#141310">▰</span><span><b>能量条</b> 血条正下方白色细条，刻度分成 6 格，每发炮弹耗 1 格，空了打不出炮；满格整条发亮，停火片刻后回能量</span></div>
       <div><span class="swatch" style="color:#0e8fa3">罩</span><span><b>能量护罩</b> 能量满格激发，耗光 6 格，3 秒无敌并加速（与回血二选一）</span></div>
       <div><span class="swatch" style="color:#1d9d63">↻</span><span><b>能量转化</b> 能量满格时消耗 3 格，恢复 20% 血量（与护罩二选一）</span></div>
     </div>
     <p style="margin-top:10px">道具规则：<b>一次只刷新一个，10 秒没人捡就消失</b>，捡走或消失后过几秒再刷下一个；<b>每辆坦克只能带一个，消耗掉才能捡下一个</b>（护盾被打掉、连发时间结束、追踪弹/三连发打完才算用掉；回血包捡到即消耗）。地面是彩色描边的圆角方框，周围的圈是剩余时间；捡到后小图标浮在坦克头顶。坦克会按需求抢道具——残血优先回血包和护盾、会算角度的抢激光、瞄不准的要追踪弹——出发前还会看路上是否被架枪，不安全就放弃。亲自下场时捡到激光下一炮就是激光，地雷按 Q 或点「地雷」按钮放置；满能量按 E 放护罩、按 R 转化回血。</p>
-    <p style="margin-top:10px">每局随机刷新一张新地图：2:1 横向竞技场、黑线墙迷宫、中心对称保证公平，有开阔/均衡/迷宫三种密度，生成后自动修掉死胡同。赛制在战场下方工具条选、阵容展开下方「阵容选择」选，选完点「开赛」。击毁带称号播报（首杀、双杀、残血反杀、激光绝杀、反弹击杀），每局结束弹出结算面板并评出本局 MVP；<b>打满 20 局停赛出总结算</b>，点「再来一个系列赛」才清零重开。工具条里的「空投」开关默认关，打开后每局中段随机空投一个激光或回血包。</p>
+    <p style="margin-top:10px">每局随机刷新一张新地图：2:1 横向竞技场、黑线墙迷宫、中心对称保证公平，有开阔/均衡/迷宫三种密度，生成后自动修掉死胡同。赛制在战场下方工具条选、阵容展开下方「阵容选择」选，选完点「开赛」。击毁带称号播报（首杀、双杀、残血反杀、激光绝杀、反弹击杀），每局结束弹出结算面板并评出本局 MVP；<b>打满 20 局停赛出总结算</b>，点「再来一个系列赛」才清零重开。工具条里的「空投」开关默认关，打开后<b>每过一分钟在每辆坦克的出生点各投放一个随机道具</b>（8 种里随机，带降落伞落下，落地后 20 秒没人捡就消失），与正常道具刷新互不影响——正常道具照常一次一个、10 秒消失。</p>
   </section>
 </div>
     </div>
@@ -357,29 +511,29 @@
   <details class="panel fold">
     <summary>规则说明</summary>
     <div class="fold-body">
-      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶粗条是血量，紧贴其正下方的青色细条是能量（刻度分 6 格，满格发亮）。</p>
+      <p>第一辆坦克阵亡前押注有效，只能押本场上场的；2 对 2 时押中获胜队伍里的任意一辆也算押中。所有子弹都不会穿墙：普通弹撞黑墙反弹、不限反弹次数，发射 <b>4.5 秒</b>后消失，拐弯也能打中人，也可能弹回来打中自己。坦克头顶粗条是血量，紧贴其正下方的白色细条是能量（刻度分 6 格，满格发亮）。</p>
   <p class="foot-note" id="mode-note"></p>
   <p class="foot-note">组队规则：队友之间不会互相瞄准，AI 会集火队友正在打的目标；但子弹和激光不会穿过队友——自己打出的子弹（普通弹、折射反弹弹、追踪弹、三连发、破片弹）或激光命中自己或队友时，被打者不掉血、不消耗护盾，子弹命中即消失，被命中的那辆扣 2 格能量（能量不够扣到 0 为止）。混战/单挑里反弹打中自己同理。地雷自己和队友不触发、也不扣能量。坦克之间有碰撞体积，不能叠在一起，挤到一起会互相推开（激光蓄力站定的那辆不动，由对方让开）。车身外圈橙色是 A 队、蓝色是 B 队，名字前也标了 [A]/[B]。</p>
     </div>
   </details>
 
   <details class="panel fold brain-panel">
-    <summary>五家 AI 代码整合与复制简报</summary>
+    <summary>六家 AI 代码整合与复制简报</summary>
     <div class="fold-body">
 
-  <p>五家各留一个独立决策槽位，五家拿到的是同一份接口契约：每 0.15 秒收到一份只读战场快照，交回一个动作对象。把下面任意一家「复制简报」发给对应的 AI，它只需交回一个函数；代码收齐后发回来，逐份审查后接入对应槽位。只要有一家代码接入，就自动进入比赛模式——上场各家的血量、速度、射速、伤害、瞄准误差全部拉平，只拼决策；某家代码报错或超时，会自动回退到旧 AI 并在战况播报里标明，不会让整局崩掉。GPT-6、Gemini 4、DeepSeek、Grok 四家的代码已接入；Fable 5.2 的 Claude 真代码还没到，先由豆包按同一份简报从零写的临时代码补齐上场（<b>非 Claude 代码</b>，没整合别家的策略、只用同一份快照与辅助函数，不占便宜），等 Claude 真代码发来再原样替换。</p>
+  <p>六家各留一个独立决策槽位，六家拿到的是同一份接口契约：每 0.15 秒收到一份只读战场快照，交回一个动作对象。把下面任意一家「复制简报」发给对应的 AI，它只需交回一个函数；代码收齐后发回来，逐份审查后接入对应槽位。只要有一家代码接入，就自动进入比赛模式——上场各家的血量、速度、射速、伤害、瞄准误差全部拉平，只拼决策；某家代码报错或超时，会自动回退到旧 AI 并在战况播报里标明，不会让整局崩掉。六家的代码现已全部接入——Fable 5.2 用的是 Claude 交回的真代码 thinkFable(api)；第六家「豆包」是豆包本人按同一份简报从零写的 thinkDoubao(api)，同参数、同规则，不作弊。</p>
   <div class="brain-slots" id="brain-slots"></div>
   <textarea id="brief-box" readonly aria-label="给 AI 的接口简报"></textarea>
   <p class="bet-note" id="brief-note"></p>
   <div class="brain-cols">
     <div>
-      <h3>契约要点（五家完全一致）</h3>
+      <h3>契约要点（六家完全一致）</h3>
       <ul>
         <li><b>输入快照</b>：self / teammates / enemies（坐标、速度、车身与炮塔角、血量、能量、冷却、持有道具、队伍、intent）、bullets、mines（<b>只有自己和队友埋的雷，敌方雷对敌方隐藏、连数量都不给</b>）、props、walls、map、局时与模式，全部深拷贝只读，改它影响不了引擎。</li>
         <li><b>辅助函数</b>只给几何与模拟：los、findPath、pathLength、bounceAim、traceLaser、heldPropType、dist、angleDiff。选目标、躲子弹、捡道具、激光搜角都要各家自己写。</li>
         <li><b>输出动作</b>：{move, aim, fire, skill:'shield'|'heal'|null, mine, intent}，激光另用 laserAngle + laserCharge 表达蓄力瞄准，引擎仍要求停稳蓄力 0.35 秒、瞄准线可见。</li>
         <li><b>memory</b> 每家独立、跨周期保存，局间保留，开始新系列赛（20 局打完点「再来一个系列赛」）或切换模式时重置；<b>intent</b> 显示在头顶，队友下一周期能从快照读到，可作组队沟通。</li>
-        <li><b>公平锁定</b>：比赛参数 hp 360、速度 155、开炮间隔 0.60 秒、伤害 16、瞄准误差 0.06、激光最多折射 6 次，五家一致；能量、冷却、道具消耗由引擎裁决，代码改不了血量、能量和坐标。</li>
+        <li><b>公平锁定</b>：比赛参数 hp 360、速度 155、开炮间隔 0.60 秒、伤害 16、瞄准误差 0.06、激光最多折射 9 次，六家一致；能量、冷却、道具消耗由引擎裁决，代码改不了血量、能量和坐标。</li>
         <li><b>限制</b>：单个函数不超过 20000 字符；单次决策预算 25 毫秒（前 30 次预热不计；近期累计 3 次超预算回退旧 AI，连续 50 次达标清零，单次超 100 毫秒立即回退）；禁止访问 DOM / window / 全局状态，禁止外部库。</li>
       </ul>
     </div>
@@ -418,6 +572,47 @@ return {
 
 </div>
 
+<div class="m-rotate" aria-hidden="true"><span class="rot-ico">📱</span><span>横屏游玩体验最佳<br>把手机转过来，战场铺满全屏</span></div>
+
+<div class="m-hud" aria-label="比赛状态与快捷操作">
+  <div class="m-pill"><span id="m-round">第 1 局 / 20</span><span class="m-series" id="m-series">A队 0 : 0 B队</span><span class="m-time" id="m-time">00:00</span></div>
+  <div class="m-spacer"></div>
+  <button class="m-hbtn" id="m-kills-btn" aria-pressed="false">击杀榜</button>
+  <button class="m-hbtn" id="m-pause-btn">暂停</button>
+  <button class="m-hbtn" id="m-speed-btn">1×</button>
+  <button class="m-hbtn" id="m-menu-btn" aria-haspopup="dialog">☰ 菜单</button>
+</div>
+
+<div class="m-backdrop" id="m-backdrop"></div>
+<div class="m-drawer" id="m-drawer" role="dialog" aria-modal="true" aria-label="游戏菜单">
+  <div class="m-drawer-head">
+    <button class="m-icon-btn" id="m-back-btn" hidden aria-label="返回上一级">‹</button>
+    <div class="m-drawer-title" id="m-drawer-title">菜单</div>
+    <button class="m-icon-btn" id="m-close-btn" aria-label="关闭菜单">✕</button>
+  </div>
+  <div class="m-drawer-body" id="m-drawer-body">
+    <div class="m-page on" data-page="home">
+      <div class="m-menu-list">
+        <button class="m-menu-item" data-go="lineup"><span class="mi-ico">⚔️</span><span class="mi-main"><span class="mi-t">赛制与阵容</span><span class="mi-s">单挑 / 混战 / 2 VS 2 / 亲自下场，选人开赛</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="bet"><span class="mi-ico">🎯</span><span class="mi-main"><span class="mi-t">押注</span><span class="mi-s">押谁赢，首辆阵亡前有效</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="settings"><span class="mi-ico">⚙️</span><span class="mi-main"><span class="mi-t">设置</span><span class="mi-s">暂停 / 重开 / 倍速 / 音效 / 空投</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="feed"><span class="mi-ico">📣</span><span class="mi-main"><span class="mi-t">战况播报</span><span class="mi-s">击杀、称号与回退记录</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="props"><span class="mi-ico">🧰</span><span class="mi-main"><span class="mi-t">地图与道具介绍</span><span class="mi-s">8 种道具与能量条说明</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="rules"><span class="mi-ico">📜</span><span class="mi-main"><span class="mi-t">规则说明</span><span class="mi-s">子弹、友军与组队规则</span></span><span class="mi-arrow">›</span></button>
+        <button class="m-menu-item" data-go="brain"><span class="mi-ico">🤖</span><span class="mi-main"><span class="mi-t">AI 代码与简报</span><span class="mi-s">六家槽位状态与复制简报</span></span><span class="mi-arrow">›</span></button>
+      </div>
+      <p class="m-menu-foot">打满 20 局停赛出总结算<br>点面板外任意处关闭菜单</p>
+    </div>
+    <div class="m-page" data-page="lineup"></div>
+    <div class="m-page" data-page="bet"></div>
+    <div class="m-page" data-page="settings"></div>
+    <div class="m-page" data-page="feed"></div>
+    <div class="m-page" data-page="props"></div>
+    <div class="m-page" data-page="rules"></div>
+    <div class="m-page" data-page="brain"></div>
+  </div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -449,7 +644,9 @@ var FIGHTERS=[
   {id:'deepseek',name:'DeepSeek',label:'DeepSeek',full:'DeepSeek V4.1 Flash 1017 Max',nick:'大肥鱼',
    color:'#2f6bff',dark:'#1f4fc4',hp:480,speed:134,fireCd:0.78,dmg:25,aimErr:0.11,lead:0.4,dodge:0.38,range:235,bounceIQ:0.06,propGreed:0.3},
   {id:'grok',name:'Grok',label:'Grok',full:'Grok',nick:'毒舌手',
-   color:'#35b558',dark:'#1f7a3a',hp:360,speed:168,fireCd:0.58,dmg:16,aimErr:0.07,lead:0.8,dodge:0.75,range:240,bounceIQ:0.25,propGreed:0.55}
+   color:'#35b558',dark:'#1f7a3a',hp:360,speed:168,fireCd:0.58,dmg:16,aimErr:0.07,lead:0.8,dodge:0.75,range:240,bounceIQ:0.25,propGreed:0.55},
+  {id:'doubao',name:'豆包',label:'豆包',full:'豆包 Muse Spark',nick:'本人下场',
+   color:'#e4572e',dark:'#b23e1c',hp:360,speed:155,fireCd:0.60,dmg:16,aimErr:0.06,lead:0.85,dodge:0.8,range:280,bounceIQ:0.35,propGreed:0.6}
 ];
 
 /* ================= 队伍(2对2:A组左,B组右,队员由用户任意搭配) ================= */
@@ -486,8 +683,8 @@ function formatLabel(){
 }
 function isPlayerTank(t){return mode==='player'&&!!t&&t.id===playerId;}
 
-/* ================= 五家 AI 代码槽位(整合接口) =================
-   每家一个独立决策函数 thinkX(api),契约五家完全一致(见页面下方整合面板
+/* ================= 六家 AI 代码槽位(整合接口) =================
+   每家一个独立决策函数 thinkX(api),契约六家完全一致(见页面下方整合面板
    与「复制简报」)。槽位为 null = 代码未接入,回退旧 think() 大脑,行为与
    改造前完全一致。只要有一家接入就进入比赛模式:上场各家基础参数拉平
    (MATCH_CFG),名字与配色保留;亲自下场时玩家仍接管 Claude 那辆,
@@ -1962,152 +2159,432 @@ function thinkGrok(api){
     intent:intent||"Grok"
   };
 }
-/* Fable 5.2 临时补齐代码：Claude 真代码未到，由豆包按同一份简报的规则与接口
-   从零写的 thinkFable(api) 先顶上（非 Claude 代码，未整合别家策略、只用 api 快照
-   与 helpers）；等 Claude 真代码发来，原样替换本函数并改回标注。 */
+/* Fable 5.2 —— Claude 真代码 thinkFable(api)，2026-12-16 收到，审计后原样接入，替换豆包临时补齐版 */
 function thinkFable(api){
-  var me=api.self,H=api.helpers,mem=api.memory||{};
+var H=api.helpers,me=api.self,M=api.memory,PI=Math.PI,sq=Math.sqrt,ab=Math.abs,mn=Math.min,mx=Math.max,at=Math.atan2,cs=Math.cos,sn=Math.sin;
+var W=api.map.width,HT=api.map.height,B=api.map.cell||66.667,NX=api.map.cols||18,NY=api.map.rows||9,K=16,DT=0.05;
+function dst(a,b,c,d){var x=a-c,y=b-d;return sq(x*x+y*y);}
+function cl(v,a,b){return v<a?a:v>b?b:v;}
+function ad(a,b){var d=a-b;while(d>PI)d-=2*PI;while(d<-PI)d+=2*PI;return d;}
+function ci(v,n){v=Math.floor(v);return v<0?0:v>=n?n-1:v;}
+function fp(a,b,c,d){try{return H.findPath(a,b,c,d);}catch(x){return null;}}
+function pl(a,b,p){try{return H.pathLength(a,b,p);}catch(x){return 9e9;}}
+function sd2(ax,ay,bx,by){var dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy,u=l>0?cl(-(ax*dx+ay*dy)/l,0,1):0,x=ax+dx*u,y=ay+dy*u;return x*x+y*y;}
+function pd(px,py,ax,ay,bx,by){return sq(sd2(ax-px,ay-py,bx-px,by-py));}
+function idle(m){return {move:{x:0,y:0},aim:{x:me.x,y:me.y},fire:false,skill:null,mine:false,intent:m};}
+function fb(){
+ var es=api.enemies.filter(function(e){return e.alive;}),e=es[0],bd=1e9;
+ es.forEach(function(q){var d=dst(me.x,me.y,q.x,q.y);if(d<bd){bd=d;e=q;}});
+ if(!e)return idle("待命");
+ var p=fp(me.x,me.y,e.x,e.y),w=p&&p.length?p[0]:e,dx=w.x-me.x,dy=w.y-me.y,l=sq(dx*dx+dy*dy)||1,see=false;
+ try{see=H.los(me.x,me.y,e.x,e.y);}catch(x){}
+ return {move:(see&&bd<260)?{x:0,y:0}:{x:dx/l,y:dy/l},aim:{x:e.x+e.vx*bd/560,y:e.y+e.vy*bd/560},fire:see&&bd<650&&me.heldProp!=="laser",skill:null,mine:false,intent:"后备"};
+}
+function core(){
+ var es=api.enemies.filter(function(e){return e.alive;}),tm=null,t=api.roundTime,i,j,k;
+ api.teammates.forEach(function(a){if(a.alive)tm=a;});
+ if(!es.length)return idle("待命");
+ if(M.r!==api.round){M.r=api.round;M.tk=0;M.sk=-99;M.tid=null;M.ss=1;M.dx=0;M.dy=0;M.px=[];M.lh=-1;M.la=null;M.lt=null;M.lab=-9;M.kk=0;M.kx=0;M.ky=0;M.pk="";M.pt=-9;M.pm=9;M.hd=false;}
+ M.tk++;
+ // ---- 墙体索引与射线 ----
+ var S=[],bk=[],nxn=0,nyn=0,tb=0;
+ for(i=0;i<NX*NY;i++)bk.push([]);
+ function add(ax,ay,bx,by){var n=S.length,dx=bx-ax,dy=by-ay;S.push([ax,ay,dx,dy]);
+  var x0=ci((mn(ax,bx)-1)/B,NX),x1=ci((mx(ax,bx)+1)/B,NX),y0=ci((mn(ay,by)-1)/B,NY),y1=ci((mx(ay,by)+1)/B,NY);
+  for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++)bk[x+y*NX].push(n);}
+ var hb=false;
+ api.walls.forEach(function(w){if(w.border)hb=true;add(w.x1,w.y1,w.x2,w.y2);});
+ if(!hb){add(0,0,W,0);add(W,0,W,HT);add(W,HT,0,HT);add(0,HT,0,0);}
+ function cast(x,y,dx,dy,mt){
+  var cx=ci(x/B,NX),cy=ci(y/B,NY),best=mt,sx=dx>0?1:-1,sy=dy>0?1:-1;
+  var tx=dx!==0?((dx>0?cx+1:cx)*B-x)/dx:1e9,ty=dy!==0?((dy>0?cy+1:cy)*B-y)/dy:1e9,ddx=dx!==0?B/ab(dx):1e9,ddy=dy!==0?B/ab(dy):1e9;
+  for(var n=0;n<45;n++){
+   var l=bk[cx+cy*NX];
+   for(var i=0;i<l.length;i++){
+    var s=S[l[i]],den=dx*s[3]-dy*s[2];
+    if(den>-1e-9&&den<1e-9)continue;
+    var ex=s[0]-x,ey=s[1]-y,t=(ex*s[3]-ey*s[2])/den,u=(ex*dy-ey*dx)/den;
+    if(t>1e-4&&t<best&&u>=-0.002&&u<=1.002){best=t;var L=sq(s[2]*s[2]+s[3]*s[3])||1;nxn=-s[3]/L;nyn=s[2]/L;if(nxn*dx+nyn*dy>0){nxn=-nxn;nyn=-nyn;}}
+   }
+   if(best<=(tx<ty?tx:ty))break;
+   if(tx<ty){cx+=sx;tx+=ddx;}else{cy+=sy;ty+=ddy;}
+   if(cx<0||cx>=NX||cy<0||cy>=NY)break;
+  }
+  return best;}
+ function clr(x1,y1,x2,y2,w){var dx=x2-x1,dy=y2-y1,d=sq(dx*dx+dy*dy);if(d<1)return true;dx/=d;dy/=d;
+  if(cast(x1,y1,dx,dy,d)<d-0.5)return false;
+  if(w>0){var px=-dy*w,py=dx*w;if(cast(x1+px,y1+py,dx,dy,d)<d-0.5||cast(x1-px,y1-py,dx,dy,d)<d-0.5)return false;}
+  return true;}
+ function fre(ux,uy){var px=-uy*16,py=ux*16;
+  return mx(0,mn(cast(me.x,me.y,ux,uy,160)-18,cast(me.x+px,me.y+py,ux,uy,160)-10,cast(me.x-px,me.y-py,ux,uy,160)-10));}
+ // 子弹沿角度a发射，含反弹，返回命中(tx,ty,半径rr)的路程，未命中-1，tb=反弹次数
+ function trc(x,y,a,len,tx,ty,rr){var dx=cs(a),dy=sn(a),tot=0;tb=0;
+  for(var b=0;b<4&&tot<len;b++){var t=cast(x,y,dx,dy,len-tot),vx=tx-x,vy=ty-y,pr=vx*dx+vy*dy;
+   if(pr>0&&pr<t){var qx=vx-pr*dx,qy=vy-pr*dy;if(qx*qx+qy*qy<rr*rr){tb=b;return tot+pr;}}
+   if(t>=len-tot)break;
+   x+=dx*t;y+=dy*t;tot+=t;var q=dx*nxn+dy*nyn;dx-=2*q*nxn;dy-=2*q*nyn;x+=nxn*0.2;y+=nyn*0.2;}
+  return -1;}
+ function bm(x,y,a,nb){var p=[x,y],dx=cs(a),dy=sn(a);
+  for(var b=0;b<=nb;b++){var t=cast(x,y,dx,dy,1800);x+=dx*t;y+=dy*t;p.push(x,y);var q=dx*nxn+dy*nyn;dx-=2*q*nxn;dy-=2*q*nyn;x+=nxn*0.2;y+=nyn*0.2;}
+  return p;}
+ function pred(e,tf){var vx=e.vx*tf,vy=e.vy*tf,L=sq(vx*vx+vy*vy);if(L<1)return [e.x,e.y];
+  var ux=vx/L,uy=vy/L,c=cast(e.x,e.y,ux,uy,L+18);if(c<L+18)L=mx(0,c-18);return [e.x+ux*L,e.y+uy*L];}
+ function lead(e,spd,ex){var tf=dst(me.x,me.y,e.x,e.y)/spd+ex,p=[e.x,e.y];
+  for(var i=0;i<3;i++){p=pred(e,tf);tf=dst(me.x,me.y,p[0],p[1])/spd+ex;}
+  return [p[0],p[1],tf];}
+ // ---- 基本状态 ----
+ var hp=me.hpPct,en=me.energy,hasLz=me.heldProp==="laser"||me.laser>0,hasMn=me.heldProp==="mine"||me.mineHeld>0;
+ var los={},T=null,bs=-1e9,nd=1e9;
+ es.forEach(function(e){var d=dst(me.x,me.y,e.x,e.y),l=clr(me.x,me.y,e.x,e.y,7);los[e.id]=l;nd=mn(nd,d);
+  var s=-d/320+(1-e.hpPct)*1.8+(l?0.7:0)+(e.energy<1?0.4:0)+(e.id===M.tid?0.6:0)+(e.hp<=60?0.8:0);
+  if(tm&&dst(tm.x,tm.y,e.x,e.y)<380)s+=0.6;
+  if(s>bs){bs=s;T=e;}});
+ M.tid=T.id;
+ var fear=(hp<0.3?1.1:hp<0.45?0.4:0)+(en<1?1.1:en<2?0.4:0),agg=t>35?mx(0.2,1-(t-35)/45):1,thr0=false;fear*=agg;
+ es.forEach(function(e){if(e.energy>=1&&los[e.id]&&dst(me.x,me.y,e.x,e.y)<650)thr0=true;});
+ var flee=fear>=1&&(thr0||(hp<0.3&&nd<700))&&!hasLz;
+ // ---- 子弹/激光/瞄准线 威胁 ----
+ var bl=[],bms=[];
+ api.bullets.forEach(function(b){
+  if(b.relation==="teammate"||(b.relation==="own"&&!b.bounced))return;
+  var s=b.speed||sq(b.vx*b.vx+b.vy*b.vy);if(s<1||dst(me.x,me.y,b.x,b.y)>650)return;
+  bl.push({x:b.x,y:b.y,dx:b.vx/s,dy:b.vy/s,s:s,m:b.dmg||16,w:1,h:b.homing,l:b.lifeRemaining==null?9:b.lifeRemaining});});
+ es.forEach(function(e){
+  if(e.laserAim){bms.push({p:bm(e.x,e.y,e.turret,3),tau:mx(0.1,0.35-(e.laserChargeT||0))+0.12});return;}
+  if((e.readyToFire||e.fireCooldown<0.25)&&e.energy>=1&&dst(me.x,me.y,e.x,e.y)<700&&ab(ad(e.turret,at(me.y-e.y,me.x-e.x)))<0.3&&clr(e.x,e.y,me.x,me.y,0))
+   bl.push({x:e.x+cs(e.turret)*20,y:e.y+sn(e.turret)*20,dx:cs(e.turret),dy:sn(e.turret),s:560,m:16,w:0.55,h:false,l:9});});
+ if(bl.length>26){bl.sort(function(a,b){return dst(me.x,me.y,a.x,a.y)-dst(me.x,me.y,b.x,b.y);});bl.length=26;}
+ function traj(b){var X=[],Y=[],px=b.x,py=b.y,dx=b.dx,dy=b.dy,st=b.s*DT,tot=st*K,dn=0,d0=st,bc=0;
+  while(X.length<K&&bc<9){var t=cast(px,py,dx,dy,tot-dn+1),sl=mn(t,tot-dn);
+   while(X.length<K&&d0<=sl+1e-9){X.push(px+dx*d0);Y.push(py+dy*d0);d0+=st;}
+   if(t>=tot-dn||b.h)break;
+   px+=dx*t;py+=dy*t;var q=dx*nxn+dy*nyn;dx-=2*q*nxn;dy-=2*q*nyn;px+=nxn*0.2;py+=nyn*0.2;d0-=t;dn+=t;bc++;}
+  while(X.length<K){X.push(-9999);Y.push(-9999);}
+  for(var k=0;k<K;k++)if((k+1)*DT>b.l){X[k]=-9999;Y[k]=-9999;}
+  return {X:X,Y:Y};}
+ var BT=bl.map(traj);
+ // ---- 道具 ----
+ var pr=api.props&&api.props[0],pg=null;
+ if(pr){var hold=me.heldProp&&me.heldProp!=="repair",tp=pr.type,okp=!hold||tp==="repair";
+  if(tp==="repair"&&hp>0.8)okp=false;
+  if(flee&&tp!=="repair")okp=false;
+  if(okp){var pth=fp(me.x,me.y,pr.x,pr.y);
+   if(pth&&pth.length){var plen=pl(me.x,me.y,pth),myT=plen/155,key=pr.x+","+pr.y;
+    if(M.pk!==key||t-M.pt>0.5){var m9=9e9;
+     es.forEach(function(e){var p2=fp(e.x,e.y,pr.x,pr.y),l2=p2?pl(e.x,e.y,p2):dst(e.x,e.y,pr.x,pr.y)*1.5;if(l2<m9)m9=l2;});
+     M.pk=key;M.pt=t;M.pm=m9/155;}
+    var sl={laser:0.7,triple:0.35,homing:0.3,shield:0.3,rapid:0.3,repair:hp<0.5?0.6:0.1,mine:0.1,shrapnel:0}[tp];if(sl==null)sl=0.1;
+    if(myT<pr.lifeRemaining-0.15&&myT<=mx(0,M.pm-(t-M.pt))+sl&&plen<1100)pg=pth;}}}
+ // ---- 射击评估（直射 + 折射）----
+ var ex=mx(me.fireCooldown,0.05)+0.04,spd=me.homing>0?465:560,shots=[];
+ function bsol(e,px,py,lim){
+  var ba=null;try{ba=H.bounceAim(me.x,me.y,px,py);}catch(x){}
+  if(!ba)return null;
+  var a0=at(ba.y-me.y,ba.x-me.x),of=[0,-0.03,0.03,-0.06,0.06],c=[],i,mv=e.vx*e.vx+e.vy*e.vy>625;
+  for(i=0;i<5;i++){var L=trc(me.x,me.y,a0+of[i],lim,px,py,16);if(L>0)c.push({a:a0+of[i],L:L,b:tb,o:ab(of[i])});}
+  c.sort(function(p,q){return p.b-q.b||p.o-q.o||p.L-q.L;});
+  for(i=0;i<c.length&&i<3;i++){var r=null,ok=true;
+   try{r=H.traceLaser(me.x,me.y,c[i].a,mx(1,c[i].b));}catch(x){}
+   if(r){if(r.hitRelation==="self")ok=false;else if(r.hitRelation!=="enemy"&&!mv)ok=false;}
+   if(ok)return c[i];}
+  return null;}
+ function bcalc(e){var sp=sq(e.vx*e.vx+e.vy*e.vy),q=[e.x,e.y];
+  if(sp>90)return null;
+  if(sp>20){var ba=null;try{ba=H.bounceAim(me.x,me.y,e.x,e.y);}catch(x){}
+   if(!ba)return null;q=pred(e,(dst(me.x,me.y,ba.x,ba.y)+dst(ba.x,ba.y,e.x,e.y))/560+ex);}
+  var s=bsol(e,q[0],q[1],940);if(!s)return null;
+  var tf=s.L/560+ex,spr=0.054*s.L+0.35*sp*tf;
+  return {e:e,a:s.a,ax:me.x+cs(s.a)*400,ay:me.y+sn(s.a)*400,p:mn(1,22/mx(spr,1))*Math.pow(0.92,s.b),t:1,L:s.L};}
+ function dshot(e){var d=dst(me.x,me.y,e.x,e.y);if(d>900)return null;
+  var ld=lead(e,spd,ex),px=ld[0],py=ld[1],tf=ld[2],vp=ab(e.vx*(e.y-me.y)-e.vy*(e.x-me.x))/(d||1);
+  var ux=py-me.y,uy=-(px-me.x),ul=sq(ux*ux+uy*uy)||1,vis=0;ux/=ul;uy/=ul;
+  for(var o=-16;o<=16;o+=8)if(clr(me.x,me.y,px+ux*o,py+uy*o,0))vis++;
+  vis/=5;
+  if(!clr(me.x,me.y,px,py,4)||vis<0.2)return {vis:vis};
+  return {vis:vis,s:{e:e,a:at(py-me.y,px-me.x),ax:px,ay:py,p:mn(1,22/mx(0.054*d+0.45*vp*tf,1))*(0.35+0.65*vis),t:0,L:d}};}
+ var S0=null,bnOk=en>=2.5||(en>=1.5&&t>30);
+ if(!hasLz){
+  var cands=[T];es.forEach(function(e){if(e!==T&&dst(me.x,me.y,e.x,e.y)<700)cands.push(e);});
+  var nb=0;
+  cands.forEach(function(e){var r=dshot(e),w=1+(1-e.hpPct)*0.5+(e===T?0.2:0);
+   if(r&&r.s){r.s.sc=r.s.p*w;shots.push(r.s);}
+   if(bnOk&&nb<2&&(!r||!r.s||r.vis<0.8)&&(e===T||en>=4)){nb++;var b=bcalc(e);if(b){b.sc=b.p*w;shots.push(b);}}});
+  shots.forEach(function(s){var thr=s.t?(en>=4?0.38:0.5):(en>=4?0.28:en>=2?0.4:0.6);if(t>60)thr*=0.8;
+   if(s.p>=thr&&(!S0||s.sc>S0.sc))S0=s;});
+ }
+ var holdShot=!!(S0&&S0.t===1);
+ // ---- 目标与移动目标 ----
+ var gx=0,gy=0,mode="追击",path=null,ex2=T.x-me.x,ey2=T.y-me.y,d0=sq(ex2*ex2+ey2*ey2)||1;
+ function wd(p){var b=null,i,q,d;
+  for(i=0;i<p.length&&i<7;i++){q=p[i];d=dst(me.x,me.y,q.x,q.y);if(d<14&&i<p.length-1)continue;if(d>320)break;if(clr(me.x,me.y,q.x,q.y,16))b=q;else if(b)break;}
+  if(!b){b=p[0];if(dst(me.x,me.y,b.x,b.y)<14&&p.length>1)b=p[1];}
+  var dx=b.x-me.x,dy=b.y-me.y,l=sq(dx*dx+dy*dy)||1;gx=dx/l;gy=dy/l;}
+ function refuge(){var bc=null,bsx=-1e9,cx,cy,i;
+  for(cy=0;cy<NY;cy++)for(cx=0;cx<NX;cx++){var x=(cx+0.5)*B,y=(cy+0.5)*B,dm=dst(me.x,me.y,x,y);if(dm>420)continue;
+   var md=1e9,vis=0;
+   for(i=0;i<es.length;i++){var e=es[i],d=dst(x,y,e.x,e.y);if(d<md)md=d;if(d<700&&clr(e.x,e.y,x,y,0))vis++;}
+   var sc=mn(md,600)-0.45*dm-vis*140;if(sc>bsx){bsx=sc;bc={x:x,y:y};}}
+  return bc;}
+ if(pg){mode="抢道具";path=pg;}
+ else if(flee){mode="撤退";var rf=refuge();path=rf?fp(me.x,me.y,rf.x,rf.y):null;}
+ else if(los[T.id]){mode=holdShot?"折射":"交火";
+  var dp=330;if(en<2)dp=480;else if(en>=4.5&&T.energy<1.5)dp=220;if(T.hpPct<0.3&&en>=2)dp=240;if(agg<0.7)dp=mn(dp,260);
+  if(Math.random()<0.16)M.ss=-M.ss;
+  var ux0=ex2/d0,uy0=ey2/d0,rd=cl((d0-dp)/90,-1,1);gx=ux0*rd-uy0*M.ss*0.85;gy=uy0*rd+ux0*M.ss*0.85;
+  var gl=sq(gx*gx+gy*gy);if(gl>1){gx/=gl;gy/=gl;}}
+ else{path=fp(me.x,me.y,T.x,T.y);}
+ if(path&&path.length)wd(path);
+ if(holdShot&&!pg){gx=0;gy=0;mode="折射";}
+ // ---- 防卡死 ----
+ M.px.push(me.x,me.y);if(M.px.length>12)M.px.splice(0,2);
+ if(M.px.length>=12&&!M.hd&&M.kk<=0&&dst(M.px[0],M.px[1],me.x,me.y)<10){M.kk=5;var ka=Math.random()*2*PI;M.kx=cs(ka);M.ky=sn(ka);}
+ // ---- 候选方向评估（躲弹核心）----
+ var cd=[];for(i=0;i<16;i++)cd.push(i*PI/8);
+ if(gx*gx+gy*gy>0.0025)cd.push(at(gy,gx));
+ cd.push(null);
+ var bi=null,bsc=-1e9,stayDg=0,bdg=0,dgw=0.35*(2-hp),emines=api.mines.filter(function(m){return m.relation!=="own"&&m.relation!=="teammate";});
+ for(var ci2=0;ci2<cd.length;ci2++){
+  var a=cd[ci2],ux=a===null?0:cs(a),uy=a===null?0:sn(a),fr=a===null?0:fre(ux,uy),PX=[me.x],PY=[me.y];
+  for(k=1;k<=K;k++){var s=mn(155*k*DT,fr);PX.push(me.x+ux*s);PY.push(me.y+uy*s);}
+  var dg=0;
+  for(j=0;j<bl.length;j++){var b=bl[j],tr=BT[j],R=b.h?36:26,ax=b.x,ay=b.y;
+   if(b.h&&!clr(b.x,b.y,PX[8],PY[8],0))continue;
+   for(k=0;k<K;k++){var bx=tr.X[k],by=tr.Y[k];if(bx<-9000)break;
+    if(sd2(PX[k]-ax,PY[k]-ay,PX[k+1]-bx,PY[k+1]-by)<R*R){dg+=b.m*b.w*(k<8?1:0.6);break;}
+    ax=bx;ay=by;}}
+  for(j=0;j<bms.length;j++){var bp=bms[j].p,tau=bms[j].tau,sx2=me.x+ux*mn(155*tau,fr),sy2=me.y+uy*mn(155*tau,fr);
+   for(k=0;k+3<bp.length;k+=2)if(pd(sx2,sy2,bp[k],bp[k+1],bp[k+2],bp[k+3])<32){dg+=100;break;}}
+  var Px=PX[9],Py=PY[9],sc=2.4*((Px-me.x)*gx+(Py-me.y)*gy)/70-dgw*dg;
+  var ex3=0;
+  for(j=0;j<es.length;j++){var e=es[j];
+   if(dst(e.x,e.y,Px,Py)<650&&clr(e.x,e.y,Px,Py,0))ex3+=(e===T?fear:1)*(e.energy>=1?1:0.5);
+   if(dst(Px,Py,e.x,e.y)<55)sc-=2.5;}
+  sc-=0.9*agg*ex3*(0.6+fear);
+  for(j=0;j<emines.length;j++){var mi=emines[j];
+   if(pd(mi.x,mi.y,me.x,me.y,Px,Py)<55)sc-=12;else if(dst(Px,Py,mi.x,mi.y)<85)sc-=3;}
+  if(tm&&dst(Px,Py,tm.x,tm.y)<45)sc-=1.5;
+  if(a!==null&&fr<16)sc-=0.8;
+  sc+=0.3*(ux*M.dx+uy*M.dy);
+  if(M.kk>0)sc+=1.6*(ux*M.kx+uy*M.ky)*dst(Px,Py,me.x,me.y)/70;
+  if(a===null){stayDg=dg;if(holdShot)sc+=1.6;}
+  if(sc>bsc){bsc=sc;bi=a;bdg=dg;}}
+ if(M.kk>0)M.kk--;
+ var mvx=bi===null?0:cs(bi),mvy=bi===null?0:sn(bi);
+ M.dx=mvx;M.dy=mvy;
+ var intent=bdg>=8?"闪避":mode,aimx=T.x,aimy=T.y,fire=false,LZ=null;
+ var tgp=lead(T,spd,ex);aimx=tgp[0];aimy=tgp[1];
+ // ---- 激光 ----
+ if(hasLz&&en>=1){
+  if(M.lh<0)M.lh=t;
+  var tg=null;es.forEach(function(e){if(e.id===M.lt)tg=e;});
+  if(me.laserAim&&M.la!=null&&tg){
+   var pt=pred(tg,0.2),bp2=bm(me.x,me.y,M.la,3),off=1e9;
+   for(k=0;k+3<bp2.length;k+=2)off=mn(off,pd(pt[0],pt[1],bp2[k],bp2[k+1],bp2[k+2],bp2[k+3]));
+   if(off<26)LZ={c:true,f:true};else if(me.laserChargeT>0.25){LZ={c:false,f:false};M.lab=t;M.la=null;}else LZ={c:true,f:false};
+  }else if(me.laserReadyT<=0.12&&t-M.lab>0.6&&stayDg<10){
+   var thr2=mn(130,45+22*(t-M.lh)),bt2=null,bsc2=-1e9;
+   es.forEach(function(e){var d=dst(me.x,me.y,e.x,e.y);if(d>650)return;
+    var q=pred(e,0.55),vp=ab(e.vx*(e.y-me.y)-e.vy*(e.x-me.x))/(d||1),a2=null;
+    if(clr(me.x,me.y,q[0],q[1],10)){if(vp<=thr2||d<150)a2=at(q[1]-me.y,q[0]-me.x);}
+    else if(e.vx*e.vx+e.vy*e.vy<900){var s2=bsol(e,q[0],q[1],1100);if(s2&&s2.b<=2)a2=s2.a;}
+    if(a2===null)return;
+    var sc3=-vp-d*0.05+(1-e.hpPct)*30;if(sc3>bsc2){bsc2=sc3;bt2={e:e,a:a2};}});
+   if(bt2){M.la=bt2.a;M.lt=bt2.e.id;LZ={c:true,f:false};}
+  }
+ }else if(!hasLz)M.lh=-1;
+ // ---- 开火 ----
+ if(S0&&!LZ&&en>=1&&me.fireCooldown<=0.2){
+  var tol=S0.t?mn(0.05,9/S0.L):cl(11/(S0.L||1),0.04,0.12);
+  fire=ab(ad(me.turret,S0.a))<tol;aimx=S0.ax;aimy=S0.ay;intent=S0.t?"折射射击":intent;
+ }else if(S0){aimx=S0.ax;aimy=S0.ay;}
+ // ---- 技能/地雷 ----
+ var sk=null,mine=false;
+ if(en>=5.95&&t-M.sk>20.5){if(bdg>=14&&(hp<0.5||bdg>=30))sk="shield";else if(hp<=0.78)sk="heal";if(sk){M.sk=t;fire=false;intent=sk==="heal"?"治疗":"护盾";}}
+ if(hasMn&&me.mineReadyT<=0.05&&nd<300&&(mode==="撤退"||mvx*ex2+mvy*ey2<0||nd<200)){mine=true;intent="布雷";}
+ M.hd=holdShot;
+ if(!isFinite(mvx)||!isFinite(mvy)){mvx=0;mvy=0;}
+ if(!isFinite(aimx)||!isFinite(aimy)){aimx=T.x;aimy=T.y;}
+ var out={move:{x:mvx,y:mvy},aim:{x:aimx,y:aimy},fire:fire,skill:sk,mine:mine,intent:intent};
+ if(LZ){M.hd=true;out.laserCharge=LZ.c;out.fire=LZ.f;if(LZ.c){out.laserAngle=M.la;out.move={x:0,y:0};out.aim={x:me.x+cs(M.la)*400,y:me.y+sn(M.la)*400};out.intent="激光蓄力";}}
+ return out;
+}
+try{var r=core();if(r)return r;}catch(x){}
+return fb();
+}
+/* 豆包 —— 本人按同一份简报从零写的 thinkDoubao(api)，同规则同参数，不作弊 */
+function thinkDoubao(api){
+  var me=api.self,H=api.helpers,M=api.memory,t=api.roundTime;
+  function d2(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
+  function angD(a,b){var d=a-b;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;}
+  if(M.round!==api.round){M.round=api.round;M.flip=1;M.flipT=0;M.healT=-99;M.laserA=null;M.laserT=-9;M.stuckX=me.x;M.stuckY=me.y;M.stuckT=t;M.escapeT=0;M.escapeA=0;}
   var foes=api.enemies.filter(function(e){return e.alive;});
-  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
-  function unit(x,y){var l=Math.sqrt(x*x+y*y)||1;return{x:x/l,y:y/l};}
-  function lead(e,t){return{x:e.x+(e.vx||0)*t,y:e.y+(e.vy||0)*t};}
-  if(!me.alive||!foes.length)
-    return{move:{x:0,y:0},aim:{x:me.x+60,y:me.y},fire:false,skill:null,mine:false,intent:"待命"};
-  if(mem.round!==api.round){mem.round=api.round;mem.flip=1;mem.flipT=0;mem.healT=-99;}
-  if(api.roundTime-mem.flipT>1.6){mem.flip=-mem.flip;mem.flipT=api.roundTime;}
-
-  // 选目标：路径近、血少、看得见优先
-  var tgt=null,tgtScore=-1e18,tgtDist=0,tgtSee=false,tgtPath=null;
+  if(!foes.length)return {move:{x:0,y:0},aim:{x:me.x,y:me.y},fire:false,skill:null,mine:false,intent:"待命"};
+  // 选目标：近、残血、看得见、队友在打的优先
+  var mate=api.teammates.filter(function(a){return a.alive;})[0]||null;
+  var T=null,best=-1e9;
   foes.forEach(function(e){
-    var d=H.dist(me.x,me.y,e.x,e.y),see=H.los(me.x,me.y,e.x,e.y);
-    var p=see?null:H.findPath(me.x,me.y,e.x,e.y);
-    var pd=see?d:H.pathLength(me.x,me.y,p);
-    if(!isFinite(pd))pd=d*2+400;
-    var s=-pd*0.6+(1-e.hpPct)*220+(see?120:0);
-    if(e.energyShieldT>0)s-=150;
-    if(s>tgtScore){tgtScore=s;tgt=e;tgtDist=d;tgtSee=see;tgtPath=p;}
+    var d=d2(me,e),see=H.los(me.x,me.y,e.x,e.y);
+    var s=-d/300+(1-e.hpPct)*2+(see?0.8:0)+(e.hp<=64?1:0)+((e.shieldCharge>0||e.energyShieldT>0)?-1.2:0);
+    if(mate&&d2(mate,e)<400)s+=0.7;
+    if(s>best){best=s;T=e;}
   });
-
-  // 躲弹：算每发非队友子弹的最近接近点
-  var danger=0,dodge=null;
-  (api.bullets||[]).forEach(function(b){
+  var dT=d2(me,T),seeT=H.los(me.x,me.y,T.x,T.y);
+  var lowHp=me.hpPct<0.35,noEnergy=me.energy<1;
+  // 技能：满能量，危险开护罩，残血回血
+  var danger=false;
+  api.bullets.forEach(function(b){
     if(b.relation==="teammate")return;
     if(b.relation==="own"&&!b.bounced)return;
-    var rx=me.x-b.x,ry=me.y-b.y,vv=b.vx*b.vx+b.vy*b.vy;
-    if(vv<1)return;
-    var t=clamp((rx*b.vx+ry*b.vy)/vv,0,0.85);
-    var cx=b.x+b.vx*t,cy=b.y+b.vy*t;
-    var d=H.dist(me.x,me.y,cx,cy);
-    if(d<52){
-      danger+=1;
-      var away=unit(me.x-cx,me.y-cy);
-      if(Math.abs(away.x)<0.1&&Math.abs(away.y)<0.1)away=unit(-b.vy,b.vx);
-      dodge=dodge?unit(dodge.x+away.x,dodge.y+away.y):away;
-    }
+    var rx=me.x-b.x,ry=me.y-b.y,v2=b.vx*b.vx+b.vy*b.vy;
+    if(v2<1)return;
+    var tt=(rx*b.vx+ry*b.vy)/v2;
+    if(tt<0||tt>0.7)return;
+    var cx=b.x+b.vx*tt,cy=b.y+b.vy*tt;
+    if(Math.hypot(me.x-cx,me.y-cy)<30)danger=true;
   });
-
-  // 道具：没捏东西且顺路/急需才去
-  var prop=null;
-  if(!me.heldProp&&api.props&&api.props.length){
-    var p0=api.props[0];
-    var pd0=H.dist(me.x,me.y,p0.x,p0.y);
-    var want=pd0<330||(p0.type==="repair"&&me.hpPct<0.65&&pd0<520);
-    if(p0.type==="repair"&&me.hpPct>0.85)want=false;
-    if(want&&pd0/155<(p0.lifeRemaining||0)-0.3)prop=p0;
+  if(me.energy>=5.95&&t-M.healT>20.5){
+    if(danger&&me.hpPct<0.6)return {move:{x:0,y:0},aim:{x:T.x,y:T.y},fire:false,skill:"shield",mine:false,intent:"护罩"};
+    if(me.hpPct<=0.8&&!danger){M.healT=t;return {move:{x:0,y:0},aim:{x:T.x,y:T.y},fire:false,skill:"heal",mine:false,intent:"回血"};}
   }
-
-  // 移动
-  var move={x:0,y:0},intent="追击";
-  if(dodge&&danger>0){move=dodge;intent="躲弹";}
-  else if(prop){
+  // 躲弹：评估 12 个方向，避开子弹轨迹与敌方激光瞄准线
+  function threatAt(x,y){
+    var th=0;
+    api.bullets.forEach(function(b){
+      if(b.relation==="teammate")return;
+      if(b.relation==="own"&&!b.bounced)return;
+      var rx=x-b.x,ry=y-b.y,v2=b.vx*b.vx+b.vy*b.vy;
+      if(v2<1)return;
+      var tt=(rx*b.vx+ry*b.vy)/v2;
+      if(tt<-0.1||tt>1.0)return;
+      var cx=b.x+b.vx*Math.max(tt,0),cy=b.y+b.vy*Math.max(tt,0);
+      var dd=Math.hypot(x-cx,y-cy);
+      if(dd<34)th+=(34-dd)*(b.homing?1.6:1);
+    });
+    foes.forEach(function(e){
+      if(e.laserAim){
+        var r=null;try{r=H.traceLaser(e.x,e.y,e.turret,9);}catch(err){}
+        if(r&&r.pts)for(var i=0;i+1<r.pts.length;i++){
+          var ax=r.pts[i].x,ay=r.pts[i].y,bx=r.pts[i+1].x,by=r.pts[i+1].y;
+          var dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1;
+          var u=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/l2));
+          if(Math.hypot(x-(ax+dx*u),y-(ay+dy*u))<34)th+=60;
+        }
+      }
+    });
+    return th;
+  }
+  // 移动目标
+  var gx=0,gy=0,intent="追击";
+  var prop=api.props&&api.props[0];
+  var wantProp=false;
+  if(prop&&!me.heldProp){
+    var need={laser:1,repair:me.hpPct<0.65?1:0,shield:0.7,homing:0.6,triple:0.6,rapid:0.6,shrapnel:0.4,mine:0.3}[prop.type]||0.3;
+    var pd=d2(me,prop);
+    if(need>0&&pd<520&&pd/155<prop.lifeRemaining-0.3)wantProp=true;
+  }
+  if(wantProp){
     var pp=H.findPath(me.x,me.y,prop.x,prop.y);
-    var wp=pp&&pp.length?pp[0]:prop;
-    move=unit(wp.x-me.x,wp.y-me.y);intent="捡道具";
-  }else if(tgtSee){
-    var to=unit(tgt.x-me.x,tgt.y-me.y);
-    var radial=tgtDist<190?-0.8:(tgtDist>360?0.8:0.1);
-    move=unit(to.x*radial-to.y*mem.flip*0.9,to.y*radial+to.x*mem.flip*0.9);
+    var w=pp&&pp.length?pp[0]:prop;
+    var dx=w.x-me.x,dy=w.y-me.y,l=Math.hypot(dx,dy)||1;
+    gx=dx/l;gy=dy/l;intent="抢道具";
+  }else if((lowHp||noEnergy)&&seeT&&dT<560&&me.heldProp!=="laser"){
+    // 撤退找掩体：朝远离敌人且看不见的方向
+    var away=Math.atan2(me.y-T.y,me.x-T.x),found=false;
+    for(var k=0;k<8&&!found;k++){
+      var a=away+(k%2?1:-1)*Math.ceil(k/2)*0.5;
+      var nx=me.x+Math.cos(a)*150,ny=me.y+Math.sin(a)*150;
+      if(nx>40&&nx<api.map.width-40&&ny>40&&ny<api.map.height-40&&!H.los(T.x,T.y,nx,ny)){gx=Math.cos(a);gy=Math.sin(a);found=true;}
+    }
+    if(!found){gx=Math.cos(away);gy=Math.sin(away);}
+    intent="撤退回能量";
+  }else if(seeT){
+    // 交火走位：保持 300 左右距离横移，定时换向
+    if(t-M.flipT>1.4){M.flip=-M.flip;M.flipT=t;}
+    var ux=(T.x-me.x)/(dT||1),uy=(T.y-me.y)/(dT||1);
+    var radial=dT>360?0.8:(dT<220?-0.7:0);
+    gx=ux*radial-uy*M.flip*0.9;gy=uy*radial+ux*M.flip*0.9;
+    var gl=Math.hypot(gx,gy)||1;gx/=gl;gy/=gl;
     intent="交火";
   }else{
-    var path=tgtPath||H.findPath(me.x,me.y,tgt.x,tgt.y);
-    var wp2=path&&path.length?path[0]:tgt;
-    move=unit(wp2.x-me.x,wp2.y-me.y);intent="追击";
+    var path=H.findPath(me.x,me.y,T.x,T.y);
+    var w2=path&&path.length?path[0]:T;
+    var dx2=w2.x-me.x,dy2=w2.y-me.y,l2=Math.hypot(dx2,dy2)||1;
+    gx=dx2/l2;gy=dy2/l2;intent="追击";
   }
-
-  // 技能
-  var skill=null;
-  if(me.energy>=5.95){
-    if(me.hpPct<0.45&&api.roundTime-mem.healT>20){skill="heal";mem.healT=api.roundTime;}
-    else if(danger>=2&&me.hpPct<0.75)skill="shield";
-    else if(me.hpPct<0.7&&api.roundTime-mem.healT>20){skill="heal";mem.healT=api.roundTime;}
+  // 防卡死
+  if(t-M.stuckT>1.2){
+    if(Math.hypot(me.x-M.stuckX,me.y-M.stuckY)<12&&(gx||gy)){M.escapeT=t+0.6;M.escapeA=Math.random()*Math.PI*2;}
+    M.stuckX=me.x;M.stuckY=me.y;M.stuckT=t;
   }
-
-  // 地雷：敌近且自己在撤就丢
-  var mine=false;
-  if(me.heldProp==="mine"&&(me.mineReadyT||0)<=0&&tgtDist<150)mine=true;
-
-  var aim={x:tgt.x,y:tgt.y},fire=false,laserAngle=null,laserCharge=false;
-
-  // 激光：粗扫找命中角，找不到就先走位不浪费
-  if(me.heldProp==="laser"&&(me.laserReadyT||0)<=0){
-    var bestA=null,bestS=-1e18;
-    for(var i=0;i<24;i++){
-      var a=-Math.PI+i*Math.PI/12;
-      var tr=H.traceLaser(me.x,me.y,a,6);
-      if(tr&&tr.hitRelation==="enemy"){
-        var s=100-(tr.bounces||0)*14-(tr.length||0)*0.03;
-        if(s>bestS){bestS=s;bestA=a;}
+  if(t<M.escapeT){gx=Math.cos(M.escapeA);gy=Math.sin(M.escapeA);intent="脱困";}
+  // 方向评估：威胁优先，其次贴合移动目标
+  var mvx=gx,mvy=gy,bScore=-1e9;
+  for(var i=0;i<12;i++){
+    var a=i*Math.PI/6,ux2=Math.cos(a),uy2=Math.sin(a);
+    var px=me.x+ux2*70,py=me.y+uy2*70;
+    if(px<24||px>api.map.width-24||py<24||py>api.map.height-24)continue;
+    if(!H.los(me.x,me.y,px,py))continue;
+    var sc=(ux2*gx+uy2*gy)*30-threatAt(px,py)*2.2;
+    if(mate&&Math.hypot(px-mate.x,py-mate.y)<46)sc-=8;
+    if(sc>bScore){bScore=sc;mvx=ux2;mvy=uy2;}
+  }
+  if(threatAt(me.x,me.y)>6)intent="闪避";
+  // 瞄准与开火
+  var spd=me.homing>0?465:560;
+  var tf=dT/spd+Math.max(me.fireCooldown,0);
+  var aimX=T.x+T.vx*tf,aimY=T.y+T.vy*tf;
+  var fire=false;
+  if(me.heldProp==="laser"||me.laser>0){
+    // 激光：扫角度找能命中敌方的折射线，锁定后复验
+    if(me.laserAim&&M.laserA!==null){
+      var rr=null;try{rr=H.traceLaser(me.x,me.y,M.laserA,9);}catch(e2){}
+      if(rr&&rr.hitRelation==="enemy")return {move:{x:0,y:0},aim:{x:me.x+Math.cos(M.laserA)*400,y:me.y+Math.sin(M.laserA)*400},fire:true,skill:null,mine:false,laserAngle:M.laserA,laserCharge:true,intent:"激光"};
+      if(me.laserChargeT>0.25){M.laserA=null;return {move:{x:mvx,y:mvy},aim:{x:aimX,y:aimY},fire:false,skill:null,mine:false,laserCharge:false,intent:"放弃激光"};}
+      return {move:{x:0,y:0},aim:{x:me.x+Math.cos(M.laserA)*400,y:me.y+Math.sin(M.laserA)*400},fire:false,skill:null,mine:false,laserAngle:M.laserA,laserCharge:true,intent:"激光蓄力"};
+    }
+    if(me.energy>=1&&t-M.laserT>0.5){
+      var base=Math.atan2(T.y-me.y,T.x-me.x),foundA=null;
+      for(var s=0;s<36&&foundA===null;s++){
+        var off=(s%2?1:-1)*Math.ceil(s/2)*0.045;
+        var cand=base+off,r2=null;
+        try{r2=H.traceLaser(me.x,me.y,cand,9);}catch(e3){}
+        if(r2&&r2.hitRelation==="enemy"&&r2.length<1100)foundA=cand;
       }
+      if(foundA!==null){M.laserA=foundA;M.laserT=t;
+        return {move:{x:0,y:0},aim:{x:me.x+Math.cos(foundA)*400,y:me.y+Math.sin(foundA)*400},fire:false,skill:null,mine:false,laserAngle:foundA,laserCharge:true,intent:"激光蓄力"};}
     }
-    if(bestA!==null){
-      laserAngle=bestA;laserCharge=true;fire=true;move={x:0,y:0};
-      aim={x:me.x+Math.cos(bestA)*300,y:me.y+Math.sin(bestA)*300};
-      intent="激光";
-    }
-    return{move:move,aim:aim,fire:fire,skill:skill,mine:mine,
-      laserAngle:laserAngle,laserCharge:laserCharge,intent:intent};
+    return {move:{x:mvx,y:mvy},aim:{x:aimX,y:aimY},fire:false,skill:null,mine:false,intent:"找激光角度"};
   }
-
-  // 普通弹：直射带提前量；没视线算折射并验证
-  if(me.readyToFire&&me.energy>=1){
-    var p1=lead(tgt,tgtDist/560);
-    if(tgtSee&&H.los(me.x,me.y,p1.x,p1.y)){
-      aim=p1;
-      var da=Math.atan2(p1.y-me.y,p1.x-me.x);
-      if(Math.abs(H.angleDiff(da,me.turret))<0.16&&tgtDist<760)fire=true;
-    }else if(me.energy>=2){
-      var ba=H.bounceAim(me.x,me.y,p1.x,p1.y);
+  if(me.energy>=1&&me.fireCooldown<=0.15){
+    if(seeT&&dT<780){
+      var want=Math.atan2(aimY-me.y,aimX-me.x);
+      if(Math.abs(angD(me.turret,want))<0.14)fire=true;
+    }else if(me.energy>=2.2){
+      // 折射射击：bounceAim + traceLaser 验证只打敌方
+      var ba=null;try{ba=H.bounceAim(me.x,me.y,aimX,aimY);}catch(e4){}
       if(ba){
-        var len=H.dist(me.x,me.y,ba.x,ba.y)+H.dist(ba.x,ba.y,p1.x,p1.y);
-        var p2=lead(tgt,len/560);
-        var ba2=H.bounceAim(me.x,me.y,p2.x,p2.y)||ba;
-        var base=Math.atan2(ba2.y-me.y,ba2.x-me.x);
-        for(var q=-2;q<=2;q++){
-          var ca=base+q*0.03;
-          var tr2=H.traceLaser(me.x,me.y,ca,1);
-          if(tr2&&tr2.hitRelation==="enemy"&&(tr2.length||9999)<=900){
-            aim={x:me.x+Math.cos(ca)*300,y:me.y+Math.sin(ca)*300};
-            if(Math.abs(H.angleDiff(ca,me.turret))<0.13)fire=true;
-            intent="折射";
-            break;
-          }
+        var ba2=Math.atan2(ba.y-me.y,ba.x-me.x),ok=false;
+        for(var o=-2;o<=2&&!ok;o++){
+          var ca=ba2+o*0.03,r3=null;
+          try{r3=H.traceLaser(me.x,me.y,ca,1);}catch(e5){}
+          if(r3&&r3.hitRelation==="enemy"&&r3.length<900){aimX=me.x+Math.cos(ca)*400;aimY=me.y+Math.sin(ca)*400;ok=true;
+            if(Math.abs(angD(me.turret,ca))<0.1)fire=true;intent="折射射击";}
         }
       }
     }
-  }else{
-    aim=lead(tgt,tgtDist/560);
   }
-
-  return{move:move,aim:aim,fire:fire,skill:skill,mine:mine,
-    laserAngle:laserAngle,laserCharge:laserCharge,intent:intent};
+  var mine=false;
+  if((me.heldProp==="mine"||me.mineHeld>0)&&dT<260&&(intent==="撤退回能量"||dT<170)){mine=true;intent="布雷";}
+  return {move:{x:mvx,y:mvy},aim:{x:aimX,y:aimY},fire:fire,skill:null,mine:mine,intent:intent};
 }
-var BRAIN_FN_NAMES={claude:'thinkFable',gpt:'thinkGPT',gemini:'thinkGemini',deepseek:'thinkDeepSeek',grok:'thinkGrok'};
+var BRAIN_FN_NAMES={claude:'thinkFable',gpt:'thinkGPT',gemini:'thinkGemini',deepseek:'thinkDeepSeek',grok:'thinkGrok',doubao:'thinkDoubao'};
 var BRAINS={
-  claude:thinkFable, /* Fable 5.2 —— 豆包临时补齐 thinkFable(api)，非 Claude 代码 */
+  claude:thinkFable, /* Fable 5.2 —— 已接入 Claude 真代码 thinkFable(api) */
   gpt:thinkGPT,   /* GPT-6 —— 已接入 thinkGPT(api) */
   gemini:thinkGemini, /* Gemini 4 —— 已接入 thinkGemini(api) */
   deepseek:thinkDeepSeek, /* DeepSeek 大肥鱼 —— 已接入 thinkDeepSeek(api) */
-  grok:thinkGrok  /* Grok —— 已接入 thinkGrok(api) */
+  grok:thinkGrok, /* Grok —— 已接入 thinkGrok(api) */
+  doubao:thinkDoubao /* 豆包 —— 本人代码 thinkDoubao(api)，同规则同参数 */
 };
 var MATCH_CFG={hp:360,speed:155,fireCd:0.60,dmg:16,aimErr:0.06,
   lead:0.85,dodge:0.8,range:280,bounceIQ:0.35,propGreed:0.6};
@@ -2368,15 +2845,15 @@ function findPath(sx,sy,tx,ty){
 var mode='2v2',state='countdown',paused=false,speedMul=1,soundOn=false;
 var formatCount=4;   /* 混战参赛家数:2 单挑 / 3 / 4 */
 function copyLineup(l){return{ffa:l.ffa.slice(),a:l.a.slice(),b:l.b.slice()};}
-var lineup={ffa:['claude','gpt','gemini','deepseek'],
-  a:['claude','gpt'],b:['gemini','deepseek']};   /* 已生效阵容 */
+var lineup={ffa:['claude','gpt','gemini','doubao'],
+  a:['claude','gpt'],b:['gemini','doubao']};   /* 已生效阵容 */
 var draft=copyLineup(lineup);                     /* 界面上正在选的阵容,点开赛生效 */
 var playerId='claude';   /* 亲自下场时玩家开 A 组第一家 */
 var round=1,roundTime=0,countdownT=0,endT=0,seriesOver=false;
 var tanks=[],bullets=[],particles=[],floats=[],props=[],wrecks=[],mines=[],lasers=[],rings=[];
 var propTimer=4,firstDeath=false,shake=0;
 var lastTitleText='',lastTitleT=-99;   /* 最近一次击毁称号(终局击杀时并入胜利横幅) */
-var airdropOn=false,airdropAt=null,airdropDone=false;   /* 随机事件空投:默认关 */
+var airdropOn=false,airdropAt=null;   /* 空投:默认关;打开后每 60 秒在每辆坦克出生点各投一个随机道具,airdropAt=下一次投放的局内时刻 */
 var banner={text:'',sub:'',t:0,dur:0,color:'#141310'};
 var betId=null,betSnapshot=null;
 function emptyWins(){
@@ -2515,10 +2992,19 @@ function refreshHUD(){
   var hb=document.getElementById('heal');
   if(hb&&tanks[0])hb.disabled=!(tanks[0].alive&&tanks[0].energy>=5.99&&tanks[0].hp<tanks[0].maxHp);
   var sp=document.getElementById('stat-prop');
-  if(sp)sp.textContent=props.length?
-    (props[0].dropT>0?('空投降落中 · '+PROP_NAMES[props[0].type]):
-      ('道具 '+PROP_NAMES[props[0].type]+' · '+Math.ceil(props[0].life)+' 秒后消失')):
-    ('下一个道具 '+Math.max(0,Math.ceil(propTimer))+' 秒后刷新');
+  if(sp){
+    var normalProp=null,airDropping=false;
+    props.forEach(function(pr){
+      if(pr.airdrop){if(pr.dropT>0)airDropping=true;}
+      else normalProp=pr;
+    });
+    var propText=normalProp?
+      ('道具 '+PROP_NAMES[normalProp.type]+' · '+Math.ceil(normalProp.life)+' 秒后消失'):
+      ('下一个道具 '+Math.max(0,Math.ceil(propTimer))+' 秒后刷新');
+    if(airdropOn)propText+=airDropping?' · 空投降落中':
+      (' · 空投 '+Math.max(0,Math.ceil((airdropAt||0)-roundTime))+' 秒后');
+    sp.textContent=propText;
+  }
   rankedIds().forEach(function(id){killsEl.appendChild(killEls[id].root);});
   /* 比分与局数只在战场下方常驻一处 */
   document.getElementById('stat-round').textContent=
@@ -2566,15 +3052,15 @@ function startRound(){
   bullets=[];particles=[];floats=[];props=[];wrecks=[];mines=[];lasers=[];rings=[];
   roundTime=0;firstDeath=false;propTimer=rand(4,6);shake=0;
   lastTitleText='';lastTitleT=-99;
-  airdropDone=false;airdropAt=airdropOn?rand(16,30):null;   /* 开启时本局中段空投一次 */
+  airdropAt=airdropOn?60:null;   /* 空投开着:本局每过一分钟(60/120/180…秒)全出生点投放 */
   var rsEl=document.getElementById('round-stats');
   if(rsEl){rsEl.hidden=true;rsEl.classList.remove('final');}
   betSnapshot=null;
   var shift=(round-1)%4;   /* 混战出生角轮换 */
   var swap=(round-1)%2;    /* 组队每局上下换位 */
   /* 能量:满 6 格,每发耗 1 格;conserve=低到多少格就找掩体,skillHp=血量低于多少才舍得放护罩 */
-  var CONSERVE={claude:2,gpt:0.99,gemini:2,deepseek:1.5,grok:1.5};
-  var SKILL_HP={claude:0.35,gpt:0.32,gemini:0.42,deepseek:0.28,grok:0.35};
+  var CONSERVE={claude:2,gpt:0.99,gemini:2,deepseek:1.5,grok:1.5,doubao:1.5};
+  var SKILL_HP={claude:0.35,gpt:0.32,gemini:0.42,deepseek:0.28,grok:0.35,doubao:0.35};
   var match=matchMode();
   if(mode==='player')playerId=lineup.a[0];
   var ids=activeIds();
@@ -2593,7 +3079,7 @@ function startRound(){
     var hp=cfg.hp,dmg=cfg.dmg;
     return{id:f.id,team:team,name:f.name,label:f.label,nick:f.nick,color:f.color,dark:f.dark,cfg:cfg,
       intent:'',brainActive:!!(BRAINS[f.id]&&!BRAIN_DISABLED[f.id]&&!(mode==='player'&&f.id===playerId)),
-      x:sp.x,y:sp.y,vx:0,vy:0,hull:sp.a,turret:sp.a,corner:sp.name,
+      x:sp.x,y:sp.y,spawnX:sp.x,spawnY:sp.y,vx:0,vy:0,hull:sp.a,turret:sp.a,corner:sp.name,
       hp:hp,maxHp:hp,dmg:dmg,alive:true,r:18,   /* 车宽≈走廊宽一半 */
       fireT:rand(0.4,1.0),thinkT:Math.random()*0.15,pathT:0,path:null,pathI:0,
       target:null,aimX:W/2,aimY:H/2,moveX:0,moveY:0,wantFire:false,
@@ -2665,7 +3151,7 @@ function bounceAim(t,target){
    评分优先保证命中(打中中心、少折射、距离短),能一发带走的优先——
    不再为了多折射几次挑难打的角度,捏着激光就尽快有效打出去。 */
 function searchLaser(t){
-  var maxB=matchMode()?6:(t.id==='claude'?6:(t.id==='gemini'?4:3));
+  var maxB=matchMode()?9:(t.id==='claude'?9:(t.id==='gemini'?4:3));
   var best=null;
   function consider(ang){
     var tr=traceLaser(t.x+Math.cos(ang)*30,t.y+Math.sin(ang)*30,ang,t,maxB,0.45);
@@ -3114,7 +3600,7 @@ function decideProp(t,sit){
 
 
 /* ================= 外部 AI 决策:快照 / 辅助函数 / 动作校验 =================
-   输入:每 0.15 秒一份深拷贝只读快照(改它影响不了引擎),加上五家同一套
+   输入:每 0.15 秒一份深拷贝只读快照(改它影响不了引擎),加上六家同一套
    几何与模拟辅助函数、每家独立的 memory。输出:动作对象,由引擎校验钳制
    后执行;能量、冷却、道具消耗仍由引擎裁决。 */
 function deepFreeze(o){
@@ -3168,6 +3654,9 @@ function buildApi(t){
         ownerId:b.owner.id,ownerTeam:b.owner.team,
         relation:b.owner===t?'own':(isEnemy(t,b.owner)?'enemy':'teammate'),
         bounced:!!b.bounced,homing:!!b.homing,shrapnel:!!b.shrapnel,
+        /* 追踪导弹的锁定目标与制导剩余:被锁的那家能据此做躲避决策 */
+        targetId:(b.homing&&b.guideT>0&&b.target&&b.target.alive)?b.target.id:null,
+        guideRemaining:b.homing?Math.max(0,b.guideT||0):0,
         fragment:!!b.fragment,dmg:b.dmg,age:b.age,lifeRemaining:Math.max(0,b.life)};
     }),
     /* 地雷对敌方隐藏:快照里只有自己和队友埋的雷,敌方雷连数量都不暴露,
@@ -3177,8 +3666,13 @@ function buildApi(t){
         relation:m.owner===t?'own':'teammate',
         armRemaining:Math.max(0,m.armT),armed:m.armT<=0};
     }),
-    props:props.map(function(pr){
-      return{x:pr.x,y:pr.y,type:pr.type,lifeRemaining:Math.max(0,pr.life)};
+    /* 场上道具按离该坦克距离由近到远排(props[0]=最近的);正常刷新最多 1 个,
+       空投开启时各出生点还会各有一个随机道具(airdrop:true) */
+    props:props.slice().sort(function(a,b){
+      return dist(t.x,t.y,a.x,a.y)-dist(t.x,t.y,b.x,b.y);
+    }).map(function(pr){
+      return{x:pr.x,y:pr.y,type:pr.type,airdrop:!!pr.airdrop,
+        lifeRemaining:Math.max(0,pr.life)};
     }),
     walls:wallSnapshot(),
     map:{width:W,height:H,cols:COLS,rows:ROWS,cell:CELL,seed:mapSeed,style:mapStyle},
@@ -3187,8 +3681,9 @@ function buildApi(t){
     constants:{
       matchMode:matchMode(),
       hp:t.maxHp,maxSpeed:t.cfg.speed,fireCd:t.cfg.fireCd,dmg:t.dmg,aimErr:t.cfg.aimErr,
-      bulletSpeed:560,homingSpeed:465,energyMax:6,
-      laserMaxBounces:6,laserChargeTime:0.35,decisionInterval:0.15
+      bulletSpeed:560,homingSpeed:465,homingTurnDeg:166,homingGuideTime:3,
+      homingLockSectorDeg:150,energyMax:6,
+      laserMaxBounces:9,laserChargeTime:0.35,decisionInterval:0.15
     }
   };
   deepFreeze(snapshot);
@@ -3209,7 +3704,7 @@ function buildApi(t){
     },
     traceLaser:function(x,y,angle,maxBounces){
       var mb=(typeof maxBounces==='number'&&isFinite(maxBounces))?
-        clamp(Math.floor(maxBounces),0,6):6;
+        clamp(Math.floor(maxBounces),0,9):9;
       var tr=traceLaser(x,y,angle,t,mb);
       return{pts:tr.pts.map(function(pt){return{x:pt.x,y:pt.y};}),
         hitId:tr.hit?tr.hit.id:null,
@@ -3252,7 +3747,7 @@ function applyAction(t,action){
     if(t.laserAim&&Math.abs(angDiff(ang,t.laserAng))>0.03)t.laserChargeT=0;
     t.laserAim=true;t.laserAng=ang;
     t.aimX=t.x+Math.cos(ang)*300;t.aimY=t.y+Math.sin(ang)*300;
-    var tr=traceLaser(t.x+Math.cos(ang)*30,t.y+Math.sin(ang)*30,ang,t,6);
+    var tr=traceLaser(t.x+Math.cos(ang)*30,t.y+Math.sin(ang)*30,ang,t,9);
     t.laserTarget=(tr.hit&&tr.hit!==t)?tr.hit:null;
     t.laserBounces=tr.bounces;
     mx=0;my=0;   /* 蓄力时引擎强制停稳 */
@@ -3455,6 +3950,11 @@ function muzzlePoint(t){
   }
   return{x:t.x+dx*len,y:t.y+dy*len};
 }
+/* 追踪导弹参数:弹速略低于普通子弹,转向约 166°/秒,制导 3 秒;
+   开火时锁定炮口前方 150° 扇区内最近的敌方,目标甩到导弹侧后方
+   (超出约 100° 导引头视场)或贴身急转进入近距离盲区都会丢锁直飞。 */
+var HOMING_SPEED=465,HOMING_TURN=2.9,HOMING_GUIDE=3,HOMING_LIFE=3.4,
+    HOMING_LOCK_HALF=1.31,HOMING_SEEKER_FOV=1.75,HOMING_BLIND=80;
 function spawnBullet(t,angle,opts){
   opts=opts||{};
   if(t&&t.stats)t.stats.shots++;
@@ -3463,10 +3963,11 @@ function spawnBullet(t,angle,opts){
   bullets.push({x:mp.x,y:mp.y,
     vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,owner:t,bounced:!!opts.bounced,age:0,
     life:opts.life||4.5,homing:!!opts.homing,target:opts.target||null,
+    guideT:opts.guideT||0,
     shrapnel:!!opts.shrapnel,fragment:!!opts.fragment,wallSide:null,
     dmg:opts.dmg||t.dmg,color:t.color,trail:[]});
 }
-/* 激光:瞬间折射的细红线,最多反弹 6 次,整条路径同时显现后消失;
+/* 激光:瞬间折射的细红线,最多反弹 9 次,整条路径同时显现后消失;
    靠发射者自己算角度,不是必中。轨迹停在第一个命中的坦克处——
    命中自己/队友不掉血、被命中的那辆扣 2 格能量,命中敌方打掉一半血。 */
 function traceLaser(sx,sy,angle,owner,maxBounces,predictT,ignoreTank,selfPad){
@@ -3520,7 +4021,7 @@ function fireLaser(t){
   var errMul=(isPlayerTank(t)&&!matchMode())?0.35:1;
   var a=t.turret+rand(-1,1)*Math.min(t.cfg.aimErr*(0.06+0.05*(t.laserBounces||0)),0.012)*errMul;   /* 折射越多角度越难算准 */
   var mp=muzzlePoint(t),sx=mp.x,sy=mp.y;
-  var tr=traceLaser(sx,sy,a,t,6);
+  var tr=traceLaser(sx,sy,a,t,9);
   lasers.push({pts:tr.pts,t:0.38,life:0.38});
   for(var i=1;i<tr.pts.length-1;i++)
     spawnParticles(tr.pts[i].x,tr.pts[i].y,5,'#ff5c7a',130,0.3,2.2);
@@ -3583,14 +4084,19 @@ function fire(t){
     beep(260,0.1,'square',0.03,90);
   }else if(t.homing>0){
     t.homing--;
-    /* 追踪弹:锁定时最近的敌军,速度慢一截、转弯有限,拐弯和引它撞墙都能甩掉 */
+    /* 追踪导弹:开火瞬间锁定炮口前方扇区内最近的存活敌方(亲自下场时
+       炮口即准星方向);扇区内没敌人就不锁定,导弹直飞。锁定只锁敌方,
+       友军/自伤规则不变。 */
     var best=null,bd=1e9;
     tanks.forEach(function(o){
       if(!o.alive||!isEnemy(t,o))return;
       var d=dist(t.x,t.y,o.x,o.y);
-      if(d<bd){bd=d;best=o;}
+      var off=Math.abs(angDiff(Math.atan2(o.y-t.y,o.x-t.x),t.turret));
+      if(off<=HOMING_LOCK_HALF&&d<bd){bd=d;best=o;}
     });
-    spawnBullet(t,a,{homing:true,target:best,speed:465,life:3.4});
+    spawnBullet(t,a,{homing:true,target:best,speed:HOMING_SPEED,
+      life:HOMING_LIFE,guideT:best?HOMING_GUIDE:0});
+    if(best)addFloat(best.x,best.y-58,'🎯 锁定 '+best.name,'#d64545',16);
     beep(880,0.12,'square',0.03,1320);
   }else{
     spawnBullet(t,a,{});
@@ -3624,36 +4130,40 @@ function pickPropType(){
 }
 /* 道具一次只刷新一个,10 秒没人捡就消失 */
 function spawnProp(){
-  if(props.length)return false;
+  if(props.some(function(pr){return !pr.airdrop;}))return false;   /* 只看正常道具,空投道具不占正常刷新名额 */
   for(var i=0;i<40;i++){
     var c=Math.floor(Math.random()*COLS),r=Math.floor(Math.random()*ROWS);
     var x=c*CELL+rand(18,CELL-18),y=r*CELL+rand(18,CELL-18);
     if(tanks.some(function(t){return t.alive&&dist(t.x,t.y,x,y)<120;}))continue;
     var pt=pickPropType();
-    props.push({x:x,y:y,type:pt.type,color:pt.color,t:0,life:10,airdrop:false,dropT:0});
+    props.push({x:x,y:y,type:pt.type,color:pt.color,t:0,life:10,maxLife:10,airdrop:false,dropT:0});
     addFloat(x,y-30,PROP_NAMES[pt.type]+' 刷新',pt.color==='#141310'?'#4a4436':pt.color,14);
     return true;
   }
   return false;
 }
-/* 空投(随机事件,默认关):每局中段一次,激光或回血包,降落 1.4 秒后可捡,
-   落地起 10 秒消失;仍遵守一次一个道具。降落中 AI 也能看见落点,会去抢。 */
-function spawnAirdrop(){
-  if(props.length)return false;
-  for(var i=0;i<60;i++){
-    var c=1+Math.floor(Math.random()*(COLS-2)),r=Math.floor(Math.random()*ROWS);
-    var x=c*CELL+CELL/2+rand(-14,14),y=r*CELL+CELL/2+rand(-14,14);
-    if(tanks.some(function(t){return t.alive&&dist(t.x,t.y,x,y)<110;}))continue;
-    var type=Math.random()<0.55?'laser':'repair';
-    var color=type==='laser'?'#e83e8c':'#1d9d63';
-    props.push({x:x,y:y,type:type,color:color,t:0,life:10,airdrop:true,dropT:1.4});
-    addFeed('<b>空投来了!</b> '+PROP_NAMES[type]+' 正在降落,先到先得',true);
-    showBanner('空投!',PROP_NAMES[type]+' 降落中 · 落地后 10 秒消失',1.8,
-      type==='laser'?'#c2185b':'#157347');
+/* 空投(默认关):打开后每过一分钟,在每辆坦克的出生点各投放一个随机道具
+   (8 种按正常权重随机,各投各的),降落 1.4 秒后可捡,落地起 20 秒消失
+   (出生点在四角,给足跑回去捡的时间)。完全独立于正常道具刷新:
+   不占正常道具名额,也不重置正常刷新计时。阵亡坦克的出生点照样投,
+   谁先到谁捡。 */
+function spawnAirdrops(){
+  var dropped=0;
+  tanks.forEach(function(t){
+    if(props.some(function(pr){
+      return pr.airdrop&&dist(pr.x,pr.y,t.spawnX,t.spawnY)<10;
+    }))return;   /* 该出生点上一个空投还没消失就不叠投 */
+    var pt=pickPropType();
+    props.push({x:t.spawnX,y:t.spawnY,type:pt.type,color:pt.color,t:0,
+      life:20,maxLife:20,airdrop:true,dropT:1.4});
+    dropped++;
+  });
+  if(dropped){
+    addFeed('<b>空投来了!</b> 每辆坦克的出生点各投放一个随机道具,先到先得',true);
+    showBanner('空投!','各出生点随机道具降落中 · 落地后 20 秒消失',1.8,'#c2185b');
     beep(520,0.25,'sine',0.05,1040);
-    return true;
   }
-  return false;
+  return dropped;
 }
 function applyProp(t,p){
   if(t.stats)t.stats.props++;
@@ -4043,13 +4553,12 @@ function update(dt){
     return;
   }
   roundTime+=dt;
-  if(airdropOn&&!airdropDone&&airdropAt!==null&&roundTime>=airdropAt){
-    if(props.length===0){
-      if(spawnAirdrop())airdropDone=true;
-      else airdropAt=roundTime+2;
-    }else airdropAt=roundTime+1.5;   /* 场上有道具时等它消失,守一次一个 */
+  if(airdropOn&&airdropAt!==null&&roundTime>=airdropAt){
+    spawnAirdrops();
+    airdropAt+=60;   /* 每过一分钟再投一轮,不受场上道具影响 */
+    while(airdropAt<=roundTime)airdropAt+=60;
   }
-  if(props.length===0){
+  if(!props.some(function(pr){return !pr.airdrop;})){   /* 正常刷新只看正常道具 */
     propTimer-=dt;
     if(propTimer<=0&&!spawnProp())propTimer=0.8;
   }
@@ -4058,8 +4567,8 @@ function update(dt){
     if(p.dropT>0){p.dropT-=dt;return true;}   /* 空投降落中:落地才开始计 10 秒 */
     p.life-=dt;
     if(p.life<=0){
-      addFloat(p.x,p.y-28,'道具消失','#6d675a',14);
-      propTimer=rand(3,5);
+      addFloat(p.x,p.y-28,p.airdrop?'空投道具消失':'道具消失','#6d675a',14);
+      if(!p.airdrop)propTimer=rand(3,5);   /* 空投消失不影响正常刷新计时 */
       return false;
     }
     return true;
@@ -4123,8 +4632,9 @@ function update(dt){
       if(hasProp(t))continue;   /* 只能带一个道具,消耗掉才能捡下一个 */
       if(props[i].type==='repair'&&t.hp>t.maxHp*0.92)continue;   /* 接近满血不吃回血包,留给残血的 */
       if(dist(t.x,t.y,props[i].x,props[i].y)<t.r+18){
+        var pickedAir=props[i].airdrop;
         applyProp(t,props[i]);props.splice(i,1);
-        propTimer=rand(3,5);   /* 捡走后过几秒再刷下一个 */
+        if(!pickedAir)propTimer=rand(3,5);   /* 正常道具捡走后过几秒再刷;空投捡走不影响正常刷新 */
         refreshHUD();
       }
     }
@@ -4184,13 +4694,30 @@ function updateBullets(dt,cosmetic){
       var b=bullets[i];
       b.age+=sdt;b.life-=sdt;
       if(b.life<=0){bullets.splice(i,1);continue;}
-      if(b.homing&&!cosmetic&&b.target&&b.target.alive){
-        /* 转弯有限(约 86°/秒):急拐弯能甩掉它,不是必中 */
-        var cur=Math.atan2(b.vy,b.vx);
-        var want=Math.atan2(b.target.y-b.y,b.target.x-b.x);
-        var na=cur+clamp(angDiff(want,cur),-1.5*sdt,1.5*sdt);
-        var bs=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
-        b.vx=Math.cos(na)*bs;b.vy=Math.sin(na)*bs;
+      if(b.homing&&!cosmetic&&b.guideT>0){
+        b.guideT-=sdt;
+        if(b.target&&b.target.alive&&b.guideT>0){
+          /* 自主转向:朝目标的预测位置(当前位置+速度提前量)修正航向,
+             转向率上限约 166°/秒——能绕过墙角追一段,但不是必中:
+             目标甩到导弹侧后方超出导引头视场就丢锁,贴身急转进入
+             近距离盲区后导弹不再修正、直飞擦过去;制导满 3 秒、
+             目标阵亡也失效,之后直飞至寿命结束。 */
+          var tdx=b.target.x-b.x,tdy=b.target.y-b.y;
+          var td=Math.sqrt(tdx*tdx+tdy*tdy);
+          var cur=Math.atan2(b.vy,b.vx);
+          if(Math.abs(angDiff(Math.atan2(tdy,tdx),cur))>HOMING_SEEKER_FOV&&b.age>0.05){
+            b.guideT=0;
+            addFloat(b.x,b.y-16,'丢锁!','#6d675a',14);
+          }else if(td>HOMING_BLIND){
+            var leadT=Math.min(td/HOMING_SPEED,1.2)*0.65;
+            if(td<90)leadT*=td/90;
+            var want=Math.atan2(b.target.y+b.target.vy*leadT-b.y,
+                                b.target.x+b.target.vx*leadT-b.x);
+            var na=cur+clamp(angDiff(want,cur),-HOMING_TURN*sdt,HOMING_TURN*sdt);
+            var bs=Math.sqrt(b.vx*b.vx+b.vy*b.vy);
+            b.vx=Math.cos(na)*bs;b.vy=Math.sin(na)*bs;
+          }
+        }
       }
       var remain=sdt,dead=false,guard=0;
       while(remain>1e-9&&!dead&&guard++<6){
@@ -4261,10 +4788,26 @@ function updateBullets(dt,cosmetic){
           }
         }
       }
+      if(!dead&&!cosmetic&&b.homing){
+        /* 追踪导弹撞到任何物体都销毁:墙与坦克在上面已结算,这里补
+           地雷与地面道具——不反弹、不穿透(地雷/道具本身不被消耗) */
+        var objHit=false;
+        for(var mi=0;mi<mines.length&&!objHit;mi++)
+          if(dist(b.x,b.y,mines[mi].x,mines[mi].y)<20)objHit=true;
+        for(var pi=0;pi<props.length&&!objHit;pi++)
+          if(!(props[pi].airdrop&&props[pi].dropT>0)&&
+             dist(b.x,b.y,props[pi].x,props[pi].y)<22)objHit=true;
+        if(objHit){
+          spawnParticles(b.x,b.y,10,'#2f7fc4',170,0.35,2.6);
+          spawnParticles(b.x,b.y,6,'#e8833a',150,0.3,2.4);
+          beep(500,0.09,'sine',0.03,220);
+          dead=true;
+        }
+      }
       if(dead){bullets.splice(i,1);continue;}
       if(s===steps-1){
         b.trail.push({x:b.x,y:b.y});
-        if(b.trail.length>10)b.trail.shift();
+        if(b.trail.length>(b.homing?18:10))b.trail.shift();
       }
     }
   }
@@ -4404,25 +4947,57 @@ function draw(){
       ctx.beginPath();ctx.arc(p.x,p.y+bob,33,0,Math.PI*2);ctx.stroke();
     }
     drawPropIcon(p.type,p.color,p.x,p.y+bob,19);
-    /* 剩余时间圈:10 秒没人捡就消失 */
+    /* 剩余时间圈:正常道具 10 秒、空投道具 20 秒没人捡就消失 */
     ctx.strokeStyle=p.color;ctx.lineWidth=3;ctx.lineCap='round';
     ctx.beginPath();
-    ctx.arc(p.x,p.y+bob,26,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(p.life/10,0,1));
+    ctx.arc(p.x,p.y+bob,26,-Math.PI/2,-Math.PI/2+Math.PI*2*clamp(p.life/(p.maxLife||10),0,1));
     ctx.stroke();
     ctx.restore();
   });
 
-  /* 子弹:小黑点 */
+  /* 子弹:小黑点;追踪导弹是带尾焰和烟迹的小导弹,制导中尾焰点亮,
+     制导失效(超时/丢锁/目标阵亡)后尾焰熄灭、只剩弹体直飞 */
   bullets.forEach(function(b){
     for(var i=0;i<b.trail.length;i++){
-      var tp=b.trail[i];
-      ctx.globalAlpha=(i/b.trail.length)*0.25;
-      ctx.fillStyle='#141310';
-      ctx.beginPath();ctx.arc(tp.x,tp.y,2,0,Math.PI*2);ctx.fill();
+      var tp=b.trail[i],tk=b.trail.length>1?i/(b.trail.length-1):1;
+      if(b.homing){
+        ctx.globalAlpha=tk*0.30;
+        ctx.fillStyle='#8f887a';
+        ctx.beginPath();ctx.arc(tp.x,tp.y,2+(1-tk)*3.5,0,Math.PI*2);ctx.fill();
+      }else{
+        ctx.globalAlpha=(i/b.trail.length)*0.25;
+        ctx.fillStyle='#141310';
+        ctx.beginPath();ctx.arc(tp.x,tp.y,2,0,Math.PI*2);ctx.fill();
+      }
     }
     ctx.globalAlpha=1;
-    ctx.fillStyle=b.homing?'#2f7fc4':(b.shrapnel?'#6d4fc4':'#141310');
-    ctx.beginPath();ctx.arc(b.x,b.y,3.6,0,Math.PI*2);ctx.fill();
+    if(b.homing){
+      var guided=b.guideT>0&&b.target&&b.target.alive;
+      ctx.save();ctx.translate(b.x,b.y);ctx.rotate(Math.atan2(b.vy,b.vx));
+      if(guided){   /* 尾焰:橙黄两层,长度抖动 */
+        var fl=10+Math.sin(b.age*46)*3.5;
+        ctx.fillStyle='#e8833a';
+        ctx.beginPath();ctx.moveTo(-8,-3.4);ctx.lineTo(-8-fl,0);ctx.lineTo(-8,3.4);
+        ctx.closePath();ctx.fill();
+        ctx.fillStyle='#ffd28a';
+        ctx.beginPath();ctx.moveTo(-8,-1.8);ctx.lineTo(-8-fl*0.55,0);ctx.lineTo(-8,1.8);
+        ctx.closePath();ctx.fill();
+      }
+      ctx.fillStyle='#2f7fc4';   /* 尾翼 */
+      ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-13,-6);ctx.lineTo(-5,-3.6);
+      ctx.closePath();ctx.fill();
+      ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-13,6);ctx.lineTo(-5,3.6);
+      ctx.closePath();ctx.fill();
+      ctx.fillStyle='#fffdf6';ctx.strokeStyle='#141310';ctx.lineWidth=1.6;
+      rr(-9,-3.6,15,7.2,3.6);ctx.fill();ctx.stroke();   /* 弹体 */
+      ctx.fillStyle='#d64545';   /* 红色弹头 */
+      ctx.beginPath();ctx.moveTo(6,-3.6);ctx.lineTo(13,0);ctx.lineTo(6,3.6);
+      ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.restore();
+    }else{
+      ctx.fillStyle=b.shrapnel?'#6d4fc4':'#141310';
+      ctx.beginPath();ctx.arc(b.x,b.y,3.6,0,Math.PI*2);ctx.fill();
+    }
   });
 
   tanks.forEach(function(t){if(t.alive)drawTank(t);});
@@ -4430,7 +5005,7 @@ function draw(){
   tanks.forEach(function(t){
     if(!t.alive||!t.laserAim)return;
     var mp2=muzzlePoint(t);
-    var tr=traceLaser(mp2.x,mp2.y,t.turret,t,6);
+    var tr=traceLaser(mp2.x,mp2.y,t.turret,t,9);
     ctx.save();
     ctx.strokeStyle='rgba(232,62,140,0.55)';ctx.lineWidth=2;
     ctx.setLineDash([7,7]);
@@ -4448,6 +5023,35 @@ function draw(){
   ctx.stroke();
   ctx.lineWidth=9;
   ctx.strokeRect(0,0,W,H);
+
+  /* 追踪导弹锁定标记:观战可见被锁的是谁——目标身上红色准星圈跟随,
+     导弹与目标之间一条淡红虚线;制导失效后标记立即消失 */
+  var lockSeen={};
+  bullets.forEach(function(b){
+    if(!b.homing||!(b.guideT>0)||!b.target||!b.target.alive)return;
+    ctx.save();
+    ctx.strokeStyle='rgba(214,69,69,0.35)';ctx.lineWidth=1.6;
+    ctx.setLineDash([5,7]);
+    ctx.beginPath();ctx.moveTo(b.x,b.y);ctx.lineTo(b.target.x,b.target.y);ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+    if(lockSeen[b.target.id])return;
+    lockSeen[b.target.id]=true;
+    var lt=b.target,nowS=performance.now()/1000;
+    var lr=34+Math.sin(nowS*7)*2.5;
+    ctx.save();ctx.translate(lt.x,lt.y);
+    ctx.strokeStyle='rgba(214,69,69,0.55)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(0,0,lr,0,Math.PI*2);ctx.stroke();
+    ctx.rotate(nowS*1.6);
+    ctx.strokeStyle='#d64545';ctx.lineWidth=3.4;ctx.lineCap='round';
+    for(var qi=0;qi<4;qi++){
+      ctx.save();ctx.rotate(qi*Math.PI/2+Math.PI/4);
+      ctx.beginPath();
+      ctx.moveTo(lr-9,-lr+2);ctx.lineTo(lr+2,-lr+2);ctx.lineTo(lr+2,-lr+13);
+      ctx.stroke();ctx.restore();
+    }
+    ctx.restore();
+  });
 
   /* 激光:细红折线带辉光,整条同时显现,极短一瞬消失 */
   lasers.forEach(function(l){
@@ -4588,7 +5192,7 @@ function drawTank(t){
   ctx.strokeText(label,clamp(t.x,62,W-62),labelY);
   ctx.fillStyle='#141310';
   ctx.fillText(label,clamp(t.x,62,W-62),labelY);
-  var barW=56,hpH=8,enH=4,barGap=2,pad=2;
+  var barW=64,hpH=8,enH=4,barGap=2,pad=2;
   var plateW=barW+pad*2,plateH=hpH+barGap+enH+pad*2;
   var plateX=clamp(t.x-plateW/2,4,W-plateW-4),plateY=labelY+8;
   var barX=plateX+pad,hpY=plateY+pad,enY=hpY+hpH+barGap;
@@ -4610,7 +5214,7 @@ function drawTank(t){
   ctx.fillStyle='rgba(20,19,16,0.78)';
   rr(plateX,plateY,plateW,plateH,4);ctx.fill();
   ctx.strokeStyle=full
-    ?'rgba(25,184,214,'+(0.55+Math.sin(nowMs/110)*0.45)+')'
+    ?'rgba(255,255,255,'+(0.60+Math.sin(nowMs/110)*0.40)+')'
     :'rgba(247,234,208,0.28)';
   ctx.lineWidth=full?2:1;
   rr(plateX,plateY,plateW,plateH,4);ctx.stroke();
@@ -4627,18 +5231,19 @@ function drawTank(t){
     ctx.fillStyle='rgba(255,255,255,0.28)';
     ctx.fillRect(barX,hpY,barW*hpPct,2);
   }
-  /* 能量条(细,约为血条一半高):青色,5 道刻度线分成 6 格;
-     满格高亮,不足 1 格变暗红提示打不出炮 */
-  ctx.fillStyle='rgba(247,234,208,0.26)';
+  /* 能量条(细,约为血条一半高):白色,与上方绿/黄/红血条强对比,
+     深色底板上最醒目;5 道深色刻度线分成 6 格。
+     满格纯白发亮(底板白描边呼吸),不足 1 格变红闪烁提示打不出炮 */
+  ctx.fillStyle='rgba(255,255,255,0.16)';
   ctx.fillRect(barX,enY,barW,enH);
   var enPct=clamp(t.energy/6,0,1);
   if(enPct>0){
+    if(full){ctx.save();ctx.shadowColor='rgba(255,255,255,0.9)';ctx.shadowBlur=6;}
     ctx.fillStyle=t.energy<1
-      ?(Math.sin(nowMs/140)>0?'#a84444':'#7c3535')
-      :(full?'#19b8d6':'#0e8fa3');
+      ?(Math.sin(nowMs/140)>0?'#e05252':'#b03a3a')
+      :(full?'#ffffff':'#f2f0e9');
     ctx.fillRect(barX,enY,barW*enPct,enH);
-    ctx.fillStyle='rgba(255,255,255,'+(full?0.55:0.30)+')';
-    ctx.fillRect(barX,enY,barW*enPct,1);
+    if(full)ctx.restore();
   }
   ctx.fillStyle='rgba(20,19,16,0.60)';
   for(var si=1;si<6;si++)
@@ -4737,7 +5342,7 @@ function chipEl(group,f,selected,sub){
   var brainOn=!!(BRAINS[f.id]&&!BRAIN_DISABLED[f.id]);
   b.innerHTML='<span class="dot"></span>'+f.name+
     '<span class="chip-sub'+(brainOn?' on':'')+'">'+
-    (sub||(brainOn?(f.id==='claude'?'豆包临时补齐':'代码已接入'):'旧AI代打'))+'</span>';
+    (sub||(brainOn?'代码已接入':'旧AI代打'))+'</span>';
   b.addEventListener('click',function(){toggleDraft(group,f.id);});
   return b;
 }
@@ -4765,7 +5370,7 @@ function refreshSetupUI(){
   var box=document.getElementById('lineup-groups');
   box.innerHTML='';
   if(mode==='ffa'){
-    box.appendChild(lineupGroupEl('ffa','上场阵容','从五家里选 '+formatCount+' 家'));
+    box.appendChild(lineupGroupEl('ffa','上场阵容','从六家里选 '+formatCount+' 家'));
   }else{
     box.appendChild(lineupGroupEl('a','A组',
       mode==='player'?'左侧出生 · 第一家你来开':'左侧出生 · 选 2 家','a'));
@@ -4860,12 +5465,11 @@ airdropBtn.addEventListener('click',function(){
   airdropBtn.textContent='空投 '+(airdropOn?'开':'关');
   airdropBtn.setAttribute('aria-pressed',airdropOn?'true':'false');
   if(airdropOn){
-    if(!airdropDone&&airdropAt===null&&state==='playing')
-      airdropAt=roundTime+rand(6,12);   /* 中途打开:本局稍后就空投 */
-    addFeed('<b>随机事件「空投」已开启</b>:每局中段空投一个激光或回血包,先到先得',true);
+    airdropAt=(state==='playing'?roundTime:0)+60;   /* 打开起每过一分钟投一轮;倒计时/局间打开则本局 60 秒时首投 */
+    addFeed('<b>「空投」已开启</b>:每过一分钟在每辆坦克的出生点各投放一个随机道具,不影响正常道具刷新',true);
   }else{
     airdropAt=null;
-    addFeed('随机事件「空投」已关闭');
+    addFeed('「空投」已关闭');
   }
 });
 var soundBtn=document.getElementById('btn-sound');
@@ -4876,7 +5480,7 @@ soundBtn.addEventListener('click',function(){
   if(soundOn)beep(880,0.12,'sine',0.05,1320);
 });
 
-/* ================= 整合面板与五家通用简报 ================= */
+/* ================= 整合面板与六家通用简报 ================= */
 var brainSlotEls={};
 (function buildBrainSlots(){
   var box=document.getElementById('brain-slots');
@@ -4910,11 +5514,9 @@ function refreshBrainPanel(){
       el.status.className='bs-status off';
       el.meta.textContent=BRAIN_DISABLED[f.id]+'（已决策 '+st.calls+' 次 · 最慢 '+st.maxMs.toFixed(1)+' 毫秒）。开始新系列赛或切换模式后重新启用。';
     }else{
-      var standin=(f.id==='claude');
-      el.status.textContent=standin?'豆包临时补齐（非 Claude 代码）':'代码已接入';
+      el.status.textContent='代码已接入';
       el.status.className='bs-status on';
-      el.meta.textContent=(standin?'Claude 真代码未到，先按同一份简报从零写的临时代码顶上，没整合别家策略；真代码发来后原样替换。':'')+
-        '源码 '+fn.toString().length+' 字符 · 已决策 '+st.calls+
+      el.meta.textContent='源码 '+fn.toString().length+' 字符 · 已决策 '+st.calls+
         ' 次 · 上次 '+st.lastMs.toFixed(1)+' 毫秒 · 最慢 '+st.maxMs.toFixed(1)+' 毫秒';
     }
   });
@@ -4923,14 +5525,14 @@ function briefFor(f){
   var fnName=BRAIN_FN_NAMES[f.id];
   var team='组队时你在 A 组还是 B 组由用户选';
   var lines=[
-'你来写一辆坦克的控制代码，参加五家 AI 坦克大乱斗（Fable 5.2、GPT-6、Gemini 4、DeepSeek、Grok）。只交回一个 JavaScript 函数，不要解释、不要改任何参数。',
+'你来写一辆坦克的控制代码，参加六家 AI 坦克大乱斗（Fable 5.2、GPT-6、Gemini 4、DeepSeek、Grok、豆包）。只交回一个 JavaScript 函数，不要解释、不要改任何参数。',
 '',
 '## 你控制谁',
 '坦克：'+f.name+'（id: '+f.id+'）。赛制和上场阵容由用户在游戏里选：2家单挑、3家混战、4家混战，或 2 VS 2 组队（A、B 两组各 2 家，队员任意搭配，'+team+'，A 组左侧出生、B 组右侧出生）；你可能面对 1~3 个敌人。队友和对手一律见快照里的 teammates / enemies，不要假设固定阵容或固定队友。注意：「亲自下场」模式下 A 组第一辆由真人玩家接管，若那辆是你，你的代码那时不运行。',
 '函数签名：function '+fnName+'(api) { ... return 动作对象; }',
 '引擎每 0.15 秒调用一次，你返回的动作会持续执行到下一次调用（move 方向和 fire 状态保持）。',
 '',
-'## 比赛参数（五家拉平，锁死不可改）',
+'## 比赛参数（六家拉平，锁死不可改）',
 '血量 360，速度 155 单位/秒，开炮间隔 0.60 秒，普通子弹伤害 16，瞄准误差 0.06 弧度（引擎在你的瞄准方向上加随机误差），车身半径 18。',
 '竞技场 1200×600，18×9 走廊格（每格约 66.7），每局随机刷新一张中心对称的黑线墙迷宫地图，出生在四角。共 20 局系列赛。',
 '',
@@ -4938,8 +5540,8 @@ function briefFor(f){
 '- 能量 6 格：每开一炮耗 1 格（激光/三连发一炮也算 1 格），满格正好连发 6 发；能量空了打不出炮。停火 0.45 秒后开始回能量，约 1.2 秒回 1 格。',
 '- 能量满格时二选一：skill:"shield" 耗光 6 格激发护罩，3 秒无敌并加速 18%；skill:"heal" 耗 3 格恢复 20% 血量（两次转化间隔至少 20 秒，引擎强制）。',
 '- 子弹速度 560，撞墙反弹不限次数，发射 4.5 秒后消失；所有子弹都不会穿墙（贴墙开火也在墙前出生，追踪弹撞墙毁、破片弹撞墙碎、其余撞墙反弹，隔墙不算命中）；反弹回来的子弹能打中自己。打中自己或队友都不掉血：普通弹、折射反弹弹、追踪弹、三连发、破片弹或激光命中自己/队友时，被打者不扣血、不消耗护盾、不计得分，但子弹命中即消失（不会穿过队友），被命中的那辆扣 2 格能量（下限 0，不是开枪者扣）。所以队友挡在弹道上要停火或换角度，折射路线也要避开自己和队友，免得害队友/自己掉能量。地雷自己/队友不触发、不扣能量。炮塔转速有限，瞄准方向和炮塔夹角够小引擎才真正开火。',
-'- 道具一次只刷新一个，10 秒没人捡就消失，捡走/消失后 3~5 秒刷下一个；每辆坦克只能带一个道具，消耗掉才能捡下一个（回血包捡到即消耗、不占位；接近满血时引擎不会让你吃掉回血包）。开局约 4~6 秒刷第一个。',
-'- 8 种道具：laser 激光（下一炮变激光，瞬间折射最多 6 次，命中打掉目标一半血量，见下方激光用法）；homing 追踪弹（下 2 发，速度 465，转弯约 86°/秒，撞墙就毁）；shield 护盾（挡下一次攻击含激光）；rapid 连发（6 秒开炮间隔变为 42%）；triple 三连发（下 2 炮每炮 3 发，每发伤害为普通的 55%）；mine 地雷（捏在手里，action.mine=true 布在车身后方，待机 0.7 秒后敌军靠近 36 单位触发，范围伤害最高约 72，队友和自己不触发；地雷对敌方隐藏，敌方快照里看不到你的雷、不知道你埋没埋，踩中才知道）；shrapnel 破片弹（下一发撞墙碎成 5 片，每片伤害 9）；repair 回血包（恢复 30% 血量）。',
+'- 正常道具一次只刷新一个，10 秒没人捡就消失，捡走/消失后 3~5 秒刷下一个；用户打开「空投」开关时（默认关），每过一分钟还在每辆坦克的出生点各投放一个随机道具（落地后 20 秒消失），与正常刷新互不影响，所以场上可能同时有多个道具；每辆坦克只能带一个道具，消耗掉才能捡下一个（回血包捡到即消耗、不占位；接近满血时引擎不会让你吃掉回血包）。开局约 4~6 秒刷第一个。',
+'- 8 种道具：laser 激光（下一炮变激光，瞬间折射最多 9 次，命中打掉目标一半血量，见下方激光用法）；homing 追踪弹（下 2 发锁定导弹：开火瞬间锁定炮口前方 150° 扇区内最近的存活敌方，扇区内没敌人则不锁定直飞；导弹自主转向追目标的预测位置，转向约 166°/秒，弹速 465，每发伤害同普通子弹 16、耗 1 格能量；制导 3 秒，超时/目标阵亡/被护盾挡下即失效变直飞；目标甩到导弹侧后方超出约 100° 导引头视场会丢锁，贴身急转进入近距离盲区也能让它擦过去；撞墙、坦克、地雷、道具等任何物体都销毁，不反弹不穿透——引它撞墙、钻掩体、护盾挡下都是正经躲法。被锁时 bullets 里那发导弹的 targetId 就是你的 id）；shield 护盾（挡下一次攻击含激光）；rapid 连发（6 秒开炮间隔变为 42%）；triple 三连发（下 2 炮每炮 3 发，每发伤害为普通的 55%）；mine 地雷（捏在手里，action.mine=true 布在车身后方，待机 0.7 秒后敌军靠近 36 单位触发，范围伤害最高约 72，队友和自己不触发；地雷对敌方隐藏，敌方快照里看不到你的雷、不知道你埋没埋，踩中才知道）；shrapnel 破片弹（下一发撞墙碎成 5 片，每片伤害 9）；repair 回血包（恢复 30% 血量）。',
 '- 激光用法：捏着激光时返回 laserCharge:true 和 laserAngle:弧度，引擎强制停稳蓄力 0.35 秒，期间瞄准线对所有人可见（目标能变向躲），炮塔对准后你再返回 fire:true（或从一开始就 fire:true，引擎会等蓄力完成再发射）。蓄力中途改角度超过 0.03 弧度要重新蓄力。激光折射越多角度误差越大。捏着激光时随便 fire:true 会把激光按瞄准方向打出去，浪费由你自己避免。',
 '- 2 对 2 一队两辆全灭才判负；2/3/4 家混战活到最后获胜（2家即单挑）。',
 '',
@@ -4951,21 +5553,21 @@ function briefFor(f){
 '  fireCooldown 距下次可开炮秒数；readyToFire 布尔（冷却好且能量>=1）',
 '  heldProp 当前捏着的道具类型字符串或 null；shieldCharge / energyShieldT / rapidT 护盾与连发剩余；homing / laser / triple / shrapnel / mineHeld 各道具剩余发数；laserReadyT / mineReadyT 拾取后可用倒计时；laserAim 是否在蓄力瞄激光，laserChargeT 已蓄力秒数',
 '  intent 对方上一周期声明的意图字符串（头顶可见）；kills 本局击毁数',
-'api.bullets[]：{x,y,vx,vy,speed,ownerId,ownerTeam,relation:"own"/"teammate"/"enemy",bounced 是否已反弹,homing,shrapnel,fragment,dmg,age,lifeRemaining}',
+'api.bullets[]：{x,y,vx,vy,speed,ownerId,ownerTeam,relation:"own"/"teammate"/"enemy",bounced 是否已反弹,homing 是否追踪导弹,targetId 导弹当前锁定目标的 id（未锁定/制导失效为 null）,guideRemaining 制导剩余秒数,shrapnel,fragment,dmg,age,lifeRemaining}',
 'api.mines[]：{x,y,ownerId,ownerTeam,relation:"own"/"teammate",armRemaining,armed}——只有自己和队友埋的雷；敌方地雷对你完全隐藏（连数量都不暴露），不要指望躲敌方雷，布雷埋伏也别怕被对方提前绕开',
-'api.props[]：场上道具（最多 1 个）{x,y,type,lifeRemaining}',
+'api.props[]：场上道具 {x,y,type,airdrop 是否空投道具,lifeRemaining}，按离你距离由近到远排序（props[0] 是最近的）；正常刷新最多 1 个，空投开启时各出生点另有随机道具',
 'api.walls[]：墙段 {x1,y1,x2,y2,vert 是否竖墙,border 是否外边框}',
 'api.map：{width:1200,height:600,cols:18,rows:9,cell,seed,style}',
 'api.mode："2v2"/"ffa"/"player"；api.format："ffa2"/"ffa3"/"ffa4"/"2v2"/"player"；api.lineup：本场上场 id 数组（组队时前两个是 A 组、后两个是 B 组）；api.round 第几局；api.roundTime 本局秒数；api.dt=0.15',
-'api.constants：{matchMode,hp,maxSpeed,fireCd,dmg,aimErr,bulletSpeed:560,homingSpeed:465,energyMax:6,laserMaxBounces:6,laserChargeTime:0.35,decisionInterval:0.15}',
+'api.constants：{matchMode,hp,maxSpeed,fireCd,dmg,aimErr,bulletSpeed:560,homingSpeed:465,homingTurnDeg:166,homingGuideTime:3,homingLockSectorDeg:150,energyMax:6,laserMaxBounces:9,laserChargeTime:0.35,decisionInterval:0.15}',
 'api.memory：你专属的普通对象，跨周期保存、局间保留，开始新系列赛（20 局打完点「再来一个系列赛」）或切换模式时重置。',
 '',
-'## 辅助函数 api.helpers（五家同一套，只有几何与模拟）',
+'## 辅助函数 api.helpers（六家同一套，只有几何与模拟）',
 'los(x1,y1,x2,y2) -> 布尔，两点之间有没有墙挡住',
 'findPath(x1,y1,x2,y2) -> [{x,y},...] 沿走廊的路径点数组，走不到返回 null',
 'pathLength(x,y,path) -> 路径总长，path 无效返回 Infinity',
 'bounceAim(fromX,fromY,targetX,targetY) -> {x,y} 一次反弹瞄准点（朝这个点开炮，子弹弹一次墙打向目标），算不出返回 null',
-'traceLaser(x,y,angle,maxBounces) -> {pts:[{x,y}...],hitId,hitRelation,bounces,length} 模拟激光从 (x,y) 沿 angle 折射的轨迹与命中（maxBounces 上限 6，轨迹停在第一个命中的坦克处，hitRelation 可能是 enemy/self/teammate，命中 self/teammate 不掉血，被命中的那辆扣 2 格能量；不做目标移动预测）',
+'traceLaser(x,y,angle,maxBounces) -> {pts:[{x,y}...],hitId,hitRelation,bounces,length} 模拟激光从 (x,y) 沿 angle 折射的轨迹与命中（maxBounces 上限 9，轨迹停在第一个命中的坦克处，hitRelation 可能是 enemy/self/teammate，命中 self/teammate 不掉血，被命中的那辆扣 2 格能量；不做目标移动预测）',
 'heldPropType(坦克快照) -> 道具类型字符串或 null',
 'dist(x1,y1,x2,y2) -> 距离；angleDiff(a,b) -> 两角差（-PI~PI）',
 '选目标、躲子弹、捡道具判断、激光搜角等决策没有现成函数，全部自己写。',
@@ -5066,6 +5668,106 @@ function loop(ts){
   draw();
 }
 requestAnimationFrame(loop);
+})();
+</script>
+
+<script>
+/* 手机端手游式界面层：只搬运现有控件进抽屉/HUD，不改游戏逻辑与 AI 代码。
+   桌面宽度下完全不启用，布局保持原样。 */
+(function(){
+"use strict";
+var mq=window.matchMedia("(max-width:900px), (max-height:500px) and (orientation:landscape) and (pointer:coarse)");
+var $=function(s){return document.querySelector(s);};
+var folds=document.querySelectorAll("details.fold");
+var moves=[
+  {el:$(".seg"), page:"lineup"},
+  {el:folds[0], page:"lineup"},      /* 阵容选择 */
+  {el:$(".bet-strip"), page:"bet"},
+  {el:$(".bar-actions"), page:"settings"},
+  {el:folds[1], page:"feed"},        /* 战况播报 */
+  {el:folds[2], page:"props"},       /* 地图与道具 */
+  {el:folds[3], page:"rules"},       /* 规则说明 */
+  {el:folds[4], page:"brain"}        /* AI 代码与简报 */
+];
+moves.forEach(function(m){
+  if(!m.el)return;
+  m.home=m.el.parentNode; m.next=m.el.nextSibling;
+  if(m.el.tagName==="DETAILS")m.wasOpen=m.el.open;
+});
+var titles={home:"菜单",lineup:"赛制与阵容",bet:"押注",settings:"设置",feed:"战况播报",props:"地图与道具介绍",rules:"规则说明",brain:"AI 代码与简报"};
+var cur="home", enabled=false;
+function showPage(name){
+  cur=name;
+  document.querySelectorAll(".m-page").forEach(function(p){
+    p.classList.toggle("on",p.getAttribute("data-page")===name);
+  });
+  $("#m-drawer-title").textContent=titles[name]||"菜单";
+  $("#m-back-btn").hidden=(name==="home");
+  $("#m-drawer-body").scrollTop=0;
+}
+function openMenu(page){
+  showPage(page||"home");
+  document.body.classList.add("m-menu-open");
+  document.body.classList.remove("m-kills-open");
+  $("#m-kills-btn").classList.remove("on");
+  $("#m-kills-btn").setAttribute("aria-pressed","false");
+}
+function closeMenu(){document.body.classList.remove("m-menu-open");}
+function enable(){
+  if(enabled)return; enabled=true;
+  moves.forEach(function(m){
+    if(!m.el)return;
+    var page=document.querySelector('.m-page[data-page="'+m.page+'"]');
+    if(page)page.appendChild(m.el);
+    if(m.el.tagName==="DETAILS")m.el.open=true;
+  });
+}
+function disable(){
+  if(!enabled)return; enabled=false;
+  closeMenu();
+  document.body.classList.remove("m-kills-open");
+  moves.forEach(function(m){
+    if(!m.el||!m.home)return;
+    if(m.next&&m.next.parentNode===m.home)m.home.insertBefore(m.el,m.next);
+    else m.home.appendChild(m.el);
+    if(m.el.tagName==="DETAILS")m.el.open=!!m.wasOpen;
+  });
+}
+function sync(){
+  if(!enabled)return;
+  var r=$("#stat-round"),s=$("#stat-series"),t=$("#stat-time");
+  if(r)$("#m-round").textContent=r.textContent;
+  if(s)$("#m-series").textContent=s.textContent.replace(/^比分\s*/,"");
+  if(t)$("#m-time").textContent=t.textContent;
+  var p=$("#btn-pause"); if(p)$("#m-pause-btn").textContent=p.textContent;
+  var sp=$("#btn-speed"); if(sp)$("#m-speed-btn").textContent=sp.textContent.replace(/^速度\s*/,"");
+}
+$("#m-menu-btn").addEventListener("click",function(){openMenu("home");});
+$("#m-close-btn").addEventListener("click",closeMenu);
+$("#m-backdrop").addEventListener("click",closeMenu);
+$("#m-back-btn").addEventListener("click",function(){showPage("home");});
+document.querySelectorAll(".m-menu-item").forEach(function(b){
+  b.addEventListener("click",function(){showPage(b.getAttribute("data-go"));});
+});
+$("#m-kills-btn").addEventListener("click",function(){
+  var on=document.body.classList.toggle("m-kills-open");
+  this.classList.toggle("on",on);
+  this.setAttribute("aria-pressed",on?"true":"false");
+});
+$("#m-pause-btn").addEventListener("click",function(){var b=$("#btn-pause");if(b)b.click();sync();});
+$("#m-speed-btn").addEventListener("click",function(){var b=$("#btn-speed");if(b)b.click();sync();});
+var startBtn=$("#btn-start-match");
+if(startBtn)startBtn.addEventListener("click",function(){if(enabled)setTimeout(closeMenu,60);});
+var bets=$("#bets");
+if(bets)bets.addEventListener("click",function(){if(enabled)setTimeout(closeMenu,450);});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){if(cur!=="home"&&document.body.classList.contains("m-menu-open"))showPage("home");else closeMenu();}
+});
+function apply(){ if(mq.matches)enable(); else disable(); sync(); }
+if(mq.addEventListener)mq.addEventListener("change",apply);
+window.addEventListener("resize",apply);
+apply();
+setInterval(sync,300);
 })();
 </script>
 </body>
